@@ -1,19 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
-import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
-import * as THREE from 'three';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { WebView as RNWebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
 import type { CompiledLevel, MoveChar } from '@blockgame/core';
 import { colors } from '../../theme.js';
 import type { HintResponse } from '../game/hintService.js';
-import { mapIsoSwipeToMove } from '../game/input.js';
-import { createGLCanvas } from './glCanvas.js';
 import { crumb } from '../diagnostics.js';
-import {
-  buildBoardScene,
-  fitCameraToAspect,
-  updateBoardScene,
-  type BoardSceneGraph,
-} from './sceneBuilder.js';
+import { BOARD_HTML } from './boardHtml.js';
+import { buildBoardPayload, buildFramePayload } from './boardPayload.js';
 
 export interface BoardViewProps {
   readonly compiledLevel: CompiledLevel;
@@ -22,118 +15,80 @@ export interface BoardViewProps {
   readonly onSwipeMove: (move: MoveChar) => void;
 }
 
-export const BoardView: React.FC<BoardViewProps> = ({
-  compiledLevel,
-  state,
-  hintOverlay,
-  onSwipeMove,
-}) => {
-  const graphRef = useRef<BoardSceneGraph | null>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const glRef = useRef<ExpoWebGLRenderingContext | null>(null);
-  const [glError, setGlError] = useState<string | null>(null);
-  const touchStartRef = useRef<{ readonly x: number; readonly y: number } | null>(null);
+interface WebViewHandle {
+  injectJavaScript(script: string): void;
+}
 
-  const renderFrame = (): void => {
-    const renderer = rendererRef.current;
-    const graph = graphRef.current;
-    const gl = glRef.current;
-    if (!renderer || !graph || !gl) return;
-    try {
-      renderer.render(graph.scene, graph.camera);
-      gl.endFrameEXP();
-    } catch (e) {
-      setGlError(e instanceof Error ? e.message : String(e));
+// Class-component ref typing in react-native-webview does not line up with React 19 types.
+const WebView = RNWebView as unknown as React.ComponentType<WebViewProps & { ref?: React.Ref<WebViewHandle> }>;
+
+const MOVES: readonly string[] = ['L', 'R', 'U', 'D'];
+
+export const BoardView: React.FC<BoardViewProps> = ({ compiledLevel, state, hintOverlay, onSwipeMove }) => {
+  const web = useRef<WebViewHandle>(null);
+  const ready = useRef(false);
+  const latest = useRef({ compiledLevel, state, hintOverlay });
+  latest.current = { compiledLevel, state, hintOverlay };
+  const sentLevel = useRef<CompiledLevel | null>(null);
+
+  const push = useCallback(() => {
+    if (!ready.current) return;
+    const cur = latest.current;
+    const newLevel = sentLevel.current !== cur.compiledLevel;
+    let js = '';
+    if (newLevel) {
+      js += 'window.__bp.board(' + JSON.stringify(buildBoardPayload(cur.compiledLevel)) + ');';
+      sentLevel.current = cur.compiledLevel;
     }
-  };
+    js +=
+      'window.__bp.frame(' +
+      JSON.stringify(buildFramePayload(cur.compiledLevel, cur.state, cur.hintOverlay, newLevel)) +
+      ');true;';
+    web.current?.injectJavaScript(js);
+  }, []);
 
   useEffect(() => {
-    crumb('board: building scene');
-    graphRef.current = buildBoardScene(compiledLevel);
-    crumb('board: scene built');
-    updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
-    fitCameraToAspect(
-      graphRef.current,
-      (glRef.current?.drawingBufferWidth ?? 1) / (glRef.current?.drawingBufferHeight ?? 1),
-    );
-    renderFrame();
-  }, [compiledLevel]);
+    push();
+  }, [compiledLevel, state, hintOverlay, push]);
 
-  useEffect(() => {
-    if (!graphRef.current) return;
-    updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
-    renderFrame();
-  }, [compiledLevel, state, hintOverlay]);
-
-  const handleContextCreate = (gl: ExpoWebGLRenderingContext): void => {
+  const onMessage = (e: WebViewMessageEvent): void => {
     try {
-      crumb('gl: context created');
-      glRef.current = gl;
-      const renderer = new THREE.WebGLRenderer({
-        canvas: createGLCanvas(gl),
-        context: gl,
-        antialias: true,
-      });
-      renderer.setSize(gl.drawingBufferWidth, gl.drawingBufferHeight, false);
-      renderer.setClearColor(new THREE.Color(colors.backgroundBottom), 1);
-      rendererRef.current = renderer;
-      crumb('gl: renderer ok');
-
-      if (!graphRef.current) {
-        graphRef.current = buildBoardScene(compiledLevel);
+      const msg = JSON.parse(e.nativeEvent.data) as { t?: string; m?: string; msg?: string };
+      if (msg.t === 'ready') {
+        crumb('board: webview ready');
+        ready.current = true;
+        sentLevel.current = null;
+        push();
+      } else if (msg.t === 'swipe' && typeof msg.m === 'string' && MOVES.includes(msg.m)) {
+        onSwipeMove(msg.m as MoveChar);
+      } else if (msg.t === 'error') {
+        crumb('board: js error ' + String(msg.msg));
       }
-      updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
-      fitCameraToAspect(graphRef.current, gl.drawingBufferWidth / gl.drawingBufferHeight);
-      renderFrame();
-      crumb('gl: first frame drawn');
-    } catch (e) {
-      crumb('gl: ERROR ' + (e instanceof Error ? e.message : String(e)));
-      setGlError(e instanceof Error ? e.message : String(e));
-    }
-  };
-
-  const handleTouchStart = (event: GestureResponderEvent): void => {
-    touchStartRef.current = {
-      x: event.nativeEvent.pageX,
-      y: event.nativeEvent.pageY,
-    };
-  };
-
-  const handleTouchEnd = (event: GestureResponderEvent): void => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    if (!start) return;
-    const dx = event.nativeEvent.pageX - start.x;
-    const dy = event.nativeEvent.pageY - start.y;
-    const move = mapIsoSwipeToMove(dx, dy);
-    if (move) {
-      onSwipeMove(move);
+    } catch {
+      // ignore malformed messages
     }
   };
 
   return (
-    <View
-      style={styles.container}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      testID="board-view"
-    >
-      {glError !== null ? <Text style={styles.err}>Renderer error: {glError}</Text> : null}
-      <GLView style={styles.glView} onContextCreate={handleContextCreate} />
+    <View style={styles.container} testID="board-view">
+      <WebView
+        ref={web}
+        originWhitelist={['*']}
+        source={{ html: BOARD_HTML }}
+        onMessage={onMessage}
+        javaScriptEnabled
+        scrollEnabled={false}
+        bounces={false}
+        overScrollMode="never"
+        androidLayerType="hardware"
+        style={styles.web}
+        containerStyle={styles.web}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  err: { position: 'absolute', zIndex: 2, top: 8, left: 8, right: 8, color: '#ffb4b4', fontSize: 12 },
-  container: {
-    flex: 1,
-    width: '100%',
-    backgroundColor: colors.backgroundBottom,
-  },
-  glView: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
+  container: { flex: 1, width: '100%', backgroundColor: colors.backgroundBottom },
+  web: { flex: 1, backgroundColor: 'transparent' },
 });

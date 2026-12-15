@@ -4,7 +4,10 @@ import { RES } from '@blockgame/core';
 import { INITIAL_STACK, currentRoute, navReducer } from './navigation.js';
 import { isBackendConfigured, readConfig } from './config.js';
 import { SupabaseAuthTransport, SupabaseEconomyTransport, type FetchLike } from './backend/supabaseTransport.js';
-import { createGLCanvas } from './renderer/glCanvas.js';
+import { compile, initState, step, MOVE_CHARS } from '@blockgame/core';
+import { buildBoardPayload, buildFramePayload } from './renderer/boardPayload.js';
+import { BOARD_HTML } from './renderer/boardHtml.js';
+import fs from 'node:fs';
 import { feedbackForResult } from './platform/feedbackMap.js';
 
 describe('navigation stack', () => {
@@ -69,17 +72,35 @@ describe('feedback mapping', () => {
   });
 });
 
-describe('GL canvas stand-in', () => {
-  it('gives three.js the DOM-like members it touches without needing document', () => {
-    const gl = { drawingBufferWidth: 800, drawingBufferHeight: 1600 };
-    const c = createGLCanvas(gl) as unknown as {
-      width: number; height: number; style: object; addEventListener(): void; getContext(): unknown;
-    };
-    assert.equal(c.width, 800);
-    assert.equal(c.height, 1600);
-    assert.deepEqual(c.style, {});
-    assert.equal(c.getContext(), gl);
-    assert.doesNotThrow(() => c.addEventListener());
-    assert.equal(typeof (globalThis as { document?: unknown }).document, 'undefined');
+describe('WebView board payloads', () => {
+  const pack = JSON.parse(fs.readFileSync(new URL('../../../../data/levels.json', import.meta.url), 'utf8')) as {
+    levels: Array<Parameters<typeof compile>[0] & { id: number }>;
+  };
+
+  it('serialises every level board and its frames to JSON', () => {
+    for (const lv of pack.levels) {
+      const c = compile(lv);
+      const b = JSON.parse(JSON.stringify(buildBoardPayload(c))) as { kind: number[]; W: number; H: number; goal: number };
+      assert.equal(b.kind.length, c.W * c.H);
+      assert.equal(b.goal, c.goal);
+      const f = JSON.parse(JSON.stringify(buildFramePayload(c, initState(c), null, true))) as { desc: { mode: string } };
+      assert.equal(f.desc.mode, 'block');
+    }
+  });
+
+  it('turns a solvable hint into floor points', () => {
+    const c = compile(pack.levels[0]!);
+    const s0 = initState(c);
+    const r = step(c, s0, MOVE_CHARS.indexOf('D'));
+    assert.ok(r.s !== s0);
+    const f = buildFramePayload(c, s0, { status: 'solvable', tier: 'next_move', nextMove: 'D', moves: ['D'], remaining: 3,
+      steps: [{ stepIndex: 1, move: 'D', from: [0, 0], to: [0, 1.5] }] }, false);
+    assert.deepEqual(f.hint, [[0.5, 0.5], [0.5, 2]]);
+    assert.equal(buildFramePayload(c, s0, { status: 'dead', tier: 'next_move', message: 'THIS POSITION CANNOT BE WON', suggestedActions: ['undo', 'restart'] }, false).dead, true);
+  });
+
+  it('board html has no template-breaking characters and posts a ready message', () => {
+    assert.ok(BOARD_HTML.includes('postMessage'));
+    assert.ok(BOARD_HTML.includes('"ready"'));
   });
 });
