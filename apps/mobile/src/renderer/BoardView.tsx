@@ -7,6 +7,7 @@ import { colors } from '../../theme.js';
 import type { HintResponse } from '../game/hintService.js';
 import { mapIsoSwipeToMove } from '../game/input.js';
 import { createGLCanvas } from './glCanvas.js';
+import { crumb } from '../diagnostics.js';
 import {
   buildBoardScene,
   fitCameraToAspect,
@@ -47,7 +48,9 @@ export const BoardView: React.FC<BoardViewProps> = ({
   };
 
   useEffect(() => {
+    crumb('board: building scene');
     graphRef.current = buildBoardScene(compiledLevel);
+    crumb('board: scene built');
     updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
     fitCameraToAspect(
       graphRef.current,
@@ -64,6 +67,7 @@ export const BoardView: React.FC<BoardViewProps> = ({
 
   const handleContextCreate = (gl: ExpoWebGLRenderingContext): void => {
     try {
+      crumb('gl: context created');
       glRef.current = gl;
       const renderer = new THREE.WebGLRenderer({
         canvas: createGLCanvas(gl),
@@ -73,6 +77,7 @@ export const BoardView: React.FC<BoardViewProps> = ({
       renderer.setSize(gl.drawingBufferWidth, gl.drawingBufferHeight, false);
       renderer.setClearColor(new THREE.Color(colors.backgroundBottom), 1);
       rendererRef.current = renderer;
+      crumb('gl: renderer ok');
 
       if (!graphRef.current) {
         graphRef.current = buildBoardScene(compiledLevel);
@@ -80,7 +85,9 @@ export const BoardView: React.FC<BoardViewProps> = ({
       updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
       fitCameraToAspect(graphRef.current, gl.drawingBufferWidth / gl.drawingBufferHeight);
       renderFrame();
+      crumb('gl: first frame drawn');
     } catch (e) {
+      crumb('gl: ERROR ' + (e instanceof Error ? e.message : String(e)));
       setGlError(e instanceof Error ? e.message : String(e));
     }
   };
@@ -112,7 +119,7 @@ export const BoardView: React.FC<BoardViewProps> = ({
       testID="board-view"
     >
       {glError !== null ? <Text style={styles.err}>Renderer error: {glError}</Text> : null}
-      <GLView style={styles.glView} onContextCreate={handleContextCreate} msaaSamples={4} />
+      <GLView style={styles.glView} onContextCreate={handleContextCreate} />
     </View>
   );
 };

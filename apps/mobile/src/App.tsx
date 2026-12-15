@@ -16,6 +16,7 @@ import { GameplayScreen } from './screens/GameplayScreen.js';
 import { SettingsScreen } from './screens/SettingsScreen.js';
 import type { ResumePayload } from './game/gameController.js';
 import type { LevelData } from './types/level.js';
+import { crumb, installGlobalErrorTrail, takePreviousTrail } from './diagnostics.js';
 import { PROGRESS_STORAGE_KEY } from './storage/progressStore.js';
 
 export const App: React.FC = () => {
@@ -27,6 +28,12 @@ export const App: React.FC = () => {
   const [stack, dispatch] = useReducer(navReducer, INITIAL_STACK);
   const [preview, setPreview] = useState<LevelData | null>(null);
   const [analytics, setAnalytics] = useState(false);
+
+  const [prevTrail, setPrevTrail] = useState<string[]>([]);
+  useEffect(() => {
+    installGlobalErrorTrail();
+    takePreviousTrail().then(setPrevTrail).catch(() => undefined).finally(() => crumb('app: started'));
+  }, []);
 
   useEffect(() => {
     store
@@ -51,9 +58,10 @@ export const App: React.FC = () => {
           progress={progress}
           totalStars={store.getTotalStars()}
           integrity={integrity}
-          onPlay={() =>
-            dispatch({ type: 'push', route: { name: 'play', levelId: Math.min(progress.unlockedLevelId, pack.levels.length) } })
-          }
+          onPlay={() => {
+            crumb('home: Play pressed');
+            dispatch({ type: 'push', route: { name: 'play', levelId: Math.min(progress.unlockedLevelId, pack.levels.length) } });
+          }}
           onOpenChapters={() => dispatch({ type: 'push', route: { name: 'chapters' } })}
         />
       );
@@ -131,6 +139,15 @@ export const App: React.FC = () => {
     <SafeAreaProvider>
       <StatusBar style="light" />
       {body}
+      {prevTrail.length > 0 ? (
+        <Text
+          onPress={() => setPrevTrail([])}
+          style={{ position: 'absolute', top: 40, left: 8, right: 8, backgroundColor: '#000c', color: '#9fe', fontSize: 11, padding: 6 }}
+        >
+          Last run ended after (tap to hide):{'\n'}
+          {prevTrail.slice(-8).join('\n')}
+        </Text>
+      ) : null}
       <LevelPreviewSheet
         visible={preview !== null}
         level={preview}

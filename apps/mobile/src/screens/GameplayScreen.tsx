@@ -10,6 +10,7 @@ import {
 } from '../game/gameController.js';
 import { getHint, type HintResponse } from '../game/hintService.js';
 import { BoardView } from '../renderer/BoardView.js';
+import { crumb } from '../diagnostics.js';
 import { feedbackForResult, playFeedback } from '../platform/feedback.js';
 import type { HintTier, LevelData } from '../types/level.js';
 
@@ -31,6 +32,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   onExit,
 }) => {
   const controller = useMemo(() => {
+    crumb('play: creating controller for level ' + level.id);
     const ctrl = new GameController(level);
     if (initialResume && initialResume.levelId === level.id) {
       ctrl.restoreFromResume(initialResume);
