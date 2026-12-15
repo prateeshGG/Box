@@ -4,6 +4,7 @@ import { RES } from '@blockgame/core';
 import { INITIAL_STACK, currentRoute, navReducer } from './navigation.js';
 import { isBackendConfigured, readConfig } from './config.js';
 import { SupabaseAuthTransport, SupabaseEconomyTransport, type FetchLike } from './backend/supabaseTransport.js';
+import { createGLCanvas } from './renderer/glCanvas.js';
 import { feedbackForResult } from './platform/feedbackMap.js';
 
 describe('navigation stack', () => {
@@ -65,5 +66,20 @@ describe('feedback mapping', () => {
     assert.equal(feedbackForResult(RES.FALL), 'fall');
     assert.equal(feedbackForResult(RES.OK), 'move');
     assert.equal(feedbackForResult(RES.ILLEGAL), null);
+  });
+});
+
+describe('GL canvas stand-in', () => {
+  it('gives three.js the DOM-like members it touches without needing document', () => {
+    const gl = { drawingBufferWidth: 800, drawingBufferHeight: 1600 };
+    const c = createGLCanvas(gl) as unknown as {
+      width: number; height: number; style: object; addEventListener(): void; getContext(): unknown;
+    };
+    assert.equal(c.width, 800);
+    assert.equal(c.height, 1600);
+    assert.deepEqual(c.style, {});
+    assert.equal(c.getContext(), gl);
+    assert.doesNotThrow(() => c.addEventListener());
+    assert.equal(typeof (globalThis as { document?: unknown }).document, 'undefined');
   });
 });

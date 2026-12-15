@@ -1,11 +1,12 @@
-import React, { useEffect, useRef } from 'react';
-import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import * as THREE from 'three';
 import type { CompiledLevel, MoveChar } from '@blockgame/core';
 import { colors } from '../../theme.js';
 import type { HintResponse } from '../game/hintService.js';
 import { mapIsoSwipeToMove } from '../game/input.js';
+import { createGLCanvas } from './glCanvas.js';
 import {
   buildBoardScene,
   fitCameraToAspect,
@@ -29,6 +30,7 @@ export const BoardView: React.FC<BoardViewProps> = ({
   const graphRef = useRef<BoardSceneGraph | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const glRef = useRef<ExpoWebGLRenderingContext | null>(null);
+  const [glError, setGlError] = useState<string | null>(null);
   const touchStartRef = useRef<{ readonly x: number; readonly y: number } | null>(null);
 
   const renderFrame = (): void => {
@@ -36,8 +38,12 @@ export const BoardView: React.FC<BoardViewProps> = ({
     const graph = graphRef.current;
     const gl = glRef.current;
     if (!renderer || !graph || !gl) return;
-    renderer.render(graph.scene, graph.camera);
-    gl.endFrameEXP();
+    try {
+      renderer.render(graph.scene, graph.camera);
+      gl.endFrameEXP();
+    } catch (e) {
+      setGlError(e instanceof Error ? e.message : String(e));
+    }
   };
 
   useEffect(() => {
@@ -57,21 +63,26 @@ export const BoardView: React.FC<BoardViewProps> = ({
   }, [compiledLevel, state, hintOverlay]);
 
   const handleContextCreate = (gl: ExpoWebGLRenderingContext): void => {
-    glRef.current = gl;
-    const renderer = new THREE.WebGLRenderer({
-      context: gl,
-      antialias: true,
-    });
-    renderer.setSize(gl.drawingBufferWidth, gl.drawingBufferHeight);
-    renderer.setClearColor(new THREE.Color(colors.backgroundBottom), 1);
-    rendererRef.current = renderer;
+    try {
+      glRef.current = gl;
+      const renderer = new THREE.WebGLRenderer({
+        canvas: createGLCanvas(gl),
+        context: gl,
+        antialias: true,
+      });
+      renderer.setSize(gl.drawingBufferWidth, gl.drawingBufferHeight, false);
+      renderer.setClearColor(new THREE.Color(colors.backgroundBottom), 1);
+      rendererRef.current = renderer;
 
-    if (!graphRef.current) {
-      graphRef.current = buildBoardScene(compiledLevel);
+      if (!graphRef.current) {
+        graphRef.current = buildBoardScene(compiledLevel);
+      }
+      updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
+      fitCameraToAspect(graphRef.current, gl.drawingBufferWidth / gl.drawingBufferHeight);
+      renderFrame();
+    } catch (e) {
+      setGlError(e instanceof Error ? e.message : String(e));
     }
-    updateBoardScene(graphRef.current, compiledLevel, state, hintOverlay);
-    fitCameraToAspect(graphRef.current, gl.drawingBufferWidth / gl.drawingBufferHeight);
-    renderFrame();
   };
 
   const handleTouchStart = (event: GestureResponderEvent): void => {
@@ -100,12 +111,14 @@ export const BoardView: React.FC<BoardViewProps> = ({
       onTouchEnd={handleTouchEnd}
       testID="board-view"
     >
+      {glError !== null ? <Text style={styles.err}>Renderer error: {glError}</Text> : null}
       <GLView style={styles.glView} onContextCreate={handleContextCreate} msaaSamples={4} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  err: { position: 'absolute', zIndex: 2, top: 8, left: 8, right: 8, color: '#ffb4b4', fontSize: 12 },
   container: {
     flex: 1,
     width: '100%',

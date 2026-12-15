@@ -1,4 +1,10 @@
 import { registerRootComponent } from 'expo';
+import React from 'react';
 import { App } from './src/App.js';
+import { ErrorBoundary } from './src/ErrorBoundary.js';
 
-registerRootComponent(App);
+function Root(): React.ReactElement {
+  return React.createElement(ErrorBoundary, null, React.createElement(App));
+}
+
+registerRootComponent(Root);
