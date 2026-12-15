@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Block Puzzle – 100 Levels</title>
+<meta name="claude:search" content="A playable isometric rolling-block puzzle game with 100 pre-verified levels. Swipe or tap arrows to roll a 1x1x2 block onto the goal tile without falling off; later levels add fragile tiles, switches, bridges and split cubes. Has undo, restart and exact solver hints. Similar to Bloxorz.">
+<style>
+:root{--bg:#0b1020;--panel:#151c36;--line:#27325c;--text:#e8ecff;--dim:#8b96c4;--accent:#6c8cff;--gold:#fbbf24;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(120% 80% at 50% 0%,#18224a 0%,var(--bg) 60%)}
+.view.on{display:flex}
+#home{overflow-y:auto;padding-bottom:40px}
+.title{padding:28px 20px 6px;text-align:center}
+.title h1{margin:0;font-size:30px;letter-spacing:.12em}
+.title p{margin:6px 0 0;color:var(--dim);font-size:14px}
+.total{text-align:center;color:var(--gold);font-size:14px;margin:6px 0 10px}
+.chap{padding:10px 16px 0}
+.chap h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 4px 8px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lv{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 0 6px;text-align:center;font-weight:600}
+.lv small{display:block;color:var(--gold);font-size:11px;min-height:14px;letter-spacing:2px}
+.lv:active{transform:scale(.96)}
+</style>
+<div id="home" class="view on">
+  <div class="title"><h1>BLOCK PUZZLE</h1><p>Roll the block onto the glowing goal. 100 verified levels.</p></div>
+  <div class="total" id="total"></div>
+  <div id="chapters"></div>
+</div>
+<style>
+#game{touch-action:none}
+.hud{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.hud .mid{flex:1;text-align:center}
+.hud .mid b{display:block;font-size:15px}
+.hud .mid span{font-size:12px;color:var(--dim)}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
+.btn:active{transform:scale(.96)}
+.btn[disabled]{opacity:.35}
+.btn.pri{background:linear-gradient(180deg,#7b98ff,#5470e8);border-color:#7b98ff}
+#stage{flex:1;position:relative;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#banner{position:absolute;left:12px;right:12px;top:8px;background:#3a1620;border:1px solid var(--bad);color:#ffd7d7;border-radius:12px;padding:10px 12px;font-size:14px;text-align:center;display:none}
+#hintbar{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:4px 12px;font-size:20px}
+#hintbar .chip{background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:2px 9px;color:var(--gold)}
+#hintbar .note{font-size:13px;color:var(--dim)}
+.ctrls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px 12px}
+.ctrls .side{display:flex;flex-direction:column;gap:8px;flex:1}
+.dpad{display:grid;grid-template-columns:64px 64px;gap:8px}
+.dpad button{height:64px;font-size:26px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.dpad button:active{background:#25326a}
+.modal{position:absolute;inset:0;background:rgba(5,8,20,.72);display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+.modal.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:20px;letter-spacing:.08em}
+.stars{font-size:38px;letter-spacing:6px;color:#3a4678}
+.stars b{color:var(--gold);font-weight:400}
+.sub{color:var(--dim);font-size:14px}
+</style>
+<div id="game" class="view">
+  <div class="hud">
+    <button class="btn" id="bBack">‹ Levels</button>
+    <div class="mid"><b id="lvName">Level</b><span id="lvInfo"></span></div>
+    <button class="btn" id="bHint">Hint</button>
+  </div>
+  <div id="stage"><canvas id="cv"></canvas><div id="banner">This position cannot be won. Undo or restart.</div></div>
+  <div id="hintbar"></div>
+  <div class="ctrls">
+    <div class="side">
+      <button class="btn" id="bUndo">Undo</button>
+      <button class="btn" id="bSwap" style="display:none">Swap cube</button>
+      <button class="btn" id="bRestart">Restart</button>
+    </div>
+    <div class="dpad">
+      <button data-m="L" aria-label="up-left">↖</button><button data-m="U" aria-label="up-right">↗</button>
+      <button data-m="D" aria-label="down-left">↙</button><button data-m="R" aria-label="down-right">↘</button>
+    </div>
+  </div>
+  <div class="modal" id="mHint"><div class="card"><h3>HINT</h3><div class="sub">Exact solver hint from your current position.</div>
+    <button class="btn pri" data-t="1">Next move</button><button class="btn pri" data-t="3">Next 3 moves</button><button class="btn pri" data-t="99">Full solution</button><button class="btn" data-t="0">Close</button></div></div>
+  <div class="modal" id="mWin"><div class="card"><h3>LEVEL COMPLETE</h3><div class="stars" id="wStars"></div><div class="sub" id="wInfo"></div>
+    <button class="btn pri" id="wNext">Next level</button><button class="btn" id="wAgain">Play again</button><button class="btn" id="wMenu">Levels</button></div></div>
+  <div class="modal" id="mFall"><div class="card"><h3>FELL OFF</h3><div class="sub">The block dropped off the board.</div>
+    <button class="btn pri" id="fUndo">Undo last move</button><button class="btn" id="fRestart">Restart level</button></div></div>
+</div>
+
+<script>(()=>{var nt=Object.defineProperty;var st=(t,n)=>{for(var s in n)nt(t,s,{get:n[s],enumerable:!0})};var V={};st(V,{DIRS:()=>T,MOVE_CHARS:()=>U,RES:()=>h,analyze:()=>it,compile:()=>et,describe:()=>rt,hint:()=>ct,initState:()=>B,replay:()=>lt,roll:()=>X,step:()=>ot,stepInto:()=>j});var T=[[-1,0],[1,0],[0,-1],[0,1]],U="LRUDS",h={ILLEGAL:-1,FALL:0,OK:1,WIN:2};function X(t,n,s,e){let o=T[e];if(!o)throw new RangeError(`invalid move direction: ${e}`);let u=o[0],i=o[1];return s===0?u?[u>0?t+1:t-2,n,1]:[t,i>0?n+1:n-2,2]:s===1?u>0?[t+2,n,0]:u<0?[t-1,n,0]:[t,n+i,1]:i>0?[t,n+2,0]:i<0?[t,n-1,0]:[t+u,n,2]}function et(t){let n=r=>{throw new Error(`level ${t&&t.id}: ${r}`)};(!t||typeof t!="object")&&n("not an object");let s=t.w,e=t.h;(!Number.isInteger(s)||!Number.isInteger(e)||s<2||e<2||s>16||e>16)&&n("bad size");let o=s*e;(!Array.isArray(t.grid)||t.grid.length!==e)&&n("grid height mismatch");let u=new Uint8Array(o);for(let r=0;r<e;r++){let a=t.grid[r];(typeof a!="string"||a.length!==s)&&n(`grid row ${r} width mismatch`);let d=a;for(let c=0;c<s;c++){let I=d[c];I==="-"?u[r*s+c]=0:I==="n"?u[r*s+c]=1:I==="f"?u[r*s+c]=2:n(`bad grid char '${I}'`)}}let i=(r,a)=>((!Array.isArray(r)||r.length!==2||!Number.isInteger(r[0])||!Number.isInteger(r[1])||r[0]<0||r[0]>=s||r[1]<0||r[1]>=e)&&n(`${a} out of range`),r[1]*s+r[0]),f=new Int8Array(o).fill(-1),p=t.bridges??[];p.length>3&&n("max 3 bridges");let m=0;p.forEach((r,a)=>{r.id!==a&&n("bridge ids must be 0..n-1 in order"),(!Array.isArray(r.cells)||!r.cells.length)&&n("bridge without cells");for(let d of r.cells){let c=i(d,"bridge cell");u[c]===0&&n("bridge cell on void"),u[c]===2&&n("bridge cell may not be fragile"),f[c]!==-1&&n("cell in two bridges"),f[c]=a}r.open&&(m|=1<<a)});let M=i(t.start,"start"),w=i(t.goal,"goal");(u[M]!==1||u[w]!==1)&&n("start/goal must be normal tiles"),((f[M]??-1)>=0||(f[w]??-1)>=0)&&n("start/goal on bridge"),M===w&&n("start equals goal");let b=new Array(o).fill(null);for(let r of t.switches??[]){let a=i([r.x,r.y],"switch");u[a]===0&&n("switch on void"),(f[a]??-1)>=0&&n("switch on bridge"),a===w&&n("switch on goal"),r.type!=="soft"&&r.type!=="heavy"&&n("switch type"),b[a]&&n("two switches on one cell"),(!Array.isArray(r.targets)||!r.targets.length)&&n("switch without targets");let d=r.targets.map(c=>((!Number.isInteger(c.bridge)||c.bridge<0||c.bridge>=p.length)&&n("switch target bridge"),c.action!=="toggle"&&c.action!=="open"&&c.action!=="close"&&n("switch action"),[c.bridge,c.action]));b[a]={heavy:r.type==="heavy",acts:d}}let A=new Array(o).fill(null),g=t.splitters??[];for(let r of g){let a=i([r.x,r.y],"splitter"),d=i(r.a,"splitter cube a"),c=i(r.b,"splitter cube b");u[a]!==1&&n("splitter must be on a normal tile"),((f[a]??-1)>=0||a===w||a===M)&&n("splitter on bridge/goal/start"),A[a]&&n("two splitters on one cell");for(let x of[d,c])u[x]===0&&n("splitter cube cell on void"),(f[x]??-1)>=0&&n("splitter cube cell on bridge"),x===a&&n("splitter cube on splitter cell");d===c&&n("splitter cubes coincide");let I=d%s,G=(d-I)/s,l=c%s,y=(c-l)/s;Math.abs(I-l)+Math.abs(G-y)<2&&n("splitter cubes adjacent"),A[a]={a:d,b:c}}let F=p.length,N=1<<F,E=g.length>0,R=3*o+(E?2*o*o:0);return{def:t,W:s,H:e,N:o,kind:u,bridgeOf:f,switches:b,splitAt:A,start:M,goal:w,G:F,M:N,T:R,hasSplit:E,initMask:m,ns:0}}var B=t=>t.start*t.M+t.initMask,Q=(t,n,s)=>s==="toggle"?t^1<<n:s==="open"?t|1<<n:t&~(1<<n),L=(t,n,s)=>{let e=t.bridgeOf[n]??-1;return(t.kind[n]??0)!==0&&(e<0||(s>>e&1)===1)};function j(t,n,s,e){let{W:o,H:u,N:i,M:f}=t,p=n%f,m=(n-p)/f;if(m<3*i){if(s===4)return h.ILLEGAL;let W=Math.floor(m/i),v=m-W*i,H=v%o,Y=(v-H)/o,[S,$,K]=X(H,Y,W,s),_=K===1?S+1:S,J=K===2?$+1:$;if(S<0||$<0||_>=o||J>=u)return h.FALL;let k=$*o+S,z=K===0?k:J*o+_;if(!L(t,k,p)||!L(t,z,p)||K===0&&t.kind[k]===2)return h.FALL;let q=p;for(let P of K===0?[k]:[k,z]){let D=t.switches[P];if(D&&(!D.heavy||K===0)){for(let[Z,tt]of D.acts)q=Q(q,Z,tt);e&&e.push("sw:"+P)}}if(q!==p&&(!L(t,k,q)||!L(t,z,q)))return h.FALL;if(K===0&&k===t.goal)return t.ns=(0*i+k)*f+q,h.WIN;let C=K===0?t.splitAt[k]:null;return C?(e&&e.push("split:"+k),t.ns=(3*i+((C.a*i+C.b)*2+0))*f+q,h.OK):(t.ns=(K*i+$*o+S)*f+q,h.OK)}let M=m-3*i,w=M%2,b=(M-w)/2,A=b%i,g=(b-A)/i;if(s===4)return t.ns=(3*i+(b*2+(w^1)))*f+p,h.OK;let F=w===0?g:A,N=w===0?A:g,E=F%o,R=(F-E)/o,r=T[s];if(!r)return h.ILLEGAL;let a=E+r[0],d=R+r[1];if(a<0||d<0||a>=o||d>=u)return h.FALL;let c=d*o+a;if(!L(t,c,p))return h.FALL;if(c===N)return h.ILLEGAL;let I=p,G=t.switches[c];if(G&&!G.heavy){for(let[W,v]of G.acts)I=Q(I,W,v);e&&e.push("sw:"+c)}if(I!==p&&(!L(t,c,I)||!L(t,N,I)))return h.FALL;let l=N%o,y=(N-l)/o;if(Math.abs(a-l)+Math.abs(d-y)===1){e&&e.push("merge");let W=d===y?1:2,v=Math.min(a,l),H=Math.min(d,y);return t.ns=(W*i+H*o+v)*f+I,h.OK}let x=w===0?c:g,O=w===0?A:c;return t.ns=(3*i+((x*i+O)*2+w))*f+I,h.OK}function ot(t,n,s,e){let o=j(t,n,s,e);return{res:o,s:o===h.FALL||o===h.ILLEGAL?n:t.ns}}function rt(t,n){let{W:s,N:e,M:o}=t,u=n%o,i=(n-u)/o,f=g=>[g%s,Math.floor(g/s)],p=[];for(let g=0;g<t.G;g++)u>>g&1&&p.push(g);if(i<3*e){let g=Math.floor(i/e),F=i-g*e,[N,E]=f(F);return{mode:"block",cells:g===0?[[N,E]]:g===1?[[N,E],[N+1,E]]:[[N,E],[N,E+1]],open:p}}let m=i-3*e,M=m%2,w=(m-M)/2,b=w%e,A=(w-b)/e;return{mode:"split",cells:[f(A),f(b)],act:M,open:p}}function it(t,{maxStates:n=4e5}={}){let s=t.T*t.M,e=new Int32Array(s).fill(-1),o=new Int32Array(s).fill(-1),u=new Int8Array(s),i=new Float64Array(s),f=new Uint8Array(s),p=new Int32Array(s),m=[],M=[],w=0,b=0,A=B(t);for(e[A]=0,i[A]=1,p[b++]=A;w<b;){let l=p[w++];if(f[l])continue;let y=e[l],x=i[l];for(let O=0;O<5;O++){let W=j(t,l,O);if(W!==h.OK&&W!==h.WIN)continue;let v=t.ns;if(e[v]===-1){if(e[v]=y+1,o[v]=l,u[v]=O,i[v]=x,W===h.WIN&&(f[v]=1),p[b++]=v,b>n)return{tooBig:!0,par:-1}}else e[v]===y+1&&(i[v]=i[v]+x);m.push(l),M.push(v)}}let g=-1,F=[];for(let l=0;l<b;l++){let y=p[l];if(f[y]){F.push(y);let x=e[y];(g<0||x<g)&&(g=x)}}let N="",E=0;if(g>=0){let l=-1;for(let O of F)e[O]===g&&(E+=i[O],l<0&&(l=O));let y=l,x=[];for(;y!==A;)x.push(U[u[y]]),y=o[y];N=x.reverse().join("")}let R=new Int32Array(s).fill(-1),r=new Int32Array(m.length);for(let l=0;l<m.length;l++){let y=M[l];r[l]=R[y],R[y]=l}let a=new Int32Array(s).fill(-1),d=new Int32Array(b),c=0,I=0;for(let l of F)a[l]=0,d[I++]=l;for(;c<I;){let l=d[c++],y=a[l];for(let x=R[l];x!==-1;x=r[x]){let O=m[x];a[O]===-1&&(a[O]=y+1,d[I++]=O)}}let G=0;for(let l=0;l<b;l++)a[p[l]]===-1&&G++;return{visited:b,par:g,solution:N,count:E,deadRatio:G/b,dead:G,dist:e,dg:a,queue:p.subarray(0,b),wins:F.length,s0:A}}function ct(t,n){if((n-n%t.M)/t.M===t.goal)return{status:"won"};let s=new Map,e=new Map,o=new Map;s.set(n,0);let u=[n];for(let i=0;i<u.length;i++){let f=u[i],p=s.get(f);for(let m=0;m<5;m++){let M=j(t,f,m);if(M!==h.OK&&M!==h.WIN)continue;let w=t.ns;if(!s.has(w)){if(s.set(w,p+1),e.set(w,f),o.set(w,m),M===h.WIN){let b=[],A=w;for(;A!==n;)b.push(U[o.get(A)]),A=e.get(A);let g=b.reverse().join("");return{status:"solvable",move:g[0],remaining:g.length,path:g}}u.push(w)}}}return{status:"dead"}}function lt(t,n){let s=B(t),e=[];for(let o=0;o<n.length;o++){let u=n[o],i=U.indexOf(u),f=j(t,s,i,e);if(f===h.WIN)return{result:o===n.length-1?"win":"win-early",steps:o+1,events:e};if(f===h.FALL)return{result:"fall",steps:o+1,events:e};if(f===h.ILLEGAL)return{result:"illegal",steps:o+1,events:e};s=t.ns}return{result:"incomplete",steps:n.length,events:e}}window.CORE=V;})();
+</script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE, LEVELS=[{"id":1,"chapter":1,"chapterName":"First Steps","name":"1-1","w":3,"h":3,"grid":["n-n","nnn","nnn"],"start":[0,0],"goal":[2,0],"bridges":[],"switches":[],"splitters":[],"par":4,"stars":[4,5,7]},{"id":2,"chapter":1,"chapterName":"First Steps","name":"1-2","w":4,"h":3,"grid":["nnnn","--nn","--nn"],"start":[2,0],"goal":[0,0],"bridges":[],"switches":[],"splitters":[],"par":5,"stars":[5,7,8]},{"id":3,"chapter":1,"chapterName":"First Steps","name":"1-3","w":5,"h":4,"grid":["---nn","---n-","nnnn-","-nnn-"],"start":[3,0],"goal":[0,2],"bridges":[],"switches":[],"splitters":[],"par":5,"stars":[5,7,8]},{"id":4,"chapter":1,"chapterName":"First Steps","name":"1-4","w":3,"h":5,"grid":["nnn","nnn","-nn","-nn","-n-"],"start":[1,4],"goal":[2,0],"bridges":[],"switches":[],"splitters":[],"par":6,"stars":[6,8,10]},{"id":5,"chapter":1,"chapterName":"First Steps","name":"1-5","w":5,"h":6,"grid":["nnnnn","nnnnn","nn---","nn---","nn---","nnn--"],"start":[2,1],"goal":[2,5],"bridges":[],"switches":[],"splitters":[],"par":6,"stars":[6,8,10]},{"id":6,"chapter":1,"chapterName":"First Steps","name":"1-6","w":5,"h":3,"grid":["nnnnn","nnnnn","nnnnn"],"start":[3,0],"goal":[4,0],"bridges":[],"switches":[],"splitters":[],"par":3,"stars":[3,4,5]},{"id":7,"chapter":1,"chapterName":"First Steps","name":"1-7","w":4,"h":4,"grid":["-nnn","nnnn","nnnn","nnnn"],"start":[0,2],"goal":[3,0],"bridges":[],"switches":[],"splitters":[],"par":4,"stars":[4,5,7]},{"id":8,"chapter":1,"chapterName":"First Steps","name":"1-8","w":3,"h":4,"grid":["nnn","nnn","nnn","nnn"],"start":[0,3],"goal":[2,2],"bridges":[],"switches":[],"splitters":[],"par":7,"stars":[7,9,12]},{"id":9,"chapter":1,"chapterName":"First Steps","name":"1-9","w":5,"h":5,"grid":["--nn-","nnnn-","-nnnn","--nnn","--nnn"],"start":[0,1],"goal":[4,2],"bridges":[],"switches":[],"splitters":[],"par":6,"stars":[6,8,10]},{"id":10,"chapter":1,"chapterName":"First Steps","name":"1-10","w":5,"h":6,"grid":["--nnn","-nnnn","----n","n---n","nnnnn","nnnnn"],"start":[1,1],"goal":[0,3],"bridges":[],"switches":[],"splitters":[],"par":11,"stars":[11,14,18]},{"id":11,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-1","w":5,"h":6,"grid":["nfnnn","nn-nn","nfnnf","-nn--","-nn--","-nn--"],"start":[2,3],"goal":[4,0],"bridges":[],"switches":[],"splitters":[],"par":11,"stars":[11,14,18]},{"id":12,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-2","w":4,"h":4,"grid":["nnn-","nffn","nfnn","-nnn"],"start":[1,3],"goal":[2,2],"bridges":[],"switches":[],"splitters":[],"par":7,"stars":[7,9,12]},{"id":13,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-3","w":7,"h":3,"grid":["fnfn--n","nnnnnfn","nnnnnn-"],"start":[1,0],"goal":[3,1],"bridges":[],"switches":[],"splitters":[],"par":7,"stars":[7,9,12]},{"id":14,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-4","w":4,"h":6,"grid":["nnf-","nnnn","nnnf","--fn","--n-","--n-"],"start":[2,5],"goal":[0,0],"bridges":[],"switches":[],"splitters":[],"par":10,"stars":[10,13,16]},{"id":15,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-5","w":5,"h":6,"grid":["nnn--","nnf--","nnn--","nnn--","fnn--","nnnnn"],"start":[1,4],"goal":[0,3],"bridges":[],"switches":[],"splitters":[],"par":7,"stars":[7,9,12]},{"id":16,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-6","w":7,"h":4,"grid":["nnnnnnn","nnnnnnn","-nnfnnn","-nnnfn-"],"start":[4,2],"goal":[5,3],"bridges":[],"switches":[],"splitters":[],"par":6,"stars":[6,8,10]},{"id":17,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-7","w":5,"h":5,"grid":["nfnnn","nnnnn","nnnnn","nnnnn","----n"],"start":[2,3],"goal":[4,4],"bridges":[],"switches":[],"splitters":[],"par":8,"stars":[8,10,13]},{"id":18,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-8","w":4,"h":5,"grid":["nnn-","-nnn","nnnn","nnnf","nnnn"],"start":[1,3],"goal":[0,0],"bridges":[],"switches":[],"splitters":[],"par":10,"stars":[10,13,16]},{"id":19,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-9","w":4,"h":7,"grid":["nnn-","nn--","nn--","nnn-","nnn-","nnfn","-nnn"],"start":[1,5],"goal":[2,0],"bridges":[],"switches":[],"splitters":[],"par":11,"stars":[11,14,18]},{"id":20,"chapter":2,"chapterName":"Crumbling Tiles","name":"2-10","w":7,"h":7,"grid":["--n----","--nnn--","nnnnnn-","f--fnnn","n--nnnn","nfnnnnn","-n-----"],"start":[3,2],"goal":[2,0],"bridges":[],"switches":[],"splitters":[],"par":11,"stars":[11,14,18]},{"id":21,"chapter":3,"chapterName":"Soft Switches","name":"3-1","w":6,"h":5,"grid":["nnnnn-","nn-nnn","nnnn--","--nnn-","--nnn-"],"start":[5,1],"goal":[3,2],"bridges":[{"id":0,"open":false,"cells":[[1,1],[0,2],[1,2]]}],"switches":[{"x":2,"y":0,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":22,"chapter":3,"chapterName":"Soft Switches","name":"3-2","w":5,"h":6,"grid":["-nnnn","-n--n","-nnnn","nnn-n","nn---","nn---"],"start":[3,2],"goal":[4,3],"bridges":[{"id":0,"open":false,"cells":[[3,0],[4,0],[4,1],[4,2]]}],"switches":[{"x":1,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":12,"stars":[12,15,20]},{"id":23,"chapter":3,"chapterName":"Soft Switches","name":"3-3","w":5,"h":6,"grid":["n----","n----","n----","nnn-n","nnnnn","nnnnn"],"start":[4,3],"goal":[0,0],"bridges":[{"id":0,"open":false,"cells":[[0,3],[0,1],[0,2]]}],"switches":[{"x":3,"y":4,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":8,"stars":[8,10,13]},{"id":24,"chapter":3,"chapterName":"Soft Switches","name":"3-4","w":7,"h":6,"grid":["nnn----","nnn----","nnnn---","-n-n---","---n---","---nnnn"],"start":[1,3],"goal":[6,5],"bridges":[{"id":0,"open":false,"cells":[[4,5],[5,5]]}],"switches":[{"x":3,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":11,"stars":[11,14,18]},{"id":25,"chapter":3,"chapterName":"Soft Switches","name":"3-5","w":7,"h":6,"grid":["nnnnn--","nnnnnnn","n--nnnn","---nn-n","---nnnn","---nnn-"],"start":[3,5],"goal":[0,2],"bridges":[{"id":0,"open":false,"cells":[[2,1],[1,0],[1,1]]}],"switches":[{"x":5,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":9,"stars":[9,12,15]},{"id":26,"chapter":3,"chapterName":"Soft Switches","name":"3-6","w":5,"h":8,"grid":["--nnn","--nnn","nnn-n","nnnn-","nnnn-","nnnn-","--nn-","--nn-"],"start":[1,5],"goal":[4,2],"bridges":[{"id":0,"open":false,"cells":[[2,0],[2,1]]}],"switches":[{"x":2,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":9,"stars":[9,12,15]},{"id":27,"chapter":3,"chapterName":"Soft Switches","name":"3-7","w":5,"h":7,"grid":["-nnn-","-nnn-","-nnn-","nnnn-","nnnn-","--nn-","--nnn"],"start":[2,4],"goal":[4,6],"bridges":[{"id":0,"open":false,"cells":[[3,4],[2,5],[3,5],[2,6]]}],"switches":[{"x":3,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":28,"chapter":3,"chapterName":"Soft Switches","name":"3-8","w":6,"h":6,"grid":["nnnnnn","nnnnnn","nnnnnn","nn----","nn----","nnn---"],"start":[4,2],"goal":[2,5],"bridges":[{"id":0,"open":false,"cells":[[1,4],[0,5],[1,5]]}],"switches":[{"x":5,"y":0,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":29,"chapter":3,"chapterName":"Soft Switches","name":"3-9","w":6,"h":6,"grid":["--nnn-","--nnnn","----nn","-nnn-n","nnnnnn","nnnnnn"],"start":[4,1],"goal":[0,5],"bridges":[{"id":0,"open":false,"cells":[[2,3],[1,4],[2,4]]}],"switches":[{"x":5,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":14,"stars":[14,18,23]},{"id":30,"chapter":3,"chapterName":"Soft Switches","name":"3-10","w":7,"h":6,"grid":["n---nn-","n---nnn","n--nnn-","nn-nnn-","nnnnnn-","nnnnnn-"],"start":[4,2],"goal":[0,0],"bridges":[{"id":0,"open":false,"cells":[[2,4],[2,5],[1,4]]}],"switches":[{"x":5,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":15,"stars":[15,19,24]},{"id":31,"chapter":4,"chapterName":"Heavy Switches","name":"4-1","w":6,"h":5,"grid":["-n----","-n----","-n-nnn","nnnnnn","nnnnnn"],"start":[1,0],"goal":[2,4],"bridges":[{"id":0,"open":false,"cells":[[4,3],[5,2]]}],"switches":[{"x":1,"y":3,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":32,"chapter":4,"chapterName":"Heavy Switches","name":"4-2","w":7,"h":5,"grid":["--n----","nnn--n-","nnn--nn","nnnnnnn","----nnn"],"start":[5,1],"goal":[2,0],"bridges":[{"id":0,"open":false,"cells":[[1,1],[1,2],[2,1],[2,2]]}],"switches":[{"x":0,"y":3,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":12,"stars":[12,15,20]},{"id":33,"chapter":4,"chapterName":"Heavy Switches","name":"4-3","w":5,"h":7,"grid":["-nnnn","-nnnn","-nnnn","--nnn","--n--","nnn--","nnn--"],"start":[2,5],"goal":[1,0],"bridges":[{"id":0,"open":false,"cells":[[1,1],[1,2]]},{"id":1,"open":false,"cells":[[4,2],[3,1],[4,1],[3,0]]}],"switches":[{"x":2,"y":0,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":6,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":34,"chapter":4,"chapterName":"Heavy Switches","name":"4-4","w":7,"h":6,"grid":["-nn----","nn-----","nn-nnn-","nnnnnnn","nn-nnnn","---nnnn"],"start":[3,2],"goal":[1,0],"bridges":[{"id":0,"open":false,"cells":[[0,1],[0,2],[1,1]]},{"id":1,"open":false,"cells":[[4,5],[3,4],[3,5],[1,3]]}],"switches":[{"x":3,"y":3,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":6,"y":3,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":35,"chapter":4,"chapterName":"Heavy Switches","name":"4-5","w":7,"h":6,"grid":["nnnnnn-","nnnnnnn","nnnn--n","---nnnn","----nnn","----nnn"],"start":[4,3],"goal":[6,1],"bridges":[{"id":0,"open":false,"cells":[[4,1],[5,1],[6,2]]}],"switches":[{"x":3,"y":0,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":11,"stars":[11,14,18]},{"id":36,"chapter":4,"chapterName":"Heavy Switches","name":"4-6","w":5,"h":6,"grid":["nnnn-","nnnnn","nnn--","nnnn-","nnnn-","nnnn-"],"start":[4,1],"goal":[3,3],"bridges":[{"id":0,"open":false,"cells":[[1,3],[2,3]]},{"id":1,"open":false,"cells":[[2,4],[2,5],[3,4],[3,5]]}],"switches":[{"x":0,"y":0,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":3,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":10,"stars":[10,13,16]},{"id":37,"chapter":4,"chapterName":"Heavy Switches","name":"4-7","w":6,"h":4,"grid":["--nnnn","n-nnnn","nnnnnn","nnnn--"],"start":[3,3],"goal":[0,1],"bridges":[{"id":0,"open":false,"cells":[[1,3],[0,2],[0,3]]},{"id":1,"open":false,"cells":[[2,1],[2,2],[2,3],[1,2]]}],"switches":[{"x":2,"y":0,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":5,"y":0,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":13,"stars":[13,17,21]},{"id":38,"chapter":4,"chapterName":"Heavy Switches","name":"4-8","w":6,"h":6,"grid":["nnnnnn","nnnnnn","nnnn-n","nnnn--","nnn---","nnn---"],"start":[2,1],"goal":[5,2],"bridges":[{"id":0,"open":false,"cells":[[1,0],[2,0],[3,0],[4,0]]}],"switches":[{"x":0,"y":5,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":15,"stars":[15,19,24]},{"id":39,"chapter":4,"chapterName":"Heavy Switches","name":"4-9","w":6,"h":6,"grid":["nnnnnn","nnnnnn","nnnn-n","--n-nn","--n-nn","--n-n-"],"start":[2,5],"goal":[4,5],"bridges":[{"id":0,"open":false,"cells":[[5,2],[5,3]]},{"id":1,"open":false,"cells":[[4,0],[4,1],[5,0],[5,1]]}],"switches":[{"x":3,"y":2,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":2,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":15,"stars":[15,19,24]},{"id":40,"chapter":4,"chapterName":"Heavy Switches","name":"4-10","w":8,"h":5,"grid":["-----nnn","--nnnnnn","nnnn--nn","nnnnnnn-","nn-nnn--"],"start":[3,4],"goal":[0,2],"bridges":[{"id":0,"open":false,"cells":[[3,2],[1,2]]},{"id":1,"open":false,"cells":[[1,4],[0,3],[0,4]]}],"switches":[{"x":4,"y":1,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":5,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":15,"stars":[15,19,24]},{"id":41,"chapter":5,"chapterName":"Switch Networks","name":"5-1","w":7,"h":8,"grid":["nnnnnn-","n-nnnn-","n------","n-----n","nn--nnn","nnn-nnn","-nnnn--","---n---"],"start":[6,3],"goal":[3,1],"bridges":[{"id":0,"open":false,"cells":[[2,0],[3,0]]},{"id":1,"open":false,"cells":[[0,1],[0,2],[0,0]]}],"switches":[{"x":0,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":5,"y":5,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":2,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":16,"stars":[16,20,26]},{"id":42,"chapter":5,"chapterName":"Switch Networks","name":"5-2","w":7,"h":7,"grid":["---nn--","---nn--","-nnnn--","nnn-n--","nnnnnnn","nnn----","nnn----"],"start":[6,4],"goal":[4,2],"bridges":[{"id":0,"open":false,"cells":[[3,2],[3,0],[3,1]]},{"id":1,"open":false,"cells":[[1,2],[2,2]]}],"switches":[{"x":2,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":4,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":12,"stars":[12,15,20]},{"id":43,"chapter":5,"chapterName":"Switch Networks","name":"5-3","w":7,"h":8,"grid":["-nn----","-nn----","-nn-nnn","nnn--nn","nnnn-nn","n---nnn","nnnnn--","nnnnn--"],"start":[1,2],"goal":[4,2],"bridges":[{"id":0,"open":false,"cells":[[5,3],[6,3],[5,2],[6,2]]},{"id":1,"open":false,"cells":[[0,6],[0,7],[1,6]]}],"switches":[{"x":4,"y":5,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":4,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":3,"y":4,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":16,"stars":[16,20,26]},{"id":44,"chapter":5,"chapterName":"Switch Networks","name":"5-4","w":8,"h":7,"grid":["---nnn--","--nnnn--","--nnnnn-","--nnn-nn","nnnnnnnn","--nnnnnn","---nn---"],"start":[2,3],"goal":[0,4],"bridges":[{"id":0,"open":false,"cells":[[3,4],[1,4]]},{"id":1,"open":false,"cells":[[7,5],[5,5],[6,5]]}],"switches":[{"x":4,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":6,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":4,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":13,"stars":[13,17,21]},{"id":45,"chapter":5,"chapterName":"Switch Networks","name":"5-5","w":4,"h":7,"grid":["nnn-","nnnn","n-nn","n-nn","nnnn","nnnn","-nnn"],"start":[2,4],"goal":[3,6],"bridges":[{"id":0,"open":false,"cells":[[0,5],[1,4]]},{"id":1,"open":false,"cells":[[2,5],[3,4]]}],"switches":[{"x":0,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":3,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":1,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":13,"stars":[13,17,21]},{"id":46,"chapter":5,"chapterName":"Switch Networks","name":"5-6","w":5,"h":9,"grid":["--nnn","-nnnn","-nnnn","-nnnn","---nn","-nnnn","nnn--","nnn--","n----"],"start":[3,1],"goal":[0,8],"bridges":[{"id":0,"open":false,"cells":[[0,6],[0,7]]},{"id":1,"open":false,"cells":[[1,6],[1,7]]}],"switches":[{"x":2,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":5,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":1,"y":5,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":13,"stars":[13,17,21]},{"id":47,"chapter":5,"chapterName":"Switch Networks","name":"5-7","w":6,"h":9,"grid":["--nnn-","-nnnn-","-nnnnn","-nnnn-","nnn---","nnn---","n----n","nnnnnn","nnnnnn"],"start":[1,3],"goal":[5,6],"bridges":[{"id":0,"open":false,"cells":[[2,8],[3,7],[3,8]]},{"id":1,"open":false,"cells":[[0,4],[0,5],[0,7]]}],"switches":[{"x":0,"y":6,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":3,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":5,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":14,"stars":[14,18,23]},{"id":48,"chapter":5,"chapterName":"Switch Networks","name":"5-8","w":9,"h":4,"grid":["nnnnnnnnn","nnnnnnnnn","nnnn----n","-nn------"],"start":[2,3],"goal":[8,2],"bridges":[{"id":0,"open":false,"cells":[[4,0],[4,1],[5,0],[5,1]]},{"id":1,"open":false,"cells":[[6,0],[6,1],[7,0]]}],"switches":[{"x":0,"y":2,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":1,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":17,"stars":[17,22,28]},{"id":49,"chapter":5,"chapterName":"Switch Networks","name":"5-9","w":9,"h":7,"grid":["--nnnnnnn","--nnnnnnn","--nnnnnnn","-nnn--nnn","nn-----n-","nnn------","n-n------"],"start":[6,1],"goal":[0,6],"bridges":[{"id":0,"open":false,"cells":[[3,3],[1,3]]},{"id":1,"open":false,"cells":[[2,3],[1,4]]}],"switches":[{"x":8,"y":0,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":5,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":2,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[],"par":20,"stars":[20,25,32]},{"id":50,"chapter":5,"chapterName":"Switch Networks","name":"5-10","w":6,"h":8,"grid":["-nnnn-","-nnnn-","nnnnn-","-nfnnn","--nfnn","---nnn","---nnn","---nnn"],"start":[3,2],"goal":[1,0],"bridges":[{"id":0,"open":false,"cells":[[2,2],[1,2],[1,3],[1,1]]},{"id":1,"open":false,"cells":[[2,1],[3,3],[2,0]]}],"switches":[{"x":4,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":4,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":0,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[],"par":15,"stars":[15,19,24]},{"id":51,"chapter":6,"chapterName":"Twin Cubes","name":"6-1","w":6,"h":5,"grid":["nnn---","nnnnnn","nnnnnn","nn--nn","nnn-nn"],"start":[4,3],"goal":[2,4],"bridges":[],"switches":[],"splitters":[],"par":10,"stars":[10,13,16]},{"id":52,"chapter":6,"chapterName":"Twin Cubes","name":"6-2","w":5,"h":6,"grid":["n----","nn---","nn---","nn---","nn---","nnnnn"],"start":[1,3],"goal":[4,5],"bridges":[],"switches":[],"splitters":[{"x":0,"y":3,"a":[0,5],"b":[0,0]}],"par":12,"stars":[12,15,20]},{"id":53,"chapter":6,"chapterName":"Twin Cubes","name":"6-3","w":7,"h":7,"grid":["-----n-","-----n-","-----n-","nnn--nn","n-n----","nnnnn--","nnnnnnn"],"start":[5,0],"goal":[6,6],"bridges":[],"switches":[],"splitters":[{"x":5,"y":3,"a":[4,5],"b":[1,3]}],"par":12,"stars":[12,15,20]},{"id":54,"chapter":6,"chapterName":"Twin Cubes","name":"6-4","w":5,"h":4,"grid":["nnnnn","nnnnn","nn-nn","nnnnn"],"start":[3,1],"goal":[2,3],"bridges":[],"switches":[],"splitters":[{"x":1,"y":0,"a":[0,1],"b":[3,0]}],"par":13,"stars":[13,17,21]},{"id":55,"chapter":6,"chapterName":"Twin Cubes","name":"6-5","w":3,"h":7,"grid":["nnn","nnn","n-n","-nn","-nn","nnn","n-n"],"start":[1,3],"goal":[0,2],"bridges":[],"switches":[],"splitters":[{"x":2,"y":6,"a":[0,6],"b":[1,3]}],"par":12,"stars":[12,15,20]},{"id":56,"chapter":6,"chapterName":"Twin Cubes","name":"6-6","w":6,"h":4,"grid":["nnn-n-","nn-nnn","nn-nnn","nnnnnn"],"start":[5,1],"goal":[0,0],"bridges":[],"switches":[],"splitters":[{"x":2,"y":0,"a":[1,1],"b":[0,2]}],"par":11,"stars":[11,14,18]},{"id":57,"chapter":6,"chapterName":"Twin Cubes","name":"6-7","w":5,"h":6,"grid":["-nnnn","-nnnn","nn--n","nnnn-","nnnn-","--nn-"],"start":[1,2],"goal":[1,1],"bridges":[],"switches":[],"splitters":[{"x":4,"y":2,"a":[3,5],"b":[1,3]}],"par":12,"stars":[12,15,20]},{"id":58,"chapter":6,"chapterName":"Twin Cubes","name":"6-8","w":5,"h":8,"grid":["nnnnn","n-nnn","n-n--","--nnn","--nnn","---nn","---nn","---nn"],"start":[3,5],"goal":[2,1],"bridges":[],"switches":[],"splitters":[{"x":2,"y":2,"a":[0,0],"b":[0,2]}],"par":11,"stars":[11,14,18]},{"id":59,"chapter":6,"chapterName":"Twin Cubes","name":"6-9","w":7,"h":6,"grid":["-nnnn--","-n--n--","-nn-n--","-nn-n--","nnn---n","-nnnnnn"],"start":[1,3],"goal":[2,2],"bridges":[],"switches":[],"splitters":[{"x":4,"y":3,"a":[6,4],"b":[5,5]}],"par":13,"stars":[13,17,21]},{"id":60,"chapter":6,"chapterName":"Twin Cubes","name":"6-10","w":6,"h":8,"grid":["---n--","--nnn-","nnnnnn","nnnnnn","nnn-nn","n--n-n","---nnn","---nnn"],"start":[3,5],"goal":[5,4],"bridges":[],"switches":[],"splitters":[{"x":4,"y":2,"a":[1,2],"b":[5,3]}],"par":12,"stars":[12,15,20]},{"id":61,"chapter":7,"chapterName":"Twin Bridges","name":"7-1","w":6,"h":6,"grid":["-nnnnn","nnnnnn","--nnn-","--nn--","---n--","---n--"],"start":[2,1],"goal":[0,1],"bridges":[{"id":0,"open":false,"cells":[[3,0],[1,0]]}],"switches":[{"x":2,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":3,"y":1,"a":[2,0],"b":[3,5]}],"par":12,"stars":[12,15,20]},{"id":62,"chapter":7,"chapterName":"Twin Bridges","name":"7-2","w":5,"h":7,"grid":["-nnnn","nnnnn","nnnnn","nnnn-","nn---","nn---","nnn--"],"start":[1,0],"goal":[2,6],"bridges":[{"id":0,"open":false,"cells":[[2,1],[2,2],[1,1]]}],"switches":[{"x":4,"y":0,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":2,"y":3,"a":[0,1],"b":[0,3]}],"par":13,"stars":[13,17,21]},{"id":63,"chapter":7,"chapterName":"Twin Bridges","name":"7-3","w":5,"h":6,"grid":["---n-","--nn-","nnnn-","nnnnn","nn-nn","nnnnn"],"start":[3,0],"goal":[4,5],"bridges":[{"id":0,"open":false,"cells":[[2,5],[3,5],[3,3],[3,4]]}],"switches":[{"x":0,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":2,"y":2,"a":[0,4],"b":[1,5]}],"par":13,"stars":[13,17,21]},{"id":64,"chapter":7,"chapterName":"Twin Bridges","name":"7-4","w":8,"h":6,"grid":["-nnnn---","-nnnnn--","nnnnnnn-","-----nn-","-----nn-","-----nnn"],"start":[1,2],"goal":[7,5],"bridges":[{"id":0,"open":false,"cells":[[3,2],[5,1],[5,2]]}],"switches":[{"x":2,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":4,"y":2,"a":[0,2],"b":[6,2]}],"par":14,"stars":[14,18,23]},{"id":65,"chapter":7,"chapterName":"Twin Bridges","name":"7-5","w":6,"h":7,"grid":["nnnnn-","nnnnnn","---nnn","---nnn","---nn-","---nn-","---nn-"],"start":[3,4],"goal":[2,1],"bridges":[{"id":0,"open":false,"cells":[[5,3],[3,2],[3,1],[3,0]]},{"id":1,"open":false,"cells":[[2,0],[0,0],[1,0],[0,1]]}],"switches":[{"x":4,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":3,"y":5,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":4,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":5,"y":1,"a":[3,3],"b":[4,0]}],"par":13,"stars":[13,17,21]},{"id":66,"chapter":7,"chapterName":"Twin Bridges","name":"7-6","w":6,"h":6,"grid":["nnn---","-nnnnn","-nn---","nnnn-n","nn-nnn","nnnnn-"],"start":[3,3],"goal":[5,4],"bridges":[{"id":0,"open":false,"cells":[[3,4],[4,4]]},{"id":1,"open":false,"cells":[[1,5],[2,5],[3,5],[4,5]]}],"switches":[{"x":1,"y":4,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":0,"y":0,"a":[1,2],"b":[0,3]}],"par":12,"stars":[12,15,20]},{"id":67,"chapter":7,"chapterName":"Twin Bridges","name":"7-7","w":6,"h":6,"grid":["nnn---","-nn---","-nn---","nnnnnn","nnnnnn","nn---n"],"start":[2,0],"goal":[5,5],"bridges":[{"id":0,"open":false,"cells":[[5,3],[5,4]]},{"id":1,"open":false,"cells":[[3,4],[4,3],[4,4]]}],"switches":[{"x":3,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":0,"y":3,"a":[2,2],"b":[0,0]}],"par":16,"stars":[16,20,26]},{"id":68,"chapter":7,"chapterName":"Twin Bridges","name":"7-8","w":6,"h":7,"grid":["-nnn--","nnnnn-","nn--n-","nn--n-","--n-n-","-nnnnn","nnnnnn"],"start":[4,4],"goal":[5,5],"bridges":[{"id":0,"open":false,"cells":[[1,5],[1,6],[2,6]]},{"id":1,"open":false,"cells":[[0,1],[0,2],[2,5]]}],"switches":[{"x":1,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":0,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":0,"y":3,"a":[2,4],"b":[0,6]}],"par":15,"stars":[15,19,24]},{"id":69,"chapter":7,"chapterName":"Twin Bridges","name":"7-9","w":8,"h":7,"grid":["nn------","nn------","nnn-----","nnn-----","nnn----n","nnnnnnnn","nnnnnnnn"],"start":[2,2],"goal":[7,4],"bridges":[{"id":0,"open":false,"cells":[[5,5],[5,6]]},{"id":1,"open":false,"cells":[[1,5],[1,6],[2,5],[2,6]]}],"switches":[{"x":1,"y":0,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":2,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":0,"y":2,"a":[1,4],"b":[0,6]}],"par":16,"stars":[16,20,26]},{"id":70,"chapter":7,"chapterName":"Twin Bridges","name":"7-10","w":6,"h":7,"grid":["---n--","-nnn--","nnnn--","nnnnnn","nnfnnn","n-----","n-----"],"start":[2,3],"goal":[3,0],"bridges":[{"id":0,"open":false,"cells":[[3,3],[3,1],[3,2]]},{"id":1,"open":false,"cells":[[4,3],[5,3]]}],"switches":[{"x":4,"y":4,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":3,"y":4,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":1,"y":3,"a":[0,5],"b":[0,2]}],"par":13,"stars":[13,17,21]},{"id":71,"chapter":8,"chapterName":"Fragile Twins","name":"8-1","w":8,"h":6,"grid":["----nnn-","fnn-nnnn","fnnn-nf-","nnn---n-","nnn-----","nnn-----"],"start":[2,1],"goal":[6,0],"bridges":[{"id":0,"open":false,"cells":[[4,0],[5,0]]}],"switches":[{"x":6,"y":1,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":7,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":3,"y":2,"a":[6,3],"b":[5,2]}],"par":14,"stars":[14,18,23]},{"id":72,"chapter":8,"chapterName":"Fragile Twins","name":"8-2","w":8,"h":6,"grid":["nnn-----","nnn-----","nfnnnfn-","nnn--nnn","nnn-----","nfn-----"],"start":[3,2],"goal":[7,3],"bridges":[{"id":0,"open":false,"cells":[[4,2],[5,3]]}],"switches":[{"x":0,"y":4,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":2,"y":2,"a":[6,2],"b":[1,4]}],"par":15,"stars":[15,19,24]},{"id":73,"chapter":8,"chapterName":"Fragile Twins","name":"8-3","w":5,"h":8,"grid":["nfn--","nnn--","n-nn-","nnnnn","nn--n","nn--n","-fnnn","nnnn-"],"start":[2,2],"goal":[1,4],"bridges":[{"id":0,"open":false,"cells":[[4,5],[4,6],[2,6]]}],"switches":[{"x":0,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":0,"y":2,"a":[3,2],"b":[1,3]}],"par":15,"stars":[15,19,24]},{"id":74,"chapter":8,"chapterName":"Fragile Twins","name":"8-4","w":8,"h":7,"grid":["nnffnnn-","nnn-nnnn","-----nnn","-----nn-","----nnnn","----nnnn","----nnnn"],"start":[7,4],"goal":[2,1],"bridges":[{"id":0,"open":false,"cells":[[5,3],[6,3],[6,2],[5,1]]}],"switches":[{"x":4,"y":4,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":4,"y":0,"a":[5,2],"b":[0,0]}],"par":16,"stars":[16,20,26]},{"id":75,"chapter":8,"chapterName":"Fragile Twins","name":"8-5","w":5,"h":7,"grid":["nn---","nnnnn","nnn--","nnn-n","nnnnn","nn-nn","nfnnn"],"start":[1,5],"goal":[4,6],"bridges":[{"id":0,"open":false,"cells":[[2,1],[0,4],[0,6],[2,6]]}],"switches":[{"x":1,"y":0,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":4,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":0,"y":1,"a":[0,3],"b":[0,5]}],"par":15,"stars":[15,19,24]},{"id":76,"chapter":8,"chapterName":"Fragile Twins","name":"8-6","w":7,"h":7,"grid":["nnnnnnn","nnnfnnn","nfnnnn-","n----nn","n-fnnnn","--nn---","-nnn---"],"start":[3,2],"goal":[1,6],"bridges":[{"id":0,"open":false,"cells":[[2,5],[3,5],[2,6]]}],"switches":[{"x":0,"y":2,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":4,"y":2,"a":[6,3],"b":[4,0]}],"par":18,"stars":[18,23,29]},{"id":77,"chapter":8,"chapterName":"Fragile Twins","name":"8-7","w":9,"h":5,"grid":["nnn------","fnn---n--","nnnn--fnn","-nnnnnnnn","--n---nnn"],"start":[2,2],"goal":[7,2],"bridges":[{"id":0,"open":false,"cells":[[8,2],[8,3],[8,4]]},{"id":1,"open":false,"cells":[[7,3],[3,3],[4,3]]}],"switches":[{"x":5,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":2,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":1,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":3,"y":2,"a":[6,3],"b":[1,2]}],"par":16,"stars":[16,20,26]},{"id":78,"chapter":8,"chapterName":"Fragile Twins","name":"8-8","w":7,"h":6,"grid":["--nn---","nnn----","fnn-nnn","nnnnnnn","-nnnnnf","---nn-n"],"start":[2,1],"goal":[6,5],"bridges":[{"id":0,"open":false,"cells":[[6,2],[6,3]]},{"id":1,"open":false,"cells":[[5,4],[4,3],[5,3],[4,2]]}],"switches":[{"x":3,"y":4,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":2,"y":3,"a":[1,4],"b":[3,0]}],"par":17,"stars":[17,22,28]},{"id":79,"chapter":8,"chapterName":"Fragile Twins","name":"8-9","w":8,"h":8,"grid":["------nn","---n-nnn","---nnnnn","---n--nn","---nnnnn","n----fnn","nnnnnnnn","nnnnnnnn"],"start":[3,2],"goal":[0,5],"bridges":[{"id":0,"open":false,"cells":[[2,7],[1,6],[1,7]]}],"switches":[{"x":6,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":5,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":6,"y":2,"a":[3,1],"b":[6,5]}],"par":20,"stars":[20,25,32]},{"id":80,"chapter":8,"chapterName":"Fragile Twins","name":"8-10","w":7,"h":6,"grid":["nn--nn-","nnn-nn-","nnnfnnn","-nnn-nn","--nnnn-","---nnn-"],"start":[3,4],"goal":[0,2],"bridges":[{"id":0,"open":false,"cells":[[3,5],[4,5]]},{"id":1,"open":false,"cells":[[4,0],[4,1]]}],"switches":[{"x":2,"y":4,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":5,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":4,"y":2,"a":[6,3],"b":[2,1]}],"par":21,"stars":[21,27,34]},{"id":81,"chapter":9,"chapterName":"Labyrinths","name":"9-1","w":11,"h":8,"grid":["nn---------","nn---------","nnnn-------","fnnnn------","nnn--------","nnf--nnnn--","nnn-nnnnn--","nn-nnnnnnnn"],"start":[2,6],"goal":[10,7],"bridges":[{"id":0,"open":false,"cells":[[1,6],[1,7]]},{"id":1,"open":false,"cells":[[0,6],[0,7],[4,7]]}],"switches":[{"x":2,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":2,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":4,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":1,"y":5,"a":[3,7],"b":[4,6]}],"par":21,"stars":[21,27,34]},{"id":82,"chapter":9,"chapterName":"Labyrinths","name":"9-2","w":11,"h":7,"grid":["nn---------","nn---------","nnn-----n--","nnn----nnnn","nnnn-nnnnnn","nnnn-nfn-nn","--ffnnn----"],"start":[9,3],"goal":[3,4],"bridges":[{"id":0,"open":false,"cells":[[0,0],[0,1]]},{"id":1,"open":false,"cells":[[5,6],[6,6],[4,6]]}],"switches":[{"x":10,"y":4,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":10,"y":5,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":2,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":7,"y":4,"a":[8,2],"b":[5,4]}],"par":22,"stars":[22,28,36]},{"id":83,"chapter":9,"chapterName":"Labyrinths","name":"9-3","w":8,"h":10,"grid":["----n---","-nnnn---","nn-nn---","---nn---","--nnfnnn","-nnnnnnn","-nnnnnnn","-nnnnnnn","--fn--n-","--nnn---"],"start":[5,6],"goal":[4,9],"bridges":[{"id":0,"open":false,"cells":[[1,7],[2,7],[3,8]]},{"id":1,"open":false,"cells":[[3,3],[4,5],[3,5]]}],"switches":[{"x":2,"y":1,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":4,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":0,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":2,"y":4,"a":[5,5],"b":[1,2]}],"par":22,"stars":[22,28,36]},{"id":84,"chapter":9,"chapterName":"Labyrinths","name":"9-4","w":7,"h":10,"grid":["------n","----nnn","----nnn","------n","------n","------n","--nnnnn","--nnnnf","nnnnn-n","nnn---n"],"start":[2,8],"goal":[6,1],"bridges":[{"id":0,"open":false,"cells":[[4,2],[5,2],[4,1],[5,1]]},{"id":1,"open":false,"cells":[[6,3],[6,4]]}],"switches":[{"x":4,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":3,"y":6,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":0,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":6,"y":9,"a":[3,8],"b":[6,6]}],"par":20,"stars":[20,25,32]},{"id":85,"chapter":9,"chapterName":"Labyrinths","name":"9-5","w":9,"h":7,"grid":["---n-----","--fnn----","nnnnnnfnn","nnnnnnnnn","nn-----nn","nn-nnn-nn","----fnnnn"],"start":[3,5],"goal":[0,2],"bridges":[{"id":0,"open":false,"cells":[[5,3],[4,2]]},{"id":1,"open":false,"cells":[[0,3],[1,2]]}],"switches":[{"x":8,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":5,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":3,"y":0,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":6,"y":3,"a":[8,2],"b":[3,2]}],"par":23,"stars":[23,29,37]},{"id":86,"chapter":9,"chapterName":"Labyrinths","name":"9-6","w":11,"h":8,"grid":["--------nnf","----nn--nnn","-nnnnnnnnnn","nnn--nnnn-n","nn----n----","nnnnn------","-nnnn------","-nnnn------"],"start":[5,3],"goal":[4,7],"bridges":[{"id":0,"open":false,"cells":[[3,6],[4,5],[4,6]]},{"id":1,"open":false,"cells":[[7,2],[5,1]]}],"switches":[{"x":1,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":8,"y":0,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":10,"y":3,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":5,"y":2,"a":[2,3],"b":[6,4]}],"par":22,"stars":[22,28,36]},{"id":87,"chapter":9,"chapterName":"Labyrinths","name":"9-7","w":11,"h":11,"grid":["-----nnn---","-----nnnn--","-----nnnn--","-----nnnn--","------nf---","-------n---","-------n---","------nn---","nnnnnnnnn-n","nn---nnnnnn","nn---nnnnf-"],"start":[8,3],"goal":[0,8],"bridges":[{"id":0,"open":false,"cells":[[1,9],[1,10],[0,9]]},{"id":1,"open":false,"cells":[[5,8],[6,8],[2,8],[3,8]]}],"switches":[{"x":4,"y":8,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":7,"y":10,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":7,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":7,"y":9,"a":[10,9],"b":[8,8]}],"par":20,"stars":[20,25,32]},{"id":88,"chapter":9,"chapterName":"Labyrinths","name":"9-8","w":6,"h":9,"grid":["-nnnnn","-nnnnn","nn---n","nn----","nn----","nfn-n-","nnn-nn","nnn-nn","-nnnn-"],"start":[4,5],"goal":[5,2],"bridges":[{"id":0,"open":false,"cells":[[4,1],[5,0]]},{"id":1,"open":false,"cells":[[3,0],[3,1]]}],"switches":[{"x":1,"y":2,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":4,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":0,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":0,"y":5,"a":[1,8],"b":[2,7]}],"par":27,"stars":[27,34,44]},{"id":89,"chapter":9,"chapterName":"Labyrinths","name":"9-9","w":7,"h":8,"grid":["nnnnn--","nnnnn--","n---nnn","----nnn","----nfn","-nn-nnf","-nnnnnn","-nnnnnn"],"start":[4,2],"goal":[0,2],"bridges":[{"id":0,"open":false,"cells":[[1,0],[1,1],[0,0]]},{"id":1,"open":false,"cells":[[4,0],[4,1],[3,0]]}],"switches":[{"x":1,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":6,"y":7,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":3,"y":6,"a":[6,6],"b":[1,5]}],"par":27,"stars":[27,34,44]},{"id":90,"chapter":9,"chapterName":"Labyrinths","name":"9-10","w":9,"h":9,"grid":["nnnnn----","nnnfnn---","n-nn-nnn-","n-nn-nnnn","n-nnnnnnn","n-------n","n------nn","nnnn---nn","nff----n-"],"start":[7,8],"goal":[3,7],"bridges":[{"id":0,"open":false,"cells":[[7,2],[5,2]]},{"id":1,"open":false,"cells":[[0,2],[0,3]]}],"switches":[{"x":8,"y":5,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":4,"y":4,"a":[4,0],"b":[5,1]}],"par":28,"stars":[28,35,45]},{"id":91,"chapter":10,"chapterName":"Master Trials","name":"10-1","w":12,"h":11,"grid":["------nnnnn-","------nnnnn-","------nnnnf-","------nnnnn-","---n-----nn-","---n-----nn-","-nnn-----nn-","nnnnn----nnn","---nn---nnfn","----nnnnnn--","---------n--"],"start":[9,3],"goal":[3,4],"bridges":[{"id":0,"open":false,"cells":[[4,8],[3,7]]},{"id":1,"open":false,"cells":[[0,7],[3,5]]},{"id":2,"open":false,"cells":[[1,6],[2,6],[1,7],[2,7]]}],"switches":[{"x":7,"y":9,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":4,"y":9,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":8,"y":9,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]},{"x":11,"y":7,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]}],"splitters":[{"x":11,"y":8,"a":[10,6],"b":[9,10]}],"par":28,"stars":[28,35,45]},{"id":92,"chapter":10,"chapterName":"Master Trials","name":"10-2","w":12,"h":10,"grid":["---nnnf-----","-nnfnnnnnn--","nnnnn-nnnnnn","nn-------nnf","nnnnn------n","---nn-------","---n--------","---nn-------","-nnnn-------","--nnn-------"],"start":[1,8],"goal":[11,4],"bridges":[{"id":0,"open":false,"cells":[[7,2],[8,2],[7,1]]},{"id":1,"open":false,"cells":[[4,1],[5,0],[5,1],[6,1]]}],"switches":[{"x":4,"y":8,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":0,"y":2,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":3,"y":0,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":3,"y":6,"a":[4,5],"b":[1,4]}],"par":27,"stars":[27,34,44]},{"id":93,"chapter":10,"chapterName":"Master Trials","name":"10-3","w":9,"h":9,"grid":["------nnn","-------nn","------nnn","-nnn--nnf","-fn---n-n","-nnnnnn-n","nfnnnnnnn","nn----nnn","nnn--nn--"],"start":[3,3],"goal":[2,8],"bridges":[{"id":0,"open":false,"cells":[[0,7],[1,7],[0,8]]},{"id":1,"open":false,"cells":[[7,6],[3,6],[4,6],[2,6]]},{"id":2,"open":false,"cells":[[7,7],[6,6],[0,6],[1,8]]}],"switches":[{"x":5,"y":6,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":8,"y":6,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":2,"y":5,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]},{"x":5,"y":8,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":8,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]}],"splitters":[{"x":6,"y":0,"a":[7,1],"b":[7,3]}],"par":26,"stars":[26,33,42]},{"id":94,"chapter":10,"chapterName":"Master Trials","name":"10-4","w":11,"h":10,"grid":["nn---------","nnn--------","-nnn-------","-nfnnn-----","----nnn--nn","---n--nn-nn","-nnn--nnnnn","-nnn-nnfnn-","--nfnnnnnn-","---nnn-----"],"start":[3,5],"goal":[0,1],"bridges":[{"id":0,"open":false,"cells":[[4,4],[5,4],[4,3],[5,3]]},{"id":1,"open":false,"cells":[[3,3],[1,3],[1,2],[2,2]]},{"id":2,"open":false,"cells":[[8,6],[7,6],[6,5],[6,6]]}],"switches":[{"x":9,"y":8,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":6,"y":4,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":9,"y":4,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]},{"x":1,"y":7,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":10,"y":6,"a":[8,7],"b":[7,5]}],"par":26,"stars":[26,33,42]},{"id":95,"chapter":10,"chapterName":"Master Trials","name":"10-5","w":7,"h":12,"grid":["nnn----","nn-----","nn-----","nn-----","nn-----","nn--nn-","nnnnnn-","nnfnnnn","-nnnnnn","-nnnfnn","--nnnnn","--fnnnn"],"start":[1,9],"goal":[2,0],"bridges":[{"id":0,"open":false,"cells":[[0,1],[1,1],[0,0]]},{"id":1,"open":false,"cells":[[1,3],[0,2],[1,2],[1,0]]},{"id":2,"open":false,"cells":[[1,6],[1,5],[0,4]]}],"switches":[{"x":0,"y":5,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":9,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":9,"type":"heavy","targets":[{"bridge":2,"action":"toggle"}]}],"splitters":[{"x":2,"y":6,"a":[5,5],"b":[0,7]}],"par":27,"stars":[27,34,44]},{"id":96,"chapter":10,"chapterName":"Master Trials","name":"10-6","w":10,"h":10,"grid":["---nnnnnnn","----nnn-nn","nnn-n-nnn-","nnnn--nnn-","nnnfnnnn--","nn--------","nn--------","nf--------","-nnnnn----","-----n----"],"start":[4,2],"goal":[4,8],"bridges":[{"id":0,"open":false,"cells":[[0,2],[0,6],[0,7],[1,6]]},{"id":1,"open":false,"cells":[[3,3],[1,3]]},{"id":2,"open":false,"cells":[[1,2],[2,2],[1,8]]}],"switches":[{"x":1,"y":4,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":8,"y":3,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":2,"type":"heavy","targets":[{"bridge":2,"action":"toggle"}]},{"x":5,"y":8,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":7,"y":2,"a":[9,0],"b":[5,4]}],"par":29,"stars":[29,37,47]},{"id":97,"chapter":10,"chapterName":"Master Trials","name":"10-7","w":12,"h":10,"grid":["---nnnn--nnn","nnnn-nnnnnnn","nnn-fnnnfnnn","nnnnn----nnn","-n--n------n","nn--nn------","nn----------","nnn---------","-nn-nnn-----","-nnnnnn-----"],"start":[6,8],"goal":[11,4],"bridges":[{"id":0,"open":false,"cells":[[10,2],[10,3]]},{"id":1,"open":false,"cells":[[4,0],[4,5],[4,4],[4,3]]}],"switches":[{"x":7,"y":2,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":2,"y":9,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":6,"y":9,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]}],"splitters":[{"x":3,"y":3,"a":[2,1],"b":[5,5]}],"par":36,"stars":[36,45,58]},{"id":98,"chapter":10,"chapterName":"Master Trials","name":"10-8","w":11,"h":10,"grid":["nnnnn------","nnnnn------","nnnnn------","nn---------","nn-nn------","nn--nn-----","-n--nf-----","-n---n-nnnn","nnnnnn-nnnn","nnnnffnnnnn"],"start":[4,8],"goal":[10,7],"bridges":[{"id":0,"open":false,"cells":[[8,9],[7,8],[8,8],[7,7]]},{"id":1,"open":false,"cells":[[1,2],[2,2],[3,2]]},{"id":2,"open":false,"cells":[[9,8],[9,9],[10,8]]}],"switches":[{"x":1,"y":5,"type":"heavy","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":6,"type":"soft","targets":[{"bridge":1,"action":"toggle"}]},{"x":0,"y":2,"type":"heavy","targets":[{"bridge":2,"action":"toggle"}]},{"x":0,"y":9,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]}],"splitters":[{"x":0,"y":5,"a":[0,8],"b":[3,4]}],"par":29,"stars":[29,37,47]},{"id":99,"chapter":10,"chapterName":"Master Trials","name":"10-9","w":10,"h":10,"grid":["--nnf-nnnn","-nnnnnn-nn","-nn-nnn-nf","-nnn--n-n-","--nn--nnnn","--nnn-nnn-","-nnf-nnn--","-nnnnnf---","nnn-------","--n-------"],"start":[5,1],"goal":[2,9],"bridges":[{"id":0,"open":false,"cells":[[1,7],[1,8],[2,8]]},{"id":1,"open":false,"cells":[[2,6],[1,6]]},{"id":2,"open":false,"cells":[[5,6],[6,6],[5,7],[2,7]]}],"switches":[{"x":3,"y":7,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":4,"y":7,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":9,"y":1,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]},{"x":4,"y":2,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]}],"splitters":[{"x":4,"y":5,"a":[7,5],"b":[6,4]}],"par":30,"stars":[30,38,48]},{"id":100,"chapter":10,"chapterName":"Master Trials","name":"10-10","w":11,"h":9,"grid":["nnnnnnn----","n----nnnnf-","n----nnnnn-","nnnnn--nnn-","nn------nn-","nn------nn-","------nnnnf","------nnfnn","------n-nnn"],"start":[4,3],"goal":[6,8],"bridges":[{"id":0,"open":false,"cells":[[7,6],[7,7],[6,6],[6,7]]},{"id":1,"open":false,"cells":[[4,0],[5,0]]},{"id":2,"open":false,"cells":[[9,4],[8,5]]}],"switches":[{"x":10,"y":7,"type":"soft","targets":[{"bridge":0,"action":"toggle"}]},{"x":1,"y":3,"type":"heavy","targets":[{"bridge":1,"action":"toggle"}]},{"x":7,"y":1,"type":"heavy","targets":[{"bridge":2,"action":"toggle"}]},{"x":7,"y":3,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]},{"x":5,"y":2,"type":"soft","targets":[{"bridge":2,"action":"toggle"}]}],"splitters":[{"x":3,"y":0,"a":[0,0],"b":[6,0]}],"par":31,"stars":[31,39,50]}];
+var MC=C.MOVE_CHARS, RES=C.RES;
+var $=function(i){return document.getElementById(i)};
+
+/* ---------- progress (best-effort local storage) ---------- */
+var best={};
+try{best=JSON.parse(localStorage.getItem("bp_best")||"{}")||{}}catch(e){best={}}
+function saveBest(){try{localStorage.setItem("bp_best",JSON.stringify(best))}catch(e){}}
+function starsFor(m,lv){var t=lv.stars;return m<=t[0]?3:m<=t[1]?2:m<=t[2]?1:0}
+
+/* ---------- home ---------- */
+function buildHome(){
+  var host=$("chapters");host.innerHTML="";
+  var chapters={},order=[];
+  LEVELS.forEach(function(l){if(!chapters[l.chapter]){chapters[l.chapter]={name:l.chapterName,list:[]};order.push(l.chapter)}chapters[l.chapter].list.push(l)});
+  var tot=0;
+  order.forEach(function(ci){
+    var ch=chapters[ci],sec=document.createElement("div");sec.className="chap";
+    var got=0;ch.list.forEach(function(l){got+=best[l.id]||0});
+    var h=document.createElement("h2");h.innerHTML="<span>"+ci+". "+ch.name+"</span><span>"+got+"/"+ch.list.length*3+" ★</span>";
+    sec.appendChild(h);tot+=got;
+    var g=document.createElement("div");g.className="grid";
+    ch.list.forEach(function(l){
+      var b=document.createElement("button");b.className="lv";
+      var s=best[l.id]||0;
+      b.innerHTML=l.name+"<small>"+(s?"★★★".slice(0,s):"")+"</small>";
+      b.onclick=function(){openLevel(l.id)};g.appendChild(b);
+    });
+    sec.appendChild(g);host.appendChild(sec);
+  });
+  $("total").textContent="★ "+tot+" / "+LEVELS.length*3;
+}
+
+/* ---------- game state ---------- */
+var G=null; // {lv,L,s,moves,hist,status,hintPath}
+function openLevel(id){
+  var lv=LEVELS.filter(function(l){return l.id===id})[0];if(!lv)return;
+  var L=C.compile(lv);
+  G={lv:lv,L:L,s:C.initState(L),moves:0,hist:[],status:"playing",hint:null,anim:null,shown:null};
+  G.shown=pieces(C.describe(L,G.s));
+  $("home").classList.remove("on");$("game").classList.add("on");
+  $("lvName").textContent="Level "+lv.name+" · "+lv.chapterName;
+  closeModals();hideHint();refreshHud();resize();
+}
+function closeModals(){["mHint","mWin","mFall"].forEach(function(i){$(i).classList.remove("on")})}
+function refreshHud(){
+  if(!G)return;
+  $("lvInfo").textContent="Moves "+G.moves+" · Par "+G.lv.par;
+  $("bUndo").disabled=!G.hist.length;
+  var d=C.describe(G.L,G.s);
+  $("bSwap").style.display=(d.mode==="split"&&G.status==="playing")?"":"none";
+}
+function hideHint(){G.hint=null;$("hintbar").innerHTML="";$("banner").style.display="none"}
+
+function doMove(ch){
+  if(!G||G.status!=="playing"||G.anim)return;
+  var code=MC.indexOf(ch);if(code<0)return;
+  var r=C.step(G.L,G.s,code);
+  if(r.res===RES.ILLEGAL)return;
+  hideHint();
+  G.hist.push({s:G.s,moves:G.moves});
+  var from=G.shown,fromS=G.s;
+  G.moves++;
+  if(r.res===RES.FALL){
+    G.status="fallen";
+    G.anim={kind:"fall",t0:performance.now(),dur:520,from:from,dir:ch};
+    setTimeout(function(){if(G&&G.status==="fallen"){$("mFall").classList.add("on")}},560);
+  }else{
+    G.s=r.s;
+    var to=pieces(C.describe(G.L,G.s));
+    G.anim={kind:"move",t0:performance.now(),dur:150,from:from,to:to};
+    if(r.res===RES.WIN){
+      G.status="won";
+      setTimeout(onWin,520);
+    }
+  }
+  refreshHud();
+}
+function onWin(){
+  if(!G||G.status!=="won")return;
+  var st=starsFor(G.moves,G.lv);
+  if(st>(best[G.lv.id]||0)){best[G.lv.id]=st;saveBest()}
+  $("wStars").innerHTML="<b>"+"★★★".slice(0,st)+"</b>"+"★★★".slice(st);
+  $("wInfo").textContent=G.moves+" moves · Par "+G.lv.par;
+  $("wNext").style.display=G.lv.id<LEVELS.length?"":"none";
+  $("mWin").classList.add("on");
+}
+function undo(){
+  if(!G||!G.hist.length||G.anim&&G.anim.kind==="move")return;
+  var f=G.hist.pop();G.s=f.s;G.moves=f.moves;G.status="playing";G.anim=null;
+  G.shown=pieces(C.describe(G.L,G.s));
+  closeModals();hideHint();refreshHud();
+}
+function restart(){
+  if(!G)return;
+  G.s=C.initState(G.L);G.moves=0;G.hist=[];G.status="playing";G.anim=null;
+  G.shown=pieces(C.describe(G.L,G.s));
+  closeModals();hideHint();refreshHud();
+}
+
+/* ---------- hints ---------- */
+var GL={L:"↖",U:"↗",D:"↙",R:"↘",S:"⇄"};
+function showHint(n){
+  if(!G||G.status!=="playing")return;
+  var h=C.hint(G.L,G.s);
+  var bar=$("hintbar");bar.innerHTML="";
+  if(h.status==="dead"){G.hint=null;$("banner").style.display="block";return}
+  if(h.status!=="solvable")return;
+  var path=h.path.slice(0,n);
+  G.hint={path:path,pts:hintPoints(path)};
+  for(var i=0;i<path.length&&i<24;i++){var c=document.createElement("span");c.className="chip";c.textContent=GL[path[i]];bar.appendChild(c)}
+  if(path.length>24){var m=document.createElement("span");m.className="note";m.textContent="… +"+(path.length-24);bar.appendChild(m)}
+  var note=document.createElement("span");note.className="note";note.textContent=h.remaining+" moves to finish";bar.appendChild(note);
+}
+function anchor(d){
+  if(d.mode==="block"){var a=d.cells[0],b=d.cells[d.cells.length-1];return[(a[0]+b[0])/2+.5,(a[1]+b[1])/2+.5]}
+  var c=d.cells[d.act];return[c[0]+.5,c[1]+.5];
+}
+function hintPoints(path){
+  var pts=[],s=G.s;pts.push(anchor(C.describe(G.L,s)));
+  for(var i=0;i<path.length;i++){var r=C.step(G.L,s,MC.indexOf(path[i]));if(r.res===RES.ILLEGAL||r.res===RES.FALL)break;s=r.s;pts.push(anchor(C.describe(G.L,s)))}
+  return pts;
+}
+
+/* ---------- geometry / rendering ---------- */
+var cv=$("cv"),ctx=cv.getContext("2d"),VW=0,VH=0,DPR=1,view={k:30,ox:0,oy:0};
+function resize(){
+  var r=$("stage").getBoundingClientRect();
+  DPR=Math.min(window.devicePixelRatio||1,2.5);
+  VW=Math.max(1,r.width);VH=Math.max(1,r.height);
+  cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
+  fit();
+}
+function P(x,y,z){return[(x-y)*1,(x+y)*0.5-z*0.95]}
+function fit(){
+  if(!G)return;
+  var W=G.L.W,H=G.L.H;
+  var xs=[P(0,H,0)[0],P(W,0,0)[0]],ys=[P(0,0,2.3)[1],P(W,H,-.35)[1]];
+  var bw=xs[1]-xs[0],bh=ys[1]-ys[0];
+  var k=Math.min((VW-24)/bw,(VH-16)/bh);k=Math.max(8,Math.min(k,70));
+  view.k=k;view.ox=VW/2-(xs[0]+bw/2)*k;view.oy=VH/2-(ys[0]+bh/2)*k;
+}
+function sp(x,y,z){var p=P(x,y,z);return[view.ox+p[0]*view.k,view.oy+p[1]*view.k]}
+function poly(pts,fill,stroke){
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
+}
+function box(b,top,left,right,alpha,outline){
+  var x0=b.x0,y0=b.y0,z0=b.z0,w=b.w,d=b.d,h=b.h,z1=z0+h;
+  ctx.globalAlpha=alpha==null?1:alpha;
+  poly([sp(x0+w,y0,z0),sp(x0+w,y0+d,z0),sp(x0+w,y0+d,z1),sp(x0+w,y0,z1)],right);
+  poly([sp(x0,y0+d,z0),sp(x0+w,y0+d,z0),sp(x0+w,y0+d,z1),sp(x0,y0+d,z1)],left);
+  poly([sp(x0,y0,z1),sp(x0+w,y0,z1),sp(x0+w,y0+d,z1),sp(x0,y0+d,z1)],top,outline);
+  ctx.globalAlpha=1;
+}
+function shade(hex,f){
+  var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  r=Math.max(0,Math.min(255,Math.round(r*f)));g=Math.max(0,Math.min(255,Math.round(g*f)));b=Math.max(0,Math.min(255,Math.round(b*f)));
+  return "rgb("+r+","+g+","+b+")";
+}
+function tileBox(x,y,col){return{b:{x0:x+.02,y0:y+.02,z0:-.3,w:.96,d:.96,h:.3},c:col}}
+function pieces(d){
+  if(d.mode==="block"){
+    var a=d.cells[0];
+    if(d.cells.length===1)return[{x0:a[0]+.04,y0:a[1]+.04,z0:0,w:.92,d:.92,h:1.92,col:"#fbbf24"}];
+    var b=d.cells[1];
+    if(a[1]===b[1])return[{x0:a[0]+.04,y0:a[1]+.04,z0:0,w:1.92,d:.92,h:.92,col:"#fbbf24"}];
+    return[{x0:a[0]+.04,y0:a[1]+.04,z0:0,w:.92,d:1.92,h:.92,col:"#fbbf24"}];
+  }
+  var cols=["#38bdf8","#f472b6"];
+  return d.cells.map(function(c,i){return{x0:c[0]+.04,y0:c[1]+.04,z0:0,w:.92,d:.92,h:.92,col:cols[i],active:d.act===i}});
+}
+function lerpP(a,b,t){
+  if(a.length!==b.length)return b;
+  return b.map(function(q,i){var p=a[i],o={col:q.col,active:q.active};
+    ["x0","y0","z0","w","d","h"].forEach(function(k){o[k]=p[k]+(q[k]-p[k])*t});return o});
+}
+var DIRV={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1],S:[0,0]};
+
+function draw(now){
+  requestAnimationFrame(draw);
+  if(!G||!$("game").classList.contains("on"))return;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,VW,VH);
+  var L=G.L,W=L.W,H=L.H,d=C.describe(L,G.s),open={};
+  d.open.forEach(function(g){open[g]=1});
+  var sd=G.status==="fallen"||false;
+  /* ground: tiles sorted back to front */
+  var tiles=[];
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+    var i=y*W+x,k=L.kind[i],bo=L.bridgeOf[i];
+    if(!k)continue;
+    if(bo>=0){
+      if(open[bo])tiles.push({x:x,y:y,t:"bridge"});
+      else tiles.push({x:x,y:y,t:"ghost"});
+      continue;
+    }
+    tiles.push({x:x,y:y,t:k===2?"fragile":"normal"});
+  }
+  var gx=L.goal%W,gy=Math.floor(L.goal/W);
+  tiles.sort(function(a,b){return(a.x+a.y)-(b.x+b.y)});
+  tiles.forEach(function(t){
+    var c=t.t==="fragile"?"#c98a3f":t.t==="bridge"?"#2dd4bf":"#4a5a96";
+    if(t.t==="ghost"){
+      var q=[sp(t.x+.1,t.y+.1,0),sp(t.x+.9,t.y+.1,0),sp(t.x+.9,t.y+.9,0),sp(t.x+.1,t.y+.9,0)];
+      ctx.setLineDash([4,4]);ctx.strokeStyle="rgba(45,212,191,.45)";ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(var j=1;j<4;j++)ctx.lineTo(q[j][0],q[j][1]);ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+      return;
+    }
+    var isGoal=(t.x===gx&&t.y===gy);
+    if(isGoal){
+      var pulse=.5+.5*Math.sin(performance.now()/380);
+      var g=[sp(t.x+.08,t.y+.08,0),sp(t.x+.92,t.y+.08,0),sp(t.x+.92,t.y+.92,0),sp(t.x+.08,t.y+.92,0)];
+      poly(g,"#06281f","#34d399");
+      var c0=sp(t.x+.5,t.y+.5,0);
+      ctx.fillStyle="rgba(52,211,153,"+(.18+.22*pulse)+")";
+      ctx.beginPath();ctx.ellipse(c0[0],c0[1],view.k*.55,view.k*.28,0,0,6.3);ctx.fill();
+      return;
+    }
+    var tb=tileBox(t.x,t.y);
+    box(tb.b,c,shade(c,.62),shade(c,.78),1,"rgba(0,0,0,.25)");
+    if(t.t==="fragile"){
+      ctx.strokeStyle="rgba(60,30,0,.7)";ctx.lineWidth=1.5;ctx.beginPath();
+      var a1=sp(t.x+.2,t.y+.3,0),a2=sp(t.x+.5,t.y+.5,0),a3=sp(t.x+.8,t.y+.65,0),a4=sp(t.x+.55,t.y+.2,0);
+      ctx.moveTo(a1[0],a1[1]);ctx.lineTo(a2[0],a2[1]);ctx.lineTo(a3[0],a3[1]);ctx.moveTo(a2[0],a2[1]);ctx.lineTo(a4[0],a4[1]);ctx.stroke();
+    }
+  });
+  /* switches & splitters */
+  (L.def.switches||[]).forEach(function(s){
+    var c=sp(s.x+.5,s.y+.5,.01),r=view.k*.36;
+    ctx.save();ctx.translate(c[0],c[1]);ctx.scale(1,.5);
+    ctx.beginPath();ctx.arc(0,0,r,0,6.3);ctx.fillStyle=s.type==="heavy"?"#ef4444":"#facc15";ctx.fill();
+    ctx.lineWidth=2.5;ctx.strokeStyle="#fff";ctx.stroke();
+    if(s.type==="heavy"){ctx.beginPath();ctx.moveTo(-r*.5,-r*.5);ctx.lineTo(r*.5,r*.5);ctx.moveTo(r*.5,-r*.5);ctx.lineTo(-r*.5,r*.5);ctx.stroke()}
+    ctx.restore();
+  });
+  (L.def.splitters||[]).forEach(function(s){
+    var c=sp(s.x+.5,s.y+.5,.01),r=view.k*.4;
+    ctx.save();ctx.translate(c[0],c[1]);ctx.scale(1,.5);
+    ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r,0);ctx.lineTo(0,r);ctx.lineTo(-r,0);ctx.closePath();
+    ctx.fillStyle="#a855f7";ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#f3e8ff";ctx.stroke();ctx.restore();
+  });
+  /* hint path on the floor */
+  if(G.hint&&G.hint.pts.length){
+    var pts=G.hint.pts;
+    ctx.strokeStyle="#fbbf24";ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();
+    pts.forEach(function(p,i){var q=sp(p[0],p[1],.02);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});
+    ctx.stroke();ctx.setLineDash([]);
+    pts.forEach(function(p,i){if(!i)return;var q=sp(p[0],p[1],.02);
+      ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(q[0],q[1],9,0,6.3);ctx.fill();
+      ctx.fillStyle="#2a1b00";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i),q[0],q[1]+.5)});
+  }
+  /* pieces (animated) */
+  var ps=G.shown,alpha=1,a=G.anim;
+  if(a){
+    var t=Math.min(1,(now||performance.now())-a.t0)/a.dur;
+    t=Math.min(1,((now||performance.now())-a.t0)/a.dur);
+    if(a.kind==="move"){
+      var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      ps=lerpP(a.from,a.to,e);
+      var hop=Math.sin(t*Math.PI)*.22;ps=ps.map(function(p){var o=Object.assign({},p);o.z0+=hop;return o});
+      if(t>=1){G.shown=a.to;G.anim=null;ps=G.shown}
+    }else if(a.kind==="fall"){
+      var v=DIRV[a.dir]||[0,0];
+      ps=a.from.map(function(p){var o=Object.assign({},p);o.x0+=v[0]*t*.9;o.y0+=v[1]*t*.9;o.z0-=t*t*3.2;return o});
+      alpha=Math.max(0,1-t*.8);
+      if(t>=1){G.anim={kind:"gone"}}
+    }else if(a.kind==="gone"){ps=[]}
+  }
+  if(G.status==="won"&&!a){var tt=Math.min(1,(performance.now()-(G.winT||(G.winT=performance.now())))/450);ps=ps.map(function(p){var o=Object.assign({},p);o.z0-=tt*p.h;return o})}
+  if(G.status!=="won")G.winT=0;
+  ps=ps.slice().sort(function(p,q){return(p.x0+p.w+p.y0+p.d)-(q.x0+q.w+q.y0+q.d)});
+  ps.forEach(function(p){
+    box(p,shade(p.col,1.08),shade(p.col,.66),shade(p.col,.82),alpha,p.active?"#ffffff":"rgba(0,0,0,.3)");
+    if(p.active){
+      var c=sp(p.x0+p.w/2,p.y0+p.d/2,p.z0+p.h+.35);
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(c[0]-6,c[1]-5);ctx.lineTo(c[0]+6,c[1]-5);ctx.lineTo(c[0],c[1]+4);ctx.closePath();ctx.fill();
+    }
+  });
+}
+requestAnimationFrame(draw);
+
+/* ---------- input ---------- */
+var tp=null;
+cv.addEventListener("pointerdown",function(e){tp={x:e.clientX,y:e.clientY,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener("pointerup",function(e){
+  if(!tp)return;var dx=e.clientX-tp.x,dy=e.clientY-tp.y;tp=null;
+  var m=isoSwipe(dx,dy);if(m)doMove(m);
+});
+cv.addEventListener("pointercancel",function(){tp=null});
+function isoSwipe(dx,dy){
+  if(Math.hypot(dx,dy)<24)return null;
+  var c=[["R",1,1],["D",-1,1],["L",-1,-1],["U",1,-1]],best="R",bd=-1e9;
+  c.forEach(function(q){var v=dx*q[1]+dy*q[2];if(v>bd){bd=v;best=q[0]}});
+  return best;
+}
+document.querySelectorAll(".dpad button").forEach(function(b){b.onclick=function(){doMove(b.dataset.m)}});
+$("bSwap").onclick=function(){doMove("S")};
+$("bUndo").onclick=undo;$("bRestart").onclick=restart;
+$("bBack").onclick=function(){$("game").classList.remove("on");$("home").classList.add("on");buildHome()};
+$("bHint").onclick=function(){if(G&&G.status==="playing")$("mHint").classList.add("on")};
+document.querySelectorAll("#mHint [data-t]").forEach(function(b){b.onclick=function(){
+  var n=+b.dataset.t;$("mHint").classList.remove("on");if(n)showHint(n)}});
+$("wNext").onclick=function(){openLevel(G.lv.id+1)};
+$("wAgain").onclick=restart;
+$("wMenu").onclick=function(){$("bBack").onclick()};
+$("fUndo").onclick=undo;$("fRestart").onclick=restart;
+window.addEventListener("keydown",function(e){
+  if(!G||!$("game").classList.contains("on"))return;
+  var m={ArrowLeft:"L",ArrowRight:"R",ArrowUp:"U",ArrowDown:"D",a:"L",d:"R",w:"U",s:"D"," ":"S",e:"S"}[e.key];
+  if(m){e.preventDefault();doMove(m)}
+  else if(e.key==="z"||e.key==="Backspace")undo();else if(e.key==="r")restart();
+});
+window.addEventListener("resize",resize);
+if(window.ResizeObserver)new ResizeObserver(resize).observe($("stage"));
+window.__bp={openLevel:openLevel,doMove:doMove,state:function(){return G}};
+buildHome();
+})();
+</script>
+</body>
+</html>

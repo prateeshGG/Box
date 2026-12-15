@@ -1,0 +1,15 @@
+{
+  "name": "@blockgame/supabase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@blockgame/core": "*",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/tests/rls.test.js dist/tests/economy.test.js dist/tests/monetization.test.js dist/tests/leaderboard.test.js"
+  }
+}

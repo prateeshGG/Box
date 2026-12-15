@@ -1,0 +1,206 @@
+import React from 'react';
+import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, components, radii, spacing, typography } from '../../theme.js';
+import type { PackIntegrityResult } from '../storage/packIntegrity.js';
+import type { PlayerProgressState } from '../storage/progressStore.js';
+
+export interface HomeScreenProps {
+  readonly progress: PlayerProgressState;
+  readonly totalStars: number;
+  readonly integrity: PackIntegrityResult;
+  readonly onPlay: () => void;
+  readonly onOpenChapters: () => void;
+  readonly onOpenShop?: () => void;
+}
+
+export const HomeScreen: React.FC<HomeScreenProps> = ({
+  progress,
+  totalStars,
+  integrity,
+  onPlay,
+  onOpenChapters,
+  onOpenShop,
+}) => {
+  if (!integrity.ok) {
+    return (
+      <LinearGradient
+        colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
+        style={styles.root}
+      >
+        <SafeAreaView style={styles.safeArea}>
+          <View style={styles.errorCard} testID="pack-integrity-error">
+            <Text style={styles.errorTitle}>{integrity.title}</Text>
+            <Text style={styles.errorBody}>{integrity.message}</Text>
+            <Text style={styles.errorCode}>{integrity.errorCode}</Text>
+          </View>
+        </SafeAreaView>
+      </LinearGradient>
+    );
+  }
+
+  const playLabel = progress.resumeState
+    ? `RESUME LEVEL ${progress.resumeState.levelId}`
+    : `PLAY LEVEL ${progress.unlockedLevelId}`;
+
+  return (
+    <LinearGradient
+      colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
+      style={styles.root}
+    >
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.topBar}>
+          <View style={styles.coinPill} testID="coin-pill">
+            <Text style={styles.coinIcon}>●</Text>
+            <Text style={styles.coinText}>{progress.coins}</Text>
+          </View>
+          <View style={styles.starBadge}>
+            <Text style={styles.starIcon}>★</Text>
+            <Text style={styles.coinText}>{totalStars} / 300</Text>
+          </View>
+        </View>
+
+        <View style={styles.heroPanel}>
+          <Text style={styles.brandTitle}>ROLLING BLOCK</Text>
+          <Text style={styles.subtitle}>10 CHAPTERS • 100 SOLVER-PROVEN PUZZLES</Text>
+
+          <Pressable onPress={onPlay} style={styles.primaryButtonWrapper} testID="home-play-button">
+            <LinearGradient
+              colors={[colors.primaryGradient.start, colors.primaryGradient.end]}
+              style={styles.primaryButton}
+            >
+              <Text style={styles.primaryButtonText}>{playLabel}</Text>
+            </LinearGradient>
+          </Pressable>
+
+          <Pressable onPress={onOpenChapters} style={styles.secondaryButton} testID="home-chapters-button">
+            <Text style={styles.secondaryButtonText}>CHAPTER MAP</Text>
+          </Pressable>
+
+          {onOpenShop ? (
+            <Pressable onPress={onOpenShop} style={styles.secondaryButton} testID="home-shop-button">
+              <Text style={styles.secondaryButtonText}>COSMETICS</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+};
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+    padding: spacing.lg,
+    justifyContent: 'space-between',
+  },
+  topBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  coinPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: components.coinPill.borderRadius,
+    backgroundColor: components.coinPill.backgroundColor,
+    borderWidth: components.coinPill.borderWidth,
+    borderColor: components.coinPill.borderColor,
+    paddingVertical: components.coinPill.paddingVertical,
+    paddingHorizontal: components.coinPill.paddingHorizontal,
+    gap: components.coinPill.gap,
+  },
+  starBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: components.coinPill.borderRadius,
+    backgroundColor: components.coinPill.backgroundColor,
+    borderWidth: components.coinPill.borderWidth,
+    borderColor: components.coinPill.borderColor,
+    paddingVertical: components.coinPill.paddingVertical,
+    paddingHorizontal: components.coinPill.paddingHorizontal,
+    gap: components.coinPill.gap,
+  },
+  coinIcon: {
+    color: colors.coin,
+    fontSize: 16,
+  },
+  starIcon: {
+    color: colors.starFilled,
+    fontSize: 16,
+  },
+  coinText: {
+    ...typography.caption,
+  },
+  heroPanel: {
+    backgroundColor: components.glassPanel.backgroundColor,
+    borderWidth: components.glassPanel.borderWidth,
+    borderColor: components.glassPanel.borderColor,
+    borderRadius: components.glassPanel.borderRadius,
+    padding: components.glassPanel.padding,
+    gap: spacing.md,
+    alignItems: 'center',
+    marginBottom: spacing.xl,
+  },
+  brandTitle: {
+    ...typography.heading,
+    textAlign: 'center',
+  },
+  subtitle: {
+    ...typography.caption,
+    opacity: 0.85,
+    textAlign: 'center',
+  },
+  primaryButtonWrapper: {
+    width: '100%',
+    borderRadius: components.primaryButton.borderRadius,
+    overflow: 'hidden',
+  },
+  primaryButton: {
+    paddingVertical: components.primaryButton.paddingVertical,
+    paddingHorizontal: components.primaryButton.paddingHorizontal,
+    borderRadius: components.primaryButton.borderRadius,
+    alignItems: 'center',
+  },
+  primaryButtonText: {
+    ...typography.button,
+    color: components.primaryButton.textColor,
+  },
+  secondaryButton: {
+    width: '100%',
+    borderRadius: components.secondaryButton.borderRadius,
+    backgroundColor: components.secondaryButton.backgroundColor,
+    borderWidth: components.secondaryButton.borderWidth,
+    borderColor: components.secondaryButton.borderColor,
+    paddingVertical: components.secondaryButton.paddingVertical,
+    paddingHorizontal: components.secondaryButton.paddingHorizontal,
+    alignItems: 'center',
+  },
+  secondaryButtonText: {
+    ...typography.button,
+    color: components.secondaryButton.textColor,
+  },
+  errorCard: {
+    backgroundColor: components.glassPanel.backgroundColor,
+    borderWidth: components.glassPanel.borderWidth,
+    borderColor: colors.destructive,
+    borderRadius: radii.glassPanel,
+    padding: components.glassPanel.padding,
+    gap: spacing.md,
+    marginTop: spacing.xl,
+  },
+  errorTitle: {
+    ...typography.subheading,
+    color: colors.destructive,
+  },
+  errorBody: {
+    ...typography.body,
+  },
+  errorCode: {
+    ...typography.caption,
+    opacity: 0.75,
+  },
+});

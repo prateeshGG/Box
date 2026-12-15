@@ -1,0 +1,17 @@
+{
+  "name": "@blockgame/tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@blockgame/core": "*",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate": "node dist/validate.js",
+    "generate": "node dist/generate.js",
+    "test": "node --test dist/schema.test.js dist/ci-gate.test.js"
+  }
+}

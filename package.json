@@ -1,0 +1,28 @@
+{
+  "name": "blockgame-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools",
+    "supabase"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@blockgame/core && npm run build --workspace=@blockgame/mobile && npm run build --workspace=@blockgame/tools && npm run build --workspace=@blockgame/supabase",
+    "typecheck": "npm run typecheck --workspace=@blockgame/core && npm run typecheck --workspace=@blockgame/mobile && npm run typecheck --workspace=@blockgame/tools && npm run typecheck --workspace=@blockgame/supabase",
+    "validate": "npm run build && npm run validate --workspace=@blockgame/tools",
+    "test": "npm run build && npm run test --workspace=@blockgame/tools && npm run test --workspace=@blockgame/mobile && npm run test --workspace=@blockgame/supabase",
+    "generate": "npm run build && npm run generate --workspace=@blockgame/tools"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "@types/react": "19.2.18"
+  }
+}

@@ -1,0 +1,9311 @@
+{
+ "schema": 1,
+ "generator": 1,
+ "seed": 20261215,
+ "count": 100,
+ "levels": [
+  {
+   "id": 1,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-1",
+   "w": 3,
+   "h": 3,
+   "grid": [
+    "n-n",
+    "nnn",
+    "nnn"
+   ],
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    2,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 4,
+   "stars": [
+    4,
+    5,
+    7
+   ],
+   "solution": "DRRU",
+   "mechanics": [],
+   "metrics": {
+    "states": 5,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 16.29
+   },
+   "hash": "4d7f5b6092d73392"
+  },
+  {
+   "id": 2,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-2",
+   "w": 4,
+   "h": 3,
+   "grid": [
+    "nnnn",
+    "--nn",
+    "--nn"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "goal": [
+    0,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 5,
+   "stars": [
+    5,
+    7,
+    8
+   ],
+   "solution": "DRULL",
+   "mechanics": [],
+   "metrics": {
+    "states": 7,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 19.23
+   },
+   "hash": "8238b2d14996503a"
+  },
+  {
+   "id": 3,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-3",
+   "w": 5,
+   "h": 4,
+   "grid": [
+    "---nn",
+    "---n-",
+    "nnnn-",
+    "-nnn-"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 5,
+   "stars": [
+    5,
+    7,
+    8
+   ],
+   "solution": "DDLUL",
+   "mechanics": [],
+   "metrics": {
+    "states": 8,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 20
+   },
+   "hash": "b5a6cf5ad9bbd237"
+  },
+  {
+   "id": 4,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-4",
+   "w": 3,
+   "h": 5,
+   "grid": [
+    "nnn",
+    "nnn",
+    "-nn",
+    "-nn",
+    "-n-"
+   ],
+   "start": [
+    1,
+    4
+   ],
+   "goal": [
+    2,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 6,
+   "stars": [
+    6,
+    8,
+    10
+   ],
+   "solution": "URULUR",
+   "mechanics": [],
+   "metrics": {
+    "states": 8,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 21
+   },
+   "hash": "9ff1358f5fc664c9"
+  },
+  {
+   "id": 5,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-5",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "nnnnn",
+    "nnnnn",
+    "nn---",
+    "nn---",
+    "nn---",
+    "nnn--"
+   ],
+   "start": [
+    2,
+    1
+   ],
+   "goal": [
+    2,
+    5
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 6,
+   "stars": [
+    6,
+    8,
+    10
+   ],
+   "solution": "LDDDDR",
+   "mechanics": [],
+   "metrics": {
+    "states": 11,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 22.84
+   },
+   "hash": "e98ccd45e2218941"
+  },
+  {
+   "id": 6,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-6",
+   "w": 5,
+   "h": 3,
+   "grid": [
+    "nnnnn",
+    "nnnnn",
+    "nnnnn"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "goal": [
+    4,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 3,
+   "stars": [
+    3,
+    4,
+    5
+   ],
+   "solution": "DRU",
+   "mechanics": [],
+   "metrics": {
+    "states": 37,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 26.84
+   },
+   "hash": "c416a87c12c9ef52"
+  },
+  {
+   "id": 7,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-7",
+   "w": 4,
+   "h": 4,
+   "grid": [
+    "-nnn",
+    "nnnn",
+    "nnnn",
+    "nnnn"
+   ],
+   "start": [
+    0,
+    2
+   ],
+   "goal": [
+    3,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 4,
+   "stars": [
+    4,
+    5,
+    7
+   ],
+   "solution": "RUUR",
+   "mechanics": [],
+   "metrics": {
+    "states": 37,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 27.84
+   },
+   "hash": "c5a2040329c36f8a"
+  },
+  {
+   "id": 8,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-8",
+   "w": 3,
+   "h": 4,
+   "grid": [
+    "nnn",
+    "nnn",
+    "nnn",
+    "nnn"
+   ],
+   "start": [
+    0,
+    3
+   ],
+   "goal": [
+    2,
+    2
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 7,
+   "stars": [
+    7,
+    9,
+    12
+   ],
+   "solution": "RULURRD",
+   "mechanics": [],
+   "metrics": {
+    "states": 29,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 29.43
+   },
+   "hash": "f9bb71b5b76f2626"
+  },
+  {
+   "id": 9,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-9",
+   "w": 5,
+   "h": 5,
+   "grid": [
+    "--nn-",
+    "nnnn-",
+    "-nnnn",
+    "--nnn",
+    "--nnn"
+   ],
+   "start": [
+    0,
+    1
+   ],
+   "goal": [
+    4,
+    2
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 6,
+   "stars": [
+    6,
+    8,
+    10
+   ],
+   "solution": "RDRDRU",
+   "mechanics": [],
+   "metrics": {
+    "states": 38,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 29.99
+   },
+   "hash": "044bcb5319a72534"
+  },
+  {
+   "id": 10,
+   "chapter": 1,
+   "chapterName": "First Steps",
+   "name": "1-10",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "--nnn",
+    "-nnnn",
+    "----n",
+    "n---n",
+    "nnnnn",
+    "nnnnn"
+   ],
+   "start": [
+    1,
+    1
+   ],
+   "goal": [
+    0,
+    3
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "RURDDDLLLLU",
+   "mechanics": [],
+   "metrics": {
+    "states": 25,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 32.58
+   },
+   "hash": "0be0877082eb822c"
+  },
+  {
+   "id": 11,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-1",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "nfnnn",
+    "nn-nn",
+    "nfnnf",
+    "-nn--",
+    "-nn--",
+    "-nn--"
+   ],
+   "start": [
+    2,
+    3
+   ],
+   "goal": [
+    4,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "DLUULURRDRU",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 12,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 33.34
+   },
+   "hash": "e01938847bee4c43"
+  },
+  {
+   "id": 12,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-2",
+   "w": 4,
+   "h": 4,
+   "grid": [
+    "nnn-",
+    "nffn",
+    "nfnn",
+    "-nnn"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    2,
+    2
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 7,
+   "stars": [
+    7,
+    9,
+    12
+   ],
+   "solution": "URULDDR",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 31,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 34.82
+   },
+   "hash": "7a3096b4ba5eb42b"
+  },
+  {
+   "id": 13,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-3",
+   "w": 7,
+   "h": 3,
+   "grid": [
+    "fnfn--n",
+    "nnnnnfn",
+    "nnnnnn-"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "goal": [
+    3,
+    1
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 7,
+   "stars": [
+    7,
+    9,
+    12
+   ],
+   "solution": "DRRULDR",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 38,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 35.99
+   },
+   "hash": "6ef709c9f22e86a0"
+  },
+  {
+   "id": 14,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-4",
+   "w": 4,
+   "h": 6,
+   "grid": [
+    "nnf-",
+    "nnnn",
+    "nnnf",
+    "--fn",
+    "--n-",
+    "--n-"
+   ],
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    0,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "UUULLDRUUL",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 25,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 36.58
+   },
+   "hash": "82da301ec8af6e29"
+  },
+  {
+   "id": 15,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-5",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "nnn--",
+    "nnf--",
+    "nnn--",
+    "nnn--",
+    "fnn--",
+    "nnnnn"
+   ],
+   "start": [
+    1,
+    4
+   ],
+   "goal": [
+    0,
+    3
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 7,
+   "stars": [
+    7,
+    9,
+    12
+   ],
+   "solution": "ULURDDL",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 47,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 37.22
+   },
+   "hash": "cc50d09fadd076c4"
+  },
+  {
+   "id": 16,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-6",
+   "w": 7,
+   "h": 4,
+   "grid": [
+    "nnnnnnn",
+    "nnnnnnn",
+    "-nnfnnn",
+    "-nnnfn-"
+   ],
+   "start": [
+    4,
+    2
+   ],
+   "goal": [
+    5,
+    3
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 6,
+   "stars": [
+    6,
+    8,
+    10
+   ],
+   "solution": "URDLDR",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 62,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 37.82
+   },
+   "hash": "ce062c92ab875c53"
+  },
+  {
+   "id": 17,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-7",
+   "w": 5,
+   "h": 5,
+   "grid": [
+    "nfnnn",
+    "nnnnn",
+    "nnnnn",
+    "nnnnn",
+    "----n"
+   ],
+   "start": [
+    2,
+    3
+   ],
+   "goal": [
+    4,
+    4
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 8,
+   "stars": [
+    8,
+    10,
+    13
+   ],
+   "solution": "LUURDRRD",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 52,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 38.8
+   },
+   "hash": "823a4de2b4a15507"
+  },
+  {
+   "id": 18,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-8",
+   "w": 4,
+   "h": 5,
+   "grid": [
+    "nnn-",
+    "-nnn",
+    "nnnn",
+    "nnnf",
+    "nnnn"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    0,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "RULDLURUUL",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 43,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 39.71
+   },
+   "hash": "7563739ecb50f129"
+  },
+  {
+   "id": 19,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-9",
+   "w": 4,
+   "h": 7,
+   "grid": [
+    "nnn-",
+    "nn--",
+    "nn--",
+    "nnn-",
+    "nnn-",
+    "nnfn",
+    "-nnn"
+   ],
+   "start": [
+    1,
+    5
+   ],
+   "goal": [
+    2,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "RDLURULUUUR",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 47,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 41.22
+   },
+   "hash": "de345b703ea506e1"
+  },
+  {
+   "id": 20,
+   "chapter": 2,
+   "chapterName": "Crumbling Tiles",
+   "name": "2-10",
+   "w": 7,
+   "h": 7,
+   "grid": [
+    "--n----",
+    "--nnn--",
+    "nnnnnn-",
+    "f--fnnn",
+    "n--nnnn",
+    "nfnnnnn",
+    "-n-----"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    2,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "RDRDLLUULLU",
+   "mechanics": [
+    "fragile"
+   ],
+   "metrics": {
+    "states": 58,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 42.43
+   },
+   "hash": "6a672b19e357941c"
+  },
+  {
+   "id": 21,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-1",
+   "w": 6,
+   "h": 5,
+   "grid": [
+    "nnnnn-",
+    "nn-nnn",
+    "nnnn--",
+    "--nnn-",
+    "--nnn-"
+   ],
+   "start": [
+    5,
+    1
+   ],
+   "goal": [
+    3,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "LULLDDRDRU",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 17,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 39.35
+   },
+   "hash": "ecaa06a3a8fe3102"
+  },
+  {
+   "id": 22,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-2",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "-nnnn",
+    "-n--n",
+    "-nnnn",
+    "nnn-n",
+    "nn---",
+    "nn---"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    4,
+    3
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "LDLDRUUURRDD",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 22,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 42.84
+   },
+   "hash": "c8e6315b967ebe93"
+  },
+  {
+   "id": 23,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-3",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "n----",
+    "n----",
+    "n----",
+    "nnn-n",
+    "nnnnn",
+    "nnnnn"
+   ],
+   "start": [
+    4,
+    3
+   ],
+   "goal": [
+    0,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 8,
+   "stars": [
+    8,
+    10,
+    13
+   ],
+   "solution": "DLLLLUUU",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 69,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 45.43
+   },
+   "hash": "a1177c8d8afaabb2"
+  },
+  {
+   "id": 24,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-4",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "nnn----",
+    "nnn----",
+    "nnnn---",
+    "-n-n---",
+    "---n---",
+    "---nnnn"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    6,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "ULURDDRDDRR",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 52,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 46.8
+   },
+   "hash": "29f5bf1f61ca7e87"
+  },
+  {
+   "id": 25,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-5",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "nnnnn--",
+    "nnnnnnn",
+    "n--nnnn",
+    "---nn-n",
+    "---nnnn",
+    "---nnn-"
+   ],
+   "start": [
+    3,
+    5
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 5,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 9,
+   "stars": [
+    9,
+    12,
+    15
+   ],
+   "solution": "UURLULLLD",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 90,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 47.97
+   },
+   "hash": "48bd54a9d50b1e00"
+  },
+  {
+   "id": 26,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-6",
+   "w": 5,
+   "h": 8,
+   "grid": [
+    "--nnn",
+    "--nnn",
+    "nnn-n",
+    "nnnn-",
+    "nnnn-",
+    "nnnn-",
+    "--nn-",
+    "--nn-"
+   ],
+   "start": [
+    1,
+    5
+   ],
+   "goal": [
+    4,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 9,
+   "stars": [
+    9,
+    12,
+    15
+   ],
+   "solution": "RLURUURRD",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 103,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 48.75
+   },
+   "hash": "d632f857be12ef6c"
+  },
+  {
+   "id": 27,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-7",
+   "w": 5,
+   "h": 7,
+   "grid": [
+    "-nnn-",
+    "-nnn-",
+    "-nnn-",
+    "nnnn-",
+    "nnnn-",
+    "--nn-",
+    "--nnn"
+   ],
+   "start": [
+    2,
+    4
+   ],
+   "goal": [
+    4,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "ULURDDDDDR",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 93,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 49.16
+   },
+   "hash": "d34946f406ebb284"
+  },
+  {
+   "id": 28,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-8",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "nnnnnn",
+    "nnnnnn",
+    "nnnnnn",
+    "nn----",
+    "nn----",
+    "nnn---"
+   ],
+   "start": [
+    4,
+    2
+   ],
+   "goal": [
+    2,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 5,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "URDLLLDDDR",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 114,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 50.33
+   },
+   "hash": "0335d50b695360f6"
+  },
+  {
+   "id": 29,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-9",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "--nnn-",
+    "--nnnn",
+    "----nn",
+    "-nnn-n",
+    "nnnnnn",
+    "nnnnnn"
+   ],
+   "start": [
+    4,
+    1
+   ],
+   "goal": [
+    0,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 5,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 14,
+   "stars": [
+    14,
+    18,
+    23
+   ],
+   "solution": "LURDRDDLLULDDL",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 83,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 52.5
+   },
+   "hash": "8f22ae74f53f6e3b"
+  },
+  {
+   "id": 30,
+   "chapter": 3,
+   "chapterName": "Soft Switches",
+   "name": "3-10",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "n---nn-",
+    "n---nnn",
+    "n--nnn-",
+    "nn-nnn-",
+    "nnnnnn-",
+    "nnnnnn-"
+   ],
+   "start": [
+    4,
+    2
+   ],
+   "goal": [
+    0,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 5,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "URDLDRDLLLLLUUU",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 108,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 55.02
+   },
+   "hash": "2242914861a077e5"
+  },
+  {
+   "id": 31,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-1",
+   "w": 6,
+   "h": 5,
+   "grid": [
+    "-n----",
+    "-n----",
+    "-n-nnn",
+    "nnnnnn",
+    "nnnnnn"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "goal": [
+    2,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "DDRDRURDLL",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 51,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 45.69
+   },
+   "hash": "3ed80467e1ccb7e1"
+  },
+  {
+   "id": 32,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-2",
+   "w": 7,
+   "h": 5,
+   "grid": [
+    "--n----",
+    "nnn--n-",
+    "nnn--nn",
+    "nnnnnnn",
+    "----nnn"
+   ],
+   "start": [
+    5,
+    1
+   ],
+   "goal": [
+    2,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "DRDLULLLURRU",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 52,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 47.8
+   },
+   "hash": "10a044282bdaafb4"
+  },
+  {
+   "id": 33,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-3",
+   "w": 5,
+   "h": 7,
+   "grid": [
+    "-nnnn",
+    "-nnnn",
+    "-nnnn",
+    "--nnn",
+    "--n--",
+    "nnn--",
+    "nnn--"
+   ],
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    1,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "LDRUUUUDLU",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 119,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 50.58
+   },
+   "hash": "bb6723d943c7609b"
+  },
+  {
+   "id": 34,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-4",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "-nn----",
+    "nn-----",
+    "nn-nnn-",
+    "nnnnnnn",
+    "nn-nnnn",
+    "---nnnn"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    1,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       5
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "RDRLLLLURU",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 133,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 51.22
+   },
+   "hash": "598ffb7c9303cbf2"
+  },
+  {
+   "id": 35,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-5",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "nnnnnn-",
+    "nnnnnnn",
+    "nnnn--n",
+    "---nnnn",
+    "----nnn",
+    "----nnn"
+   ],
+   "start": [
+    4,
+    3
+   ],
+   "goal": [
+    6,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "DRRULLUURDR",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 123,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 51.77
+   },
+   "hash": "d84c2ffc84e21497"
+  },
+  {
+   "id": 36,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-6",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "nnnn-",
+    "nnnnn",
+    "nnn--",
+    "nnnn-",
+    "nnnn-",
+    "nnnn-"
+   ],
+   "start": [
+    4,
+    1
+   ],
+   "goal": [
+    3,
+    3
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "LULDLUDDRR",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 186,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 53.16
+   },
+   "hash": "0bea446f622ac2bf"
+  },
+  {
+   "id": 37,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-7",
+   "w": 6,
+   "h": 4,
+   "grid": [
+    "--nnnn",
+    "n-nnnn",
+    "nnnnnn",
+    "nnnn--"
+   ],
+   "start": [
+    3,
+    3
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "URRULLRDLDLLU",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 130,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 54.09
+   },
+   "hash": "ba85348169ca82a5"
+  },
+  {
+   "id": 38,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-8",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "nnnnnn",
+    "nnnnnn",
+    "nnnn-n",
+    "nnnn--",
+    "nnn---",
+    "nnn---"
+   ],
+   "start": [
+    2,
+    1
+   ],
+   "goal": [
+    5,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 5,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "LDRDLLDUURRURRD",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 119,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 55.58
+   },
+   "hash": "6fddb98ee5cf4f8a"
+  },
+  {
+   "id": 39,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-9",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "nnnnnn",
+    "nnnnnn",
+    "nnnn-n",
+    "--n-nn",
+    "--n-nn",
+    "--n-n-"
+   ],
+   "start": [
+    2,
+    5
+   ],
+   "goal": [
+    4,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "UUULLDRRURRDDLD",
+   "mechanics": [
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 168,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 57.57
+   },
+   "hash": "08ebec992ab7b6c4"
+  },
+  {
+   "id": 40,
+   "chapter": 4,
+   "chapterName": "Heavy Switches",
+   "name": "4-10",
+   "w": 8,
+   "h": 5,
+   "grid": [
+    "-----nnn",
+    "--nnnnnn",
+    "nnnn--nn",
+    "nnnnnnn-",
+    "nn-nnn--"
+   ],
+   "start": [
+    3,
+    4
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 1,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "RURURULDLLDLDLU",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 137,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 61.39
+   },
+   "hash": "f7b82c1274f5ec09"
+  },
+  {
+   "id": 41,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-1",
+   "w": 7,
+   "h": 8,
+   "grid": [
+    "nnnnnn-",
+    "n-nnnn-",
+    "n------",
+    "n-----n",
+    "nn--nnn",
+    "nnn-nnn",
+    "-nnnn--",
+    "---n---"
+   ],
+   "start": [
+    6,
+    3
+   ],
+   "goal": [
+    3,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 16,
+   "stars": [
+    16,
+    20,
+    26
+   ],
+   "solution": "DLLDLLULUUURRRDL",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 49,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 51.46
+   },
+   "hash": "40c34267f4c5fd02"
+  },
+  {
+   "id": 42,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-2",
+   "w": 7,
+   "h": 7,
+   "grid": [
+    "---nn--",
+    "---nn--",
+    "-nnnn--",
+    "nnn-n--",
+    "nnnnnnn",
+    "nnn----",
+    "nnn----"
+   ],
+   "start": [
+    6,
+    4
+   ],
+   "goal": [
+    4,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "LLLUDDLURURR",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 174,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 54.77
+   },
+   "hash": "7b65417ffd7f4ee5"
+  },
+  {
+   "id": 43,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-3",
+   "w": 7,
+   "h": 8,
+   "grid": [
+    "-nn----",
+    "-nn----",
+    "-nn-nnn",
+    "nnn--nn",
+    "nnnn-nn",
+    "n---nnn",
+    "nnnnn--",
+    "nnnnn--"
+   ],
+   "start": [
+    1,
+    2
+   ],
+   "goal": [
+    4,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 5,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 16,
+   "stars": [
+    16,
+    20,
+    26
+   ],
+   "solution": "DRLLDDRRRRURUUUL",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 51,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 56.69
+   },
+   "hash": "8031def5556dfcbf"
+  },
+  {
+   "id": 44,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-4",
+   "w": 8,
+   "h": 7,
+   "grid": [
+    "---nnn--",
+    "--nnnn--",
+    "--nnnnn-",
+    "--nnn-nn",
+    "nnnnnnnn",
+    "--nnnnnn",
+    "---nn---"
+   ],
+   "start": [
+    2,
+    3
+   ],
+   "goal": [
+    0,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       7,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "RUULDRRDDLULL",
+   "mechanics": [
+    "soft-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 285,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.007,
+    "difficulty": 58.9
+   },
+   "hash": "5f3137cd9016912b"
+  },
+  {
+   "id": 45,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-5",
+   "w": 4,
+   "h": 7,
+   "grid": [
+    "nnn-",
+    "nnnn",
+    "n-nn",
+    "n-nn",
+    "nnnn",
+    "nnnn",
+    "-nnn"
+   ],
+   "start": [
+    2,
+    4
+   ],
+   "goal": [
+    3,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "URULULDDDRRRD",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 156,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 60.14
+   },
+   "hash": "b5af94d333ed8c86"
+  },
+  {
+   "id": 46,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-6",
+   "w": 5,
+   "h": 9,
+   "grid": [
+    "--nnn",
+    "-nnnn",
+    "-nnnn",
+    "-nnnn",
+    "---nn",
+    "-nnnn",
+    "nnn--",
+    "nnn--",
+    "n----"
+   ],
+   "start": [
+    3,
+    1
+   ],
+   "goal": [
+    0,
+    8
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "LDRDRDLLDRLLD",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 219,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 62.1
+   },
+   "hash": "fa932eb0f923fe1c"
+  },
+  {
+   "id": 47,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-7",
+   "w": 6,
+   "h": 9,
+   "grid": [
+    "--nnn-",
+    "-nnnn-",
+    "-nnnnn",
+    "-nnnn-",
+    "nnn---",
+    "nnn---",
+    "n----n",
+    "nnnnnn",
+    "nnnnnn"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    5,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       3,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       7
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 6,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 14,
+   "stars": [
+    14,
+    18,
+    23
+   ],
+   "solution": "URDDLLDDRRRRRU",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 232,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 63.43
+   },
+   "hash": "f2e5c612b1dfb445"
+  },
+  {
+   "id": 48,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-8",
+   "w": 9,
+   "h": 4,
+   "grid": [
+    "nnnnnnnnn",
+    "nnnnnnnnn",
+    "nnnn----n",
+    "-nn------"
+   ],
+   "start": [
+    2,
+    3
+   ],
+   "goal": [
+    8,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 17,
+   "stars": [
+    17,
+    22,
+    28
+   ],
+   "solution": "ULLURDDLRRURRRRRD",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 173,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 64.74
+   },
+   "hash": "cc5da86ca78c1ada"
+  },
+  {
+   "id": 49,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-9",
+   "w": 9,
+   "h": 7,
+   "grid": [
+    "--nnnnnnn",
+    "--nnnnnnn",
+    "--nnnnnnn",
+    "-nnn--nnn",
+    "nn-----n-",
+    "nnn------",
+    "n-n------"
+   ],
+   "start": [
+    6,
+    1
+   ],
+   "goal": [
+    0,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 8,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 20,
+   "stars": [
+    20,
+    25,
+    32
+   ],
+   "solution": "LURDRRULLDLULDDDLDLD",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 266,
+    "optimalSolutions": 9,
+    "deadStateRatio": 0,
+    "difficulty": 67.22
+   },
+   "hash": "412ce4fb3495cc97"
+  },
+  {
+   "id": 50,
+   "chapter": 5,
+   "chapterName": "Switch Networks",
+   "name": "5-10",
+   "w": 6,
+   "h": 8,
+   "grid": [
+    "-nnnn-",
+    "-nnnn-",
+    "nnnnn-",
+    "-nfnnn",
+    "--nfnn",
+    "---nnn",
+    "---nnn",
+    "---nnn"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    1,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "URDDRDLULULURUL",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge"
+   ],
+   "metrics": {
+    "states": 244,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 69.72
+   },
+   "hash": "d4eeb97b46c3b27c"
+  },
+  {
+   "id": 51,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-1",
+   "w": 6,
+   "h": 5,
+   "grid": [
+    "nnn---",
+    "nnnnnn",
+    "nnnnnn",
+    "nn--nn",
+    "nnn-nn"
+   ],
+   "start": [
+    4,
+    3
+   ],
+   "goal": [
+    2,
+    4
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [],
+   "par": 10,
+   "stars": [
+    10,
+    13,
+    16
+   ],
+   "solution": "ULLULDDDDR",
+   "mechanics": [],
+   "metrics": {
+    "states": 58,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 36.43
+   },
+   "hash": "90f320fb7771c001"
+  },
+  {
+   "id": 52,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-2",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "n----",
+    "nn---",
+    "nn---",
+    "nn---",
+    "nn---",
+    "nnnnn"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    4,
+    5
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 3,
+     "a": [
+      0,
+      5
+     ],
+     "b": [
+      0,
+      0
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "ULDUSDDDRDRR",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 178,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.073,
+    "difficulty": 52.82
+   },
+   "hash": "3e2b7034ed60831a"
+  },
+  {
+   "id": 53,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-3",
+   "w": 7,
+   "h": 7,
+   "grid": [
+    "-----n-",
+    "-----n-",
+    "-----n-",
+    "nnn--nn",
+    "n-n----",
+    "nnnnn--",
+    "nnnnnnn"
+   ],
+   "start": [
+    5,
+    0
+   ],
+   "goal": [
+    6,
+    6
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 5,
+     "y": 3,
+     "a": [
+      4,
+      5
+     ],
+     "b": [
+      1,
+      3
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "DDDRSRDDRRDR",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 499,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0501,
+    "difficulty": 54.86
+   },
+   "hash": "ca74e151f2a004a6"
+  },
+  {
+   "id": 54,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-4",
+   "w": 5,
+   "h": 4,
+   "grid": [
+    "nnnnn",
+    "nnnnn",
+    "nn-nn",
+    "nnnnn"
+   ],
+   "start": [
+    3,
+    1
+   ],
+   "goal": [
+    2,
+    3
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 1,
+     "y": 0,
+     "a": [
+      0,
+      1
+     ],
+     "b": [
+      3,
+      0
+     ]
+    }
+   ],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "LULDRUSLLDDDR",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 621,
+    "optimalSolutions": 6,
+    "deadStateRatio": 0.0145,
+    "difficulty": 55.69
+   },
+   "hash": "35447b45541d1457"
+  },
+  {
+   "id": 55,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-5",
+   "w": 3,
+   "h": 7,
+   "grid": [
+    "nnn",
+    "nnn",
+    "n-n",
+    "-nn",
+    "-nn",
+    "nnn",
+    "n-n"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 6,
+     "a": [
+      0,
+      6
+     ],
+     "b": [
+      1,
+      3
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "DRDURURUULLD",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 496,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0202,
+    "difficulty": 56.62
+   },
+   "hash": "4fc8324651ccee5f"
+  },
+  {
+   "id": 56,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-6",
+   "w": 6,
+   "h": 4,
+   "grid": [
+    "nnn-n-",
+    "nn-nnn",
+    "nn-nnn",
+    "nnnnnn"
+   ],
+   "start": [
+    5,
+    1
+   ],
+   "goal": [
+    0,
+    0
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 0,
+     "a": [
+      1,
+      1
+     ],
+     "b": [
+      0,
+      2
+     ]
+    }
+   ],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "LDDLLUUURLU",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 701,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0143,
+    "difficulty": 57.38
+   },
+   "hash": "68cb78985f2ba481"
+  },
+  {
+   "id": 57,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-7",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "-nnnn",
+    "-nnnn",
+    "nn--n",
+    "nnnn-",
+    "nnnn-",
+    "--nn-"
+   ],
+   "start": [
+    1,
+    2
+   ],
+   "goal": [
+    1,
+    1
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 2,
+     "a": [
+      3,
+      5
+     ],
+     "b": [
+      1,
+      3
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "URRRDUSRDLUU",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 776,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0103,
+    "difficulty": 58.81
+   },
+   "hash": "e7bba34f4a5a51a3"
+  },
+  {
+   "id": 58,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-8",
+   "w": 5,
+   "h": 8,
+   "grid": [
+    "nnnnn",
+    "n-nnn",
+    "n-n--",
+    "--nnn",
+    "--nnn",
+    "---nn",
+    "---nn",
+    "---nn"
+   ],
+   "start": [
+    3,
+    5
+   ],
+   "goal": [
+    2,
+    1
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 2,
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      0,
+      2
+     ]
+    }
+   ],
+   "par": 11,
+   "stars": [
+    11,
+    14,
+    18
+   ],
+   "solution": "ULURSUURRDL",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 945,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0265,
+    "difficulty": 59.59
+   },
+   "hash": "e26699d1d9b673fd"
+  },
+  {
+   "id": 59,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-9",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "-nnnn--",
+    "-n--n--",
+    "-nn-n--",
+    "-nn-n--",
+    "nnn---n",
+    "-nnnnnn"
+   ],
+   "start": [
+    1,
+    3
+   ],
+   "goal": [
+    2,
+    2
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 3,
+     "a": [
+      6,
+      4
+     ],
+     "b": [
+      5,
+      5
+     ]
+    }
+   ],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "UURRDDDLLLURU",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 872,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0264,
+    "difficulty": 61.13
+   },
+   "hash": "d98d4cc2e10af9cd"
+  },
+  {
+   "id": 60,
+   "chapter": 6,
+   "chapterName": "Twin Cubes",
+   "name": "6-10",
+   "w": 6,
+   "h": 8,
+   "grid": [
+    "---n--",
+    "--nnn-",
+    "nnnnnn",
+    "nnnnnn",
+    "nnn-nn",
+    "n--n-n",
+    "---nnn",
+    "---nnn"
+   ],
+   "start": [
+    3,
+    5
+   ],
+   "goal": [
+    5,
+    4
+   ],
+   "bridges": [],
+   "switches": [],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 2,
+     "a": [
+      1,
+      2
+     ],
+     "b": [
+      5,
+      3
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "DRRUULURRRRD",
+   "mechanics": [
+    "splitter"
+   ],
+   "metrics": {
+    "states": 1644,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.003,
+    "difficulty": 62.85
+   },
+   "hash": "11266e77230880fa"
+  },
+  {
+   "id": 61,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-1",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "-nnnnn",
+    "nnnnnn",
+    "--nnn-",
+    "--nn--",
+    "---n--",
+    "---n--"
+   ],
+   "start": [
+    2,
+    1
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 1,
+     "a": [
+      2,
+      0
+     ],
+     "b": [
+      3,
+      5
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "DRULDSUULUUL",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 990,
+    "optimalSolutions": 6,
+    "deadStateRatio": 0.003,
+    "difficulty": 66.93
+   },
+   "hash": "42ed958e1e1ce704"
+  },
+  {
+   "id": 62,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-2",
+   "w": 5,
+   "h": 7,
+   "grid": [
+    "-nnnn",
+    "nnnnn",
+    "nnnnn",
+    "nnnn-",
+    "nn---",
+    "nn---",
+    "nnn--"
+   ],
+   "start": [
+    1,
+    0
+   ],
+   "goal": [
+    2,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 3,
+     "a": [
+      0,
+      1
+     ],
+     "b": [
+      0,
+      3
+     ]
+    }
+   ],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "RRDLLDRDDDDDR",
+   "mechanics": [
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 1131,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 71.57
+   },
+   "hash": "6a7a5ba8f53eb1a0"
+  },
+  {
+   "id": 63,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-3",
+   "w": 5,
+   "h": 6,
+   "grid": [
+    "---n-",
+    "--nn-",
+    "nnnn-",
+    "nnnnn",
+    "nn-nn",
+    "nnnnn"
+   ],
+   "start": [
+    3,
+    0
+   ],
+   "goal": [
+    4,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 2,
+     "a": [
+      0,
+      4
+     ],
+     "b": [
+      1,
+      5
+     ]
+    }
+   ],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "DLDLURURSUDRR",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 1258,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0119,
+    "difficulty": 72.66
+   },
+   "hash": "af3b7caa080a056d"
+  },
+  {
+   "id": 64,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-4",
+   "w": 8,
+   "h": 6,
+   "grid": [
+    "-nnnn---",
+    "-nnnnn--",
+    "nnnnnnn-",
+    "-----nn-",
+    "-----nn-",
+    "-----nnn"
+   ],
+   "start": [
+    1,
+    2
+   ],
+   "goal": [
+    7,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 2,
+     "a": [
+      0,
+      2
+     ],
+     "b": [
+      6,
+      2
+     ]
+    }
+   ],
+   "par": 14,
+   "stars": [
+    14,
+    18,
+    23
+   ],
+   "solution": "URRRDRRRRRDDDR",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 1552,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 74.4
+   },
+   "hash": "f983e8c29af6827b"
+  },
+  {
+   "id": 65,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-5",
+   "w": 6,
+   "h": 7,
+   "grid": [
+    "nnnnn-",
+    "nnnnnn",
+    "---nnn",
+    "---nnn",
+    "---nn-",
+    "---nn-",
+    "---nn-"
+   ],
+   "start": [
+    3,
+    4
+   ],
+   "goal": [
+    2,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 5,
+     "y": 1,
+     "a": [
+      3,
+      3
+     ],
+     "b": [
+      4,
+      0
+     ]
+    }
+   ],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "DRUURUUUULLDR",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 2521,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0004,
+    "difficulty": 76.21
+   },
+   "hash": "4e8f831eb63ac10d"
+  },
+  {
+   "id": 66,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-6",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "nnn---",
+    "-nnnnn",
+    "-nn---",
+    "nnnn-n",
+    "nn-nnn",
+    "nnnnn-"
+   ],
+   "start": [
+    3,
+    3
+   ],
+   "goal": [
+    5,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 0,
+     "a": [
+      1,
+      2
+     ],
+     "b": [
+      0,
+      3
+     ]
+    }
+   ],
+   "par": 12,
+   "stars": [
+    12,
+    15,
+    20
+   ],
+   "solution": "LUUULDDDRRUR",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 3492,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0235,
+    "difficulty": 78.02
+   },
+   "hash": "875776d19ddc0a1c"
+  },
+  {
+   "id": 67,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-7",
+   "w": 6,
+   "h": 6,
+   "grid": [
+    "nnn---",
+    "-nn---",
+    "-nn---",
+    "nnnnnn",
+    "nnnnnn",
+    "nn---n"
+   ],
+   "start": [
+    2,
+    0
+   ],
+   "goal": [
+    5,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 3,
+     "a": [
+      2,
+      2
+     ],
+     "b": [
+      0,
+      0
+     ]
+    }
+   ],
+   "par": 16,
+   "stars": [
+    16,
+    20,
+    26
+   ],
+   "solution": "DLDDLUUSRRDDRRRD",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 2675,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0,
+    "difficulty": 79.54
+   },
+   "hash": "da45c96c6ad4ed45"
+  },
+  {
+   "id": 68,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-8",
+   "w": 6,
+   "h": 7,
+   "grid": [
+    "-nnn--",
+    "nnnnn-",
+    "nn--n-",
+    "nn--n-",
+    "--n-n-",
+    "-nnnnn",
+    "nnnnnn"
+   ],
+   "start": [
+    4,
+    4
+   ],
+   "goal": [
+    5,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 3,
+     "a": [
+      2,
+      4
+     ],
+     "b": [
+      0,
+      6
+     ]
+    }
+   ],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "UULULDLDDLDRRUR",
+   "mechanics": [
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 4194,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0215,
+    "difficulty": 81.99
+   },
+   "hash": "4662d9f26f2ef2b3"
+  },
+  {
+   "id": 69,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-9",
+   "w": 8,
+   "h": 7,
+   "grid": [
+    "nn------",
+    "nn------",
+    "nnn-----",
+    "nnn-----",
+    "nnn----n",
+    "nnnnnnnn",
+    "nnnnnnnn"
+   ],
+   "start": [
+    2,
+    2
+   ],
+   "goal": [
+    7,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 2,
+     "a": [
+      1,
+      4
+     ],
+     "b": [
+      0,
+      6
+     ]
+    }
+   ],
+   "par": 16,
+   "stars": [
+    16,
+    20,
+    26
+   ],
+   "solution": "DLUULDLDRRRRRRRU",
+   "mechanics": [
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 3777,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0,
+    "difficulty": 83.53
+   },
+   "hash": "a3445e5650f52011"
+  },
+  {
+   "id": 70,
+   "chapter": 7,
+   "chapterName": "Twin Bridges",
+   "name": "7-10",
+   "w": 6,
+   "h": 7,
+   "grid": [
+    "---n--",
+    "-nnn--",
+    "nnnn--",
+    "nnnnnn",
+    "nnfnnn",
+    "n-----",
+    "n-----"
+   ],
+   "start": [
+    2,
+    3
+   ],
+   "goal": [
+    3,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 1,
+     "y": 3,
+     "a": [
+      0,
+      5
+     ],
+     "b": [
+      0,
+      2
+     ]
+    }
+   ],
+   "par": 13,
+   "stars": [
+    13,
+    17,
+    21
+   ],
+   "solution": "ULDUUDRRRULUU",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 2671,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0015,
+    "difficulty": 86.59
+   },
+   "hash": "7cd6b603e84b673d"
+  },
+  {
+   "id": 71,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-1",
+   "w": 8,
+   "h": 6,
+   "grid": [
+    "----nnn-",
+    "fnn-nnnn",
+    "fnnn-nf-",
+    "nnn---n-",
+    "nnn-----",
+    "nnn-----"
+   ],
+   "start": [
+    2,
+    1
+   ],
+   "goal": [
+    6,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 6,
+     "y": 1,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 2,
+     "a": [
+      6,
+      3
+     ],
+     "b": [
+      5,
+      2
+     ]
+    }
+   ],
+   "par": 14,
+   "stars": [
+    14,
+    18,
+    23
+   ],
+   "solution": "DLLDRUURSRULUR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 279,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0681,
+    "difficulty": 77.22
+   },
+   "hash": "b45f1a1d643c7258"
+  },
+  {
+   "id": 72,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-2",
+   "w": 8,
+   "h": 6,
+   "grid": [
+    "nnn-----",
+    "nnn-----",
+    "nfnnnfn-",
+    "nnn--nnn",
+    "nnn-----",
+    "nfn-----"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    7,
+    3
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 2,
+     "a": [
+      6,
+      2
+     ],
+     "b": [
+      1,
+      4
+     ]
+    }
+   ],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "LLDRRUSRUURRRDR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 2031,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0025,
+    "difficulty": 79.05
+   },
+   "hash": "ddb1f0e4b7fe79a8"
+  },
+  {
+   "id": 73,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-3",
+   "w": 5,
+   "h": 8,
+   "grid": [
+    "nfn--",
+    "nnn--",
+    "n-nn-",
+    "nnnnn",
+    "nn--n",
+    "nn--n",
+    "-fnnn",
+    "nnnn-"
+   ],
+   "start": [
+    2,
+    2
+   ],
+   "goal": [
+    1,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 2,
+     "a": [
+      3,
+      2
+     ],
+     "b": [
+      1,
+      3
+     ]
+    }
+   ],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "ULLDLSDDDSDLDDU",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 2555,
+    "optimalSolutions": 5,
+    "deadStateRatio": 0.0172,
+    "difficulty": 80.97
+   },
+   "hash": "2bebc52511bfc17a"
+  },
+  {
+   "id": 74,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-4",
+   "w": 8,
+   "h": 7,
+   "grid": [
+    "nnffnnn-",
+    "nnn-nnnn",
+    "-----nnn",
+    "-----nn-",
+    "----nnnn",
+    "----nnnn",
+    "----nnnn"
+   ],
+   "start": [
+    7,
+    4
+   ],
+   "goal": [
+    2,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 4,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 0,
+     "a": [
+      5,
+      2
+     ],
+     "b": [
+      0,
+      0
+     ]
+    }
+   ],
+   "par": 16,
+   "stars": [
+    16,
+    20,
+    26
+   ],
+   "solution": "LLRUUUULULULLLDR",
+   "mechanics": [
+    "fragile",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 1784,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0039,
+    "difficulty": 82.36
+   },
+   "hash": "3bb00b7d9440663e"
+  },
+  {
+   "id": 75,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-5",
+   "w": 5,
+   "h": 7,
+   "grid": [
+    "nn---",
+    "nnnnn",
+    "nnn--",
+    "nnn-n",
+    "nnnnn",
+    "nn-nn",
+    "nfnnn"
+   ],
+   "start": [
+    1,
+    5
+   ],
+   "goal": [
+    4,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 1,
+     "a": [
+      0,
+      3
+     ],
+     "b": [
+      0,
+      5
+     ]
+    }
+   ],
+   "par": 15,
+   "stars": [
+    15,
+    19,
+    24
+   ],
+   "solution": "UUULDRULDDRRURD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 2451,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0029,
+    "difficulty": 83.15
+   },
+   "hash": "e7a3f5387663b9ed"
+  },
+  {
+   "id": 76,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-6",
+   "w": 7,
+   "h": 7,
+   "grid": [
+    "nnnnnnn",
+    "nnnfnnn",
+    "nfnnnn-",
+    "n----nn",
+    "n-fnnnn",
+    "--nn---",
+    "-nnn---"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    1,
+    6
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 2,
+     "a": [
+      6,
+      3
+     ],
+     "b": [
+      4,
+      0
+     ]
+    }
+   ],
+   "par": 18,
+   "stars": [
+    18,
+    23,
+    29
+   ],
+   "solution": "LLRRURDSRDDDDLLDDL",
+   "mechanics": [
+    "fragile",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 3658,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0046,
+    "difficulty": 85.53
+   },
+   "hash": "579219b128fcacd4"
+  },
+  {
+   "id": 77,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-7",
+   "w": 9,
+   "h": 5,
+   "grid": [
+    "nnn------",
+    "fnn---n--",
+    "nnnn--fnn",
+    "-nnnnnnnn",
+    "--n---nnn"
+   ],
+   "start": [
+    2,
+    2
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       8,
+       2
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       7,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 5,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 2,
+     "a": [
+      6,
+      3
+     ],
+     "b": [
+      1,
+      2
+     ]
+    }
+   ],
+   "par": 16,
+   "stars": [
+    16,
+    20,
+    26
+   ],
+   "solution": "ULLDRRDSRRDRRRRU",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 3320,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0063,
+    "difficulty": 88.04
+   },
+   "hash": "e1e92437120b3590"
+  },
+  {
+   "id": 78,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-8",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "--nn---",
+    "nnn----",
+    "fnn-nnn",
+    "nnnnnnn",
+    "-nnnnnf",
+    "---nn-n"
+   ],
+   "start": [
+    2,
+    1
+   ],
+   "goal": [
+    6,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       5,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 4,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 3,
+     "a": [
+      1,
+      4
+     ],
+     "b": [
+      3,
+      0
+     ]
+    }
+   ],
+   "par": 17,
+   "stars": [
+    17,
+    22,
+    28
+   ],
+   "solution": "LDDRSLDDDDRRUURDD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 4107,
+    "optimalSolutions": 7,
+    "deadStateRatio": 0.0012,
+    "difficulty": 90.06
+   },
+   "hash": "849133bbe4eabb79"
+  },
+  {
+   "id": 79,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-9",
+   "w": 8,
+   "h": 8,
+   "grid": [
+    "------nn",
+    "---n-nnn",
+    "---nnnnn",
+    "---n--nn",
+    "---nnnnn",
+    "n----fnn",
+    "nnnnnnnn",
+    "nnnnnnnn"
+   ],
+   "start": [
+    3,
+    2
+   ],
+   "goal": [
+    0,
+    5
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 6,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 6,
+     "y": 2,
+     "a": [
+      3,
+      1
+     ],
+     "b": [
+      6,
+      5
+     ]
+    }
+   ],
+   "par": 20,
+   "stars": [
+    20,
+    25,
+    32
+   ],
+   "solution": "RRDRRRUDDSUDDLLLLLLU",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 5237,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0008,
+    "difficulty": 92.45
+   },
+   "hash": "2e94261465eb0dc1"
+  },
+  {
+   "id": 80,
+   "chapter": 8,
+   "chapterName": "Fragile Twins",
+   "name": "8-10",
+   "w": 7,
+   "h": 6,
+   "grid": [
+    "nn--nn-",
+    "nnn-nn-",
+    "nnnfnnn",
+    "-nnn-nn",
+    "--nnnn-",
+    "---nnn-"
+   ],
+   "start": [
+    3,
+    4
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 4,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 2,
+     "a": [
+      6,
+      3
+     ],
+     "b": [
+      2,
+      1
+     ]
+    }
+   ],
+   "par": 21,
+   "stars": [
+    21,
+    27,
+    34
+   ],
+   "solution": "ULDRDRUUULDLULLSLDSLL",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 4884,
+    "optimalSolutions": 20,
+    "deadStateRatio": 0.0045,
+    "difficulty": 95.2
+   },
+   "hash": "d2d61b151817893f"
+  },
+  {
+   "id": 81,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-1",
+   "w": 11,
+   "h": 8,
+   "grid": [
+    "nn---------",
+    "nn---------",
+    "nnnn-------",
+    "fnnnn------",
+    "nnn--------",
+    "nnf--nnnn--",
+    "nnn-nnnnn--",
+    "nn-nnnnnnnn"
+   ],
+   "start": [
+    2,
+    6
+   ],
+   "goal": [
+    10,
+    7
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       4,
+       7
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 1,
+     "y": 5,
+     "a": [
+      3,
+      7
+     ],
+     "b": [
+      4,
+      6
+     ]
+    }
+   ],
+   "par": 21,
+   "stars": [
+    21,
+    27,
+    34
+   ],
+   "solution": "ULURULULDDRDSDRURRDRR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 1243,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0483,
+    "difficulty": 89.05
+   },
+   "hash": "3a18fa9a4b3e7d0b"
+  },
+  {
+   "id": 82,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-2",
+   "w": 11,
+   "h": 7,
+   "grid": [
+    "nn---------",
+    "nn---------",
+    "nnn-----n--",
+    "nnn----nnnn",
+    "nnnn-nnnnnn",
+    "nnnn-nfn-nn",
+    "--ffnnn----"
+   ],
+   "start": [
+    9,
+    3
+   ],
+   "goal": [
+    3,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 10,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 10,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 7,
+     "y": 4,
+     "a": [
+      8,
+      2
+     ],
+     "b": [
+      5,
+      4
+     ]
+    }
+   ],
+   "par": 22,
+   "stars": [
+    22,
+    28,
+    36
+   ],
+   "solution": "DRULDLDLDLDDLLULULDRUR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 9916,
+    "optimalSolutions": 6,
+    "deadStateRatio": 0,
+    "difficulty": 95.1
+   },
+   "hash": "f2650788a494d8fe"
+  },
+  {
+   "id": 83,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-3",
+   "w": 8,
+   "h": 10,
+   "grid": [
+    "----n---",
+    "-nnnn---",
+    "nn-nn---",
+    "---nn---",
+    "--nnfnnn",
+    "-nnnnnnn",
+    "-nnnnnnn",
+    "-nnnnnnn",
+    "--fn--n-",
+    "--nnn---"
+   ],
+   "start": [
+    5,
+    6
+   ],
+   "goal": [
+    4,
+    9
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 2,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 4,
+     "a": [
+      5,
+      5
+     ],
+     "b": [
+      1,
+      2
+     ]
+    }
+   ],
+   "par": 22,
+   "stars": [
+    22,
+    28,
+    36
+   ],
+   "solution": "RUULLLULSURRRDDDLDDDDR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 12588,
+    "optimalSolutions": 8,
+    "deadStateRatio": 0.0011,
+    "difficulty": 96.52
+   },
+   "hash": "b0f3435bec145833"
+  },
+  {
+   "id": 84,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-4",
+   "w": 7,
+   "h": 10,
+   "grid": [
+    "------n",
+    "----nnn",
+    "----nnn",
+    "------n",
+    "------n",
+    "------n",
+    "--nnnnn",
+    "--nnnnf",
+    "nnnnn-n",
+    "nnn---n"
+   ],
+   "start": [
+    2,
+    8
+   ],
+   "goal": [
+    6,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 6,
+     "y": 9,
+     "a": [
+      3,
+      8
+     ],
+     "b": [
+      6,
+      6
+     ]
+    }
+   ],
+   "par": 20,
+   "stars": [
+    20,
+    25,
+    32
+   ],
+   "solution": "LDRURURRDDRURRUUULUR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 5329,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0026,
+    "difficulty": 97.62
+   },
+   "hash": "7502e553c718cf3b"
+  },
+  {
+   "id": 85,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-5",
+   "w": 9,
+   "h": 7,
+   "grid": [
+    "---n-----",
+    "--fnn----",
+    "nnnnnnfnn",
+    "nnnnnnnnn",
+    "nn-----nn",
+    "nn-nnn-nn",
+    "----fnnnn"
+   ],
+   "start": [
+    3,
+    5
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 8,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 6,
+     "y": 3,
+     "a": [
+      8,
+      2
+     ],
+     "b": [
+      3,
+      2
+     ]
+    }
+   ],
+   "par": 23,
+   "stars": [
+    23,
+    29,
+    37
+   ],
+   "solution": "RDRRUUULLLSRRLLDLDLURUL",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 9621,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0029,
+    "difficulty": 99.04
+   },
+   "hash": "1f66f0c8349e66eb"
+  },
+  {
+   "id": 86,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-6",
+   "w": 11,
+   "h": 8,
+   "grid": [
+    "--------nnf",
+    "----nn--nnn",
+    "-nnnnnnnnnn",
+    "nnn--nnnn-n",
+    "nn----n----",
+    "nnnnn------",
+    "-nnnn------",
+    "-nnnn------"
+   ],
+   "start": [
+    5,
+    3
+   ],
+   "goal": [
+    4,
+    7
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 8,
+     "y": 0,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 5,
+     "y": 2,
+     "a": [
+      2,
+      3
+     ],
+     "b": [
+      6,
+      4
+     ]
+    }
+   ],
+   "par": 22,
+   "stars": [
+    22,
+    28,
+    36
+   ],
+   "solution": "RRUUDDLULSULULLLLDDDRR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 6193,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0,
+    "difficulty": 100.39
+   },
+   "hash": "207c91651c641b4c"
+  },
+  {
+   "id": 87,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-7",
+   "w": 11,
+   "h": 11,
+   "grid": [
+    "-----nnn---",
+    "-----nnnn--",
+    "-----nnnn--",
+    "-----nnnn--",
+    "------nf---",
+    "-------n---",
+    "-------n---",
+    "------nn---",
+    "nnnnnnnnn-n",
+    "nn---nnnnnn",
+    "nn---nnnnf-"
+   ],
+   "start": [
+    8,
+    3
+   ],
+   "goal": [
+    0,
+    8
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       9
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       9
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       3,
+       8
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 8,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 7,
+     "y": 10,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 7,
+     "y": 9,
+     "a": [
+      10,
+      9
+     ],
+     "b": [
+      8,
+      8
+     ]
+    }
+   ],
+   "par": 20,
+   "stars": [
+    20,
+    25,
+    32
+   ],
+   "solution": "ULDDDDDLLLDLUULLLDLU",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 13228,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0018,
+    "difficulty": 102.84
+   },
+   "hash": "0865fadc84cf1230"
+  },
+  {
+   "id": 88,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-8",
+   "w": 6,
+   "h": 9,
+   "grid": [
+    "-nnnnn",
+    "-nnnnn",
+    "nn---n",
+    "nn----",
+    "nn----",
+    "nfn-n-",
+    "nnn-nn",
+    "nnn-nn",
+    "-nnnn-"
+   ],
+   "start": [
+    4,
+    5
+   ],
+   "goal": [
+    5,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 5,
+     "a": [
+      1,
+      8
+     ],
+     "b": [
+      2,
+      7
+     ]
+    }
+   ],
+   "par": 27,
+   "stars": [
+    27,
+    34,
+    44
+   ],
+   "solution": "DDLLULUSULLUURUSUUUUUURRRRD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 8015,
+    "optimalSolutions": 18,
+    "deadStateRatio": 0.0059,
+    "difficulty": 104.11
+   },
+   "hash": "d396d432a3db1e03"
+  },
+  {
+   "id": 89,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-9",
+   "w": 7,
+   "h": 8,
+   "grid": [
+    "nnnnn--",
+    "nnnnn--",
+    "n---nnn",
+    "----nnn",
+    "----nfn",
+    "-nn-nnf",
+    "-nnnnnn",
+    "-nnnnnn"
+   ],
+   "start": [
+    4,
+    2
+   ],
+   "goal": [
+    0,
+    2
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 7,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 6,
+     "a": [
+      6,
+      6
+     ],
+     "b": [
+      1,
+      5
+     ]
+    }
+   ],
+   "par": 27,
+   "stars": [
+    27,
+    34,
+    44
+   ],
+   "solution": "RDDLDRRDLULSDRRRRULUUULLLLD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 7074,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0024,
+    "difficulty": 106.25
+   },
+   "hash": "4cac6ae3371f6cef"
+  },
+  {
+   "id": 90,
+   "chapter": 9,
+   "chapterName": "Labyrinths",
+   "name": "9-10",
+   "w": 9,
+   "h": 9,
+   "grid": [
+    "nnnnn----",
+    "nnnfnn---",
+    "n-nn-nnn-",
+    "n-nn-nnnn",
+    "n-nnnnnnn",
+    "n-------n",
+    "n------nn",
+    "nnnn---nn",
+    "nff----n-"
+   ],
+   "start": [
+    7,
+    8
+   ],
+   "goal": [
+    3,
+    7
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 8,
+     "y": 5,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 4,
+     "a": [
+      4,
+      0
+     ],
+     "b": [
+      5,
+      1
+     ]
+    }
+   ],
+   "par": 28,
+   "stars": [
+    28,
+    35,
+    45
+   ],
+   "solution": "URUULULDDLSLLLDDUULLDDDDDRUR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 7858,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0019,
+    "difficulty": 107.84
+   },
+   "hash": "47ffa355cb7fcefe"
+  },
+  {
+   "id": 91,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-1",
+   "w": 12,
+   "h": 11,
+   "grid": [
+    "------nnnnn-",
+    "------nnnnn-",
+    "------nnnnf-",
+    "------nnnnn-",
+    "---n-----nn-",
+    "---n-----nn-",
+    "-nnn-----nn-",
+    "nnnnn----nnn",
+    "---nn---nnfn",
+    "----nnnnnn--",
+    "---------n--"
+   ],
+   "start": [
+    9,
+    3
+   ],
+   "goal": [
+    3,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       8
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       7
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 7,
+     "y": 9,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 9,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 8,
+     "y": 9,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 11,
+     "y": 7,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 11,
+     "y": 8,
+     "a": [
+      10,
+      6
+     ],
+     "b": [
+      9,
+      10
+     ]
+    }
+   ],
+   "par": 28,
+   "stars": [
+    28,
+    35,
+    45
+   ],
+   "solution": "ULDRDDDDDRLDDLDSULLLULULDRUU",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 6019,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.001,
+    "difficulty": 103.26
+   },
+   "hash": "e8df81f808bb7491"
+  },
+  {
+   "id": 92,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-2",
+   "w": 12,
+   "h": 10,
+   "grid": [
+    "---nnnf-----",
+    "-nnfnnnnnn--",
+    "nnnnn-nnnnnn",
+    "nn-------nnf",
+    "nnnnn------n",
+    "---nn-------",
+    "---n--------",
+    "---nn-------",
+    "-nnnn-------",
+    "--nnn-------"
+   ],
+   "start": [
+    1,
+    8
+   ],
+   "goal": [
+    11,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       7,
+       2
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       7,
+       1
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 4,
+     "y": 8,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 6,
+     "a": [
+      4,
+      5
+     ],
+     "b": [
+      1,
+      4
+     ]
+    }
+   ],
+   "par": 27,
+   "stars": [
+    27,
+    34,
+    44
+   ],
+   "solution": "RDRULULULLURURDRURRDRURDRRD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 13685,
+    "optimalSolutions": 2,
+    "deadStateRatio": 0.0072,
+    "difficulty": 105.25
+   },
+   "hash": "93d241629f851415"
+  },
+  {
+   "id": 93,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-3",
+   "w": 9,
+   "h": 9,
+   "grid": [
+    "------nnn",
+    "-------nn",
+    "------nnn",
+    "-nnn--nnf",
+    "-fn---n-n",
+    "-nnnnnn-n",
+    "nfnnnnnnn",
+    "nn----nnn",
+    "nnn--nn--"
+   ],
+   "start": [
+    3,
+    3
+   ],
+   "goal": [
+    2,
+    8
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       7,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       7,
+       7
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       8
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 5,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 8,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 8,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 6,
+     "y": 0,
+     "a": [
+      7,
+      1
+     ],
+     "b": [
+      7,
+      3
+     ]
+    }
+   ],
+   "par": 26,
+   "stars": [
+    26,
+    33,
+    42
+   ],
+   "solution": "LDDRRRUURUULDRDDDLULLLLDDR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 22353,
+    "optimalSolutions": 1,
+    "deadStateRatio": 0.0098,
+    "difficulty": 107.19
+   },
+   "hash": "4f44e0817d78470e"
+  },
+  {
+   "id": 94,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-4",
+   "w": 11,
+   "h": 10,
+   "grid": [
+    "nn---------",
+    "nnn--------",
+    "-nnn-------",
+    "-nfnnn-----",
+    "----nnn--nn",
+    "---n--nn-nn",
+    "-nnn--nnnnn",
+    "-nnn-nnfnn-",
+    "--nfnnnnnn-",
+    "---nnn-----"
+   ],
+   "start": [
+    3,
+    5
+   ],
+   "goal": [
+    0,
+    1
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       8,
+       6
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 9,
+     "y": 8,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 4,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 9,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 7,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 10,
+     "y": 6,
+     "a": [
+      8,
+      7
+     ],
+     "b": [
+      7,
+      5
+     ]
+    }
+   ],
+   "par": 26,
+   "stars": [
+    26,
+    33,
+    42
+   ],
+   "solution": "DLDRDRURRRRUURDLULULULLUUL",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 24145,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0029,
+    "difficulty": 109.36
+   },
+   "hash": "6ca0abf3a03ee511"
+  },
+  {
+   "id": 95,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-5",
+   "w": 7,
+   "h": 12,
+   "grid": [
+    "nnn----",
+    "nn-----",
+    "nn-----",
+    "nn-----",
+    "nn-----",
+    "nn--nn-",
+    "nnnnnn-",
+    "nnfnnnn",
+    "-nnnnnn",
+    "-nnnfnn",
+    "--nnnnn",
+    "--fnnnn"
+   ],
+   "start": [
+    1,
+    9
+   ],
+   "goal": [
+    2,
+    0
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 0,
+     "y": 5,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 9,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 2,
+     "y": 6,
+     "a": [
+      5,
+      5
+     ],
+     "b": [
+      0,
+      7
+     ]
+    }
+   ],
+   "par": 27,
+   "stars": [
+    27,
+    34,
+    44
+   ],
+   "solution": "URRDRRLLULDUULDLLLDUUUUUUUR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 25504,
+    "optimalSolutions": 132,
+    "deadStateRatio": 0.0005,
+    "difficulty": 110.57
+   },
+   "hash": "6b071c615c6cdaef"
+  },
+  {
+   "id": 96,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-6",
+   "w": 10,
+   "h": 10,
+   "grid": [
+    "---nnnnnnn",
+    "----nnn-nn",
+    "nnn-n-nnn-",
+    "nnnn--nnn-",
+    "nnnfnnnn--",
+    "nn--------",
+    "nn--------",
+    "nf--------",
+    "-nnnnn----",
+    "-----n----"
+   ],
+   "start": [
+    4,
+    2
+   ],
+   "goal": [
+    4,
+    8
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       8
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 4,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 8,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 7,
+     "y": 2,
+     "a": [
+      9,
+      0
+     ],
+     "b": [
+      5,
+      4
+     ]
+    }
+   ],
+   "par": 29,
+   "stars": [
+    29,
+    37,
+    47
+   ],
+   "solution": "URRDDRULDDDLLSLLUSDLLLLLDDDRR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 23136,
+    "optimalSolutions": 12,
+    "deadStateRatio": 0.0095,
+    "difficulty": 112.37
+   },
+   "hash": "1c34d4deb8e72ca5"
+  },
+  {
+   "id": 97,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-7",
+   "w": 12,
+   "h": 10,
+   "grid": [
+    "---nnnn--nnn",
+    "nnnn-nnnnnnn",
+    "nnn-fnnnfnnn",
+    "nnnnn----nnn",
+    "-n--n------n",
+    "nn--nn------",
+    "nn----------",
+    "nnn---------",
+    "-nn-nnn-----",
+    "-nnnnnn-----"
+   ],
+   "start": [
+    6,
+    8
+   ],
+   "goal": [
+    11,
+    4
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       10,
+       2
+      ],
+      [
+       10,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 7,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 6,
+     "y": 9,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 3,
+     "a": [
+      2,
+      1
+     ],
+     "b": [
+      5,
+      5
+     ]
+    }
+   ],
+   "par": 36,
+   "stars": [
+    36,
+    45,
+    58
+   ],
+   "solution": "LDLLUULURUULURDDRRURRDDSLUUURRURDRRD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 22811,
+    "optimalSolutions": 3,
+    "deadStateRatio": 0.0024,
+    "difficulty": 114
+   },
+   "hash": "eee21e616241baee"
+  },
+  {
+   "id": 98,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-8",
+   "w": 11,
+   "h": 10,
+   "grid": [
+    "nnnnn------",
+    "nnnnn------",
+    "nnnnn------",
+    "nn---------",
+    "nn-nn------",
+    "nn--nn-----",
+    "-n--nf-----",
+    "-n---n-nnnn",
+    "nnnnnn-nnnn",
+    "nnnnffnnnnn"
+   ],
+   "start": [
+    4,
+    8
+   ],
+   "goal": [
+    10,
+    7
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       8,
+       9
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8,
+       8
+      ],
+      [
+       7,
+       7
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       9,
+       8
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       10,
+       8
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 1,
+     "y": 5,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 0,
+     "y": 9,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 0,
+     "y": 5,
+     "a": [
+      0,
+      8
+     ],
+     "b": [
+      3,
+      4
+     ]
+    }
+   ],
+   "par": 29,
+   "stars": [
+    29,
+    37,
+    47
+   ],
+   "solution": "LLUUULUDDRRRRRDRSRDRDDDDRRUUR",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 37176,
+    "optimalSolutions": 22,
+    "deadStateRatio": 0.0068,
+    "difficulty": 115
+   },
+   "hash": "14bd98c25ac97823"
+  },
+  {
+   "id": 99,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-9",
+   "w": 10,
+   "h": 10,
+   "grid": [
+    "--nnf-nnnn",
+    "-nnnnnn-nn",
+    "-nn-nnn-nf",
+    "-nnn--n-n-",
+    "--nn--nnnn",
+    "--nnn-nnn-",
+    "-nnf-nnn--",
+    "-nnnnnf---",
+    "nnn-------",
+    "--n-------"
+   ],
+   "start": [
+    5,
+    1
+   ],
+   "goal": [
+    2,
+    9
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       2,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       2,
+       7
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 3,
+     "y": 7,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 4,
+     "y": 5,
+     "a": [
+      7,
+      5
+     ],
+     "b": [
+      6,
+      4
+     ]
+    }
+   ],
+   "par": 30,
+   "stars": [
+    30,
+    38,
+    48
+   ],
+   "solution": "LULDLDRDDRLRRUURLDDLDLDLLULDRD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 38796,
+    "optimalSolutions": 4,
+    "deadStateRatio": 0.0044,
+    "difficulty": 116.15
+   },
+   "hash": "8a081cf714b9ea95"
+  },
+  {
+   "id": 100,
+   "chapter": 10,
+   "chapterName": "Master Trials",
+   "name": "10-10",
+   "w": 11,
+   "h": 9,
+   "grid": [
+    "nnnnnnn----",
+    "n----nnnnf-",
+    "n----nnnnn-",
+    "nnnnn--nnn-",
+    "nn------nn-",
+    "nn------nn-",
+    "------nnnnf",
+    "------nnfnn",
+    "------n-nnn"
+   ],
+   "start": [
+    4,
+    3
+   ],
+   "goal": [
+    6,
+    8
+   ],
+   "bridges": [
+    {
+     "id": 0,
+     "open": false,
+     "cells": [
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "open": false,
+     "cells": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "open": false,
+     "cells": [
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       5
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "x": 10,
+     "y": 7,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 0,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 1,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "type": "heavy",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 7,
+     "y": 3,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "type": "soft",
+     "targets": [
+      {
+       "bridge": 2,
+       "action": "toggle"
+      }
+     ]
+    }
+   ],
+   "splitters": [
+    {
+     "x": 3,
+     "y": 0,
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      6,
+      0
+     ]
+    }
+   ],
+   "par": 31,
+   "stars": [
+    31,
+    39,
+    50
+   ],
+   "solution": "LLDLUUURRRRRRRDRRDDDDDDDRULLLLD",
+   "mechanics": [
+    "fragile",
+    "soft-switch",
+    "heavy-switch",
+    "bridge",
+    "splitter"
+   ],
+   "metrics": {
+    "states": 18200,
+    "optimalSolutions": 21,
+    "deadStateRatio": 0.1498,
+    "difficulty": 118.6
+   },
+   "hash": "8bc4f2a36c91243b"
+  }
+ ],
+ "packHash": "06d1c2fa5dd83f34d984499cb265e6042dfda9f915a1f2d633265975e38a7429"
+}

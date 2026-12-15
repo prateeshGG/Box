@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "TITLE",
+    "slug": "blockgame",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": { "bundleIdentifier": "com.example.blockgame", "supportsTablet": false },
+    "android": { "package": "com.example.blockgame" },
+    "extra": { "eas": { "projectId": "REPLACE_WITH_EAS_PROJECT_ID" } }
+  }
+}
