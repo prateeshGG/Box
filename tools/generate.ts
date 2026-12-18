@@ -20,7 +20,13 @@ import { refReplay } from '@blockgame/core/reference';
 import type { LevelRecord } from './schema.js';
 
 const SEED = Number(process.argv[2] ?? 20261215);
-const GEN_VERSION = 1;
+const GEN_VERSION = 2;
+const MAX_STATES = 200000;
+const ONLY = process.env['CH'] ? process.env['CH'].split(',').map(Number) : null;
+const POOL_ENV = Number(process.env['POOL'] ?? 0);
+const BUDGET_MS = Number(process.env['BUDGET_S'] ?? 240) * 1000;
+const MERGE = process.env['MERGE'] === '1';
+const DRY = process.env['DRY'] === '1';
 
 type Rng = () => number;
 type Range = readonly [number, number];
@@ -37,6 +43,9 @@ interface ChapterConfig {
   readonly ds: Range;
   readonly split: Range;
   readonly heavy: number;
+  readonly dlen: Range;
+  readonly minDead: number;
+  readonly maxOpt: number;
 }
 
 interface ProposedDef extends Omit<LevelDef, 'id'> {
@@ -59,6 +68,7 @@ interface EvaluatedCandidate {
   hash?: string;
 }
 
+const GOAL_TRIES = Number(process.env['GOALS'] ?? 14);
 function mulberry32(a: number): Rng {
   return () => {
     a |= 0;
@@ -82,16 +92,16 @@ const shuffle = <T>(rng: Rng, arr: T[]): T[] => {
 };
 
 const CHAPTERS: readonly ChapterConfig[] = [
-  { name: 'First Steps', w: [4, 6], h: [4, 6], steps: [3, 9], par: [3, 12], dec: [0, 2], frag: [0, 0], br: [0, 0], ds: [0, 0], split: [0, 0], heavy: 0 },
-  { name: 'Crumbling Tiles', w: [5, 7], h: [5, 7], steps: [6, 14], par: [6, 18], dec: [1, 3], frag: [1, 3], br: [0, 0], ds: [0, 0], split: [0, 0], heavy: 0 },
-  { name: 'Soft Switches', w: [6, 8], h: [6, 8], steps: [8, 16], par: [8, 22], dec: [1, 3], frag: [0, 1], br: [1, 1], ds: [0, 0], split: [0, 0], heavy: 0 },
-  { name: 'Heavy Switches', w: [6, 8], h: [6, 8], steps: [9, 18], par: [9, 24], dec: [1, 3], frag: [0, 1], br: [1, 2], ds: [0, 0], split: [0, 0], heavy: 0.8 },
-  { name: 'Switch Networks', w: [7, 9], h: [7, 9], steps: [12, 22], par: [12, 30], dec: [2, 4], frag: [0, 2], br: [2, 2], ds: [1, 2], split: [0, 0], heavy: 0.5 },
-  { name: 'Twin Cubes', w: [6, 8], h: [6, 8], steps: [7, 12], par: [10, 30], dec: [1, 3], frag: [0, 0], br: [0, 0], ds: [0, 0], split: [1, 1], heavy: 0 },
-  { name: 'Twin Bridges', w: [7, 9], h: [7, 9], steps: [8, 14], par: [12, 34], dec: [1, 3], frag: [0, 1], br: [1, 2], ds: [0, 1], split: [1, 1], heavy: 0.4 },
-  { name: 'Fragile Twins', w: [7, 9], h: [7, 9], steps: [10, 16], par: [14, 38], dec: [2, 4], frag: [1, 3], br: [1, 2], ds: [0, 1], split: [1, 1], heavy: 0.4 },
-  { name: 'Labyrinths', w: [9, 11], h: [9, 11], steps: [16, 26], par: [20, 48], dec: [2, 5], frag: [1, 3], br: [2, 2], ds: [1, 1], split: [1, 1], heavy: 0.5 },
-  { name: 'Master Trials', w: [10, 12], h: [10, 12], steps: [20, 32], par: [26, 60], dec: [3, 6], frag: [2, 4], br: [2, 3], ds: [1, 2], split: [1, 2], heavy: 0.5 },
+  { name: 'First Steps', w: [5, 7], h: [5, 7], steps: [10, 18], par: [7, 18], dec: [5, 9], frag: [0, 0], br: [0, 0], ds: [0, 0], split: [0, 0], heavy: 0, dlen: [2, 4], minDead: 0, maxOpt: 2 },
+  { name: 'Crumbling Tiles', w: [6, 8], h: [6, 8], steps: [16, 26], par: [9, 24], dec: [7, 13], frag: [2, 4], br: [0, 0], ds: [0, 0], split: [0, 0], heavy: 0, dlen: [2, 5], minDead: 0, maxOpt: 2 },
+  { name: 'Soft Switches', w: [7, 9], h: [7, 9], steps: [20, 32], par: [12, 30], dec: [9, 15], frag: [1, 2], br: [1, 2], ds: [0, 1], split: [0, 0], heavy: 0, dlen: [2, 5], minDead: 0, maxOpt: 2 },
+  { name: 'Heavy Switches', w: [7, 10], h: [7, 10], steps: [24, 38], par: [15, 36], dec: [10, 17], frag: [1, 3], br: [2, 2], ds: [1, 1], split: [0, 0], heavy: 0.8, dlen: [2, 5], minDead: 0, maxOpt: 2 },
+  { name: 'Switch Networks', w: [8, 11], h: [8, 11], steps: [30, 46], par: [18, 44], dec: [12, 20], frag: [1, 3], br: [2, 3], ds: [1, 2], split: [0, 0], heavy: 0.6, dlen: [2, 6], minDead: 0, maxOpt: 2 },
+  { name: 'Twin Cubes', w: [7, 10], h: [7, 10], steps: [12, 20], par: [16, 40], dec: [8, 16], frag: [0, 0], br: [0, 0], ds: [0, 0], split: [1, 1], heavy: 0, dlen: [2, 5], minDead: 0.02, maxOpt: 3 },
+  { name: 'Twin Bridges', w: [8, 11], h: [8, 11], steps: [16, 26], par: [16, 50], dec: [10, 18], frag: [0, 2], br: [1, 2], ds: [1, 1], split: [1, 1], heavy: 0.5, dlen: [2, 6], minDead: 0.03, maxOpt: 3 },
+  { name: 'Fragile Twins', w: [9, 12], h: [9, 12], steps: [20, 32], par: [18, 58], dec: [12, 20], frag: [2, 4], br: [1, 1], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [2, 6], minDead: 0.02, maxOpt: 3 },
+  { name: 'Labyrinths', w: [11, 14], h: [11, 14], steps: [40, 62], par: [22, 72], dec: [16, 28], frag: [2, 4], br: [1, 2], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [3, 7], minDead: 0.02, maxOpt: 2 },
+  { name: 'Master Trials', w: [12, 15], h: [12, 15], steps: [50, 80], par: [28, 95], dec: [20, 34], frag: [3, 5], br: [1, 2], ds: [2, 3], split: [1, 1], heavy: 0.5, dlen: [3, 8], minDead: 0.02, maxOpt: 2 },
 ];
 
 function propose(rng: Rng, cfg: ChapterConfig): ProposedDef | null {
@@ -222,7 +232,19 @@ function propose(rng: Rng, cfg: ChapterConfig): ProposedDef | null {
       if (!inb(nx, ny) || !inb(x2, y2)) continue;
       const cells: Array<[number, number]> = no === 0 ? [[nx, ny]] : [[nx, ny], [x2, y2]];
       const novel = cells.filter(([cx, cy]) => !fl.has(key(cx, cy))).length;
-      let w = 0.4 + novel * 1.3;
+      let w = 0.15 + novel * 3.0;
+      // anti-shortcut: a new tile touching old floor from an earlier part of the path would let the
+      // block cut across; heavily discourage it so corridors stay long and winding
+      let touch = 0;
+      for (const [cx, cy] of cells) {
+        if (fl.has(key(cx, cy))) continue;
+        for (const [ddx, ddy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const nk = key(cx + ddx, cy + ddy);
+          const vv = inb(cx + ddx, cy + ddy) ? vis.get(nk) : undefined;
+          if (vv && vv.every((e) => e.t < T - 3)) touch++;
+        }
+      }
+      if (touch > 0) w *= Math.pow(0.04, Math.min(touch, 3)) ** (cfg.dlen[0] >= 3 ? 1 : 0.6);
       if (prev && prev[0] === nx && prev[1] === ny && prev[2] === no) w *= 0.12;
       cands.push({ nx, ny, no, cells, w });
     }
@@ -262,7 +284,7 @@ function propose(rng: Rng, cfg: ChapterConfig): ProposedDef | null {
     const base = flArr[Math.floor(rng() * flArr.length)]!;
     let cx = base % W;
     let cy = Math.floor(base / W);
-    for (let len = ri(rng, [1, 3]); len > 0; len--) {
+    for (let len = ri(rng, cfg.dlen); len > 0; len--) {
       const [dx, dy] = stepDirs[Math.floor(rng() * 4)]!;
       const nx = cx + dx;
       const ny = cy + dy;
@@ -391,6 +413,9 @@ function propose(rng: Rng, cfg: ChapterConfig): ProposedDef | null {
 const hashDef = (d: ProposedDef): string =>
   crypto.createHash('sha256').update(JSON.stringify(d)).digest('hex').slice(0, 16);
 
+const rng = mulberry32(SEED);
+const REJ: Record<string, number> = {};
+const PARS: number[] = [];
 function evaluate(def: ProposedDef, cfg: ChapterConfig): EvaluatedCandidate | null {
   let L: CompiledLevel;
   try {
@@ -398,8 +423,12 @@ function evaluate(def: ProposedDef, cfg: ChapterConfig): EvaluatedCandidate | nu
   } catch {
     return null;
   }
-  const A = analyze(L, { maxStates: 300000 });
+  const A = analyze(L, { maxStates: MAX_STATES });
+  if (process.env['DBG']) PARS.push(A.par);
+  if (process.env['DBG']) REJ[A.tooBig ? 'big' : A.par < cfg.par[0] ? 'parlo' : A.par > cfg.par[1] ? 'parhi' : A.deadRatio < cfg.minDead ? 'dead' : A.count > cfg.maxOpt ? 'opt' : 'ok'] = (REJ[A.tooBig ? 'big' : A.par < cfg.par[0] ? 'parlo' : A.par > cfg.par[1] ? 'parhi' : A.deadRatio < cfg.minDead ? 'dead' : A.count > cfg.maxOpt ? 'opt' : 'ok'] ?? 0) + 1;
   if (A.tooBig || A.par < cfg.par[0] || A.par > cfg.par[1]) return null;
+  if (A.deadRatio < cfg.minDead || A.count > cfg.maxOpt) return null;
+  if (process.env['DBG']) REJ['passed-basic'] = (REJ['passed-basic'] ?? 0) + 1;
   const ev = replay(L, A.solution);
   if (ev.result !== 'win') return null;
   // every splitter and every real bridge must be used by the optimal solution
@@ -415,7 +444,7 @@ function evaluate(def: ProposedDef, cfg: ChapterConfig): EvaluatedCandidate | nu
   // necessity: removing a mechanic must change the puzzle
   if (def.grid.some((r) => r.includes('f'))) {
     const v = analyze(compile({ id: 0, ...def, grid: def.grid.map((r) => r.replaceAll('f', 'n')) }));
-    if (!v.tooBig && v.par === A.par && v.count === A.count) return null;
+    if (!v.tooBig && v.par === A.par && v.count === A.count) { if (process.env['DBG']) REJ['fragNotNeeded'] = (REJ['fragNotNeeded'] ?? 0) + 1; return null; }
   }
   if (def.bridges.length) {
     const v = analyze(compile({ id: 0, ...def, switches: [] }));
@@ -443,37 +472,74 @@ function evaluate(def: ProposedDef, cfg: ChapterConfig): EvaluatedCandidate | nu
   };
 }
 
+// goal relocation: the proposal's own goal is only one candidate. We also try other plain floor
+// cells and keep whichever goal the exact solver proves farthest (largest par) - harder, still proven.
+function evaluateBest(def: ProposedDef, cfg: ChapterConfig): EvaluatedCandidate | null {
+  const taken = new Set<string>();
+  const mark = (p: Coord): void => void taken.add(`${p[0]},${p[1]}`);
+  mark(def.start);
+  def.bridges.forEach((b) => b.cells.forEach(mark));
+  def.switches.forEach((q) => mark([q.x, q.y]));
+  def.splitters.forEach((q) => {
+    mark([q.x, q.y]);
+    mark(q.a);
+    mark(q.b);
+  });
+  const cells: Coord[] = [];
+  def.grid.forEach((row, gy) => {
+    for (let gx = 0; gx < row.length; gx++) {
+      if (row[gx] === 'n' && !taken.has(`${gx},${gy}`)) cells.push([gx, gy]);
+    }
+  });
+  shuffle(rng, cells);
+  let best = evaluate(def, cfg);
+  for (const g of cells.slice(0, GOAL_TRIES)) {
+    const alt = evaluate({ ...def, goal: [g[0], g[1]] }, cfg);
+    if (alt && (!best || alt.par > best.par)) best = alt;
+  }
+  return best;
+}
+
 const t0 = Date.now();
-const rng = mulberry32(SEED);
-const POOL = 90;
+
+const POOL = POOL_ENV > 0 ? POOL_ENV : 60;
 const levels: LevelRecord[] = [];
 const seen = new Set<string>();
 const report: string[] = [];
 
 for (let c = 0; c < CHAPTERS.length; c++) {
+  if (MERGE) break;
+  if (ONLY && !ONLY.includes(c + 1)) continue;
   const cfg = CHAPTERS[c]!;
+  const tc = Date.now();
   const pool: EvaluatedCandidate[] = [];
   let tries = 0;
-  while (pool.length < POOL && tries < 40000) {
+  while (pool.length < POOL && !(pool.length >= 10 && Date.now() - tc > BUDGET_MS) && tries < (Number(process.env['TRIES'] ?? 0) || 60000)) {
     tries++;
     const def = propose(rng, cfg);
     if (!def) continue;
     const h = hashDef(def);
     if (seen.has(h)) continue;
-    const r = evaluate(def, cfg);
+    const r = evaluateBest(def, cfg);
     if (!r) continue;
     seen.add(h);
     r.hash = h;
     pool.push(r);
+    if (pool.length % 5 === 0) console.error(`  ch${c + 1}: ${pool.length}/${POOL} after ${tries} tries, ${((Date.now() - tc) / 1000).toFixed(0)}s`);
   }
   pool.sort((a, b) => a.metrics.difficulty - b.metrics.difficulty);
+  if (process.env['DBG']) { PARS.sort((a, b) => a - b); console.log(JSON.stringify(REJ), 'par p10/50/90/max', PARS[Math.floor(PARS.length * 0.1)], PARS[Math.floor(PARS.length / 2)], PARS[Math.floor(PARS.length * 0.9)], PARS[PARS.length - 1]); PARS.length = 0; for (const k of Object.keys(REJ)) delete REJ[k]; }
+  if (DRY && pool.length < 10) {
+    report.push(`chapter ${c + 1}: pool ${pool.length}/${tries} (calibration only)`);
+    continue;
+  }
   if (pool.length < 10) {
     throw new Error(`chapter ${c + 1}: pool too small (${pool.length}) after ${tries} tries`);
   }
   // 10 levels at evenly spaced quantiles of this chapter's pool => rising difficulty inside the chapter
   const chosen: number[] = [];
   for (let i = 0; i < 10; i++) {
-    let idx = Math.round((0.04 + 0.92 * (i / 9)) * (pool.length - 1));
+    let idx = Math.round((0.35 + 0.65 * (i / 9)) * (pool.length - 1));
     while (chosen.includes(idx) && idx < pool.length - 1) idx++;
     chosen.push(idx);
   }
@@ -515,8 +581,31 @@ for (let c = 0; c < CHAPTERS.length; c++) {
     });
   });
   report.push(
-    `chapter ${c + 1} ${cfg.name}: pool ${pool.length}/${tries} tries, difficulty ${pool[0]!.metrics.difficulty}..${pool[pool.length - 1]!.metrics.difficulty}`,
+    `chapter ${c + 1} ${cfg.name}: pool ${pool.length}/${tries} tries, difficulty ${pool[0]!.metrics.difficulty}..${pool[pool.length - 1]!.metrics.difficulty} par ${Math.min(...pool.map((q) => q.par))}-${Math.max(...pool.map((q) => q.par))} maxStates ${Math.max(...pool.map((q) => q.metrics.states))} (${((Date.now() - tc) / 1000).toFixed(0)}s)`,
   );
+}
+
+if (DRY) {
+  console.log(report.join('\n'));
+  process.exit(0);
+}
+
+if (MERGE) {
+  for (let c = 1; c <= CHAPTERS.length; c++) {
+    const part = JSON.parse(fs.readFileSync(new URL(`../.chapters/ch${c}.json`, import.meta.url), 'utf8')) as LevelRecord[];
+    if (part.length !== 10) throw new Error(`chapter ${c}: expected 10 levels, got ${part.length}`);
+    levels.push(...part);
+  }
+} else if (ONLY) {
+  fs.mkdirSync(new URL('../.chapters/', import.meta.url), { recursive: true });
+  for (const c of ONLY) {
+    fs.writeFileSync(
+      new URL(`../.chapters/ch${c}.json`, import.meta.url),
+      JSON.stringify(levels.filter((l) => l.chapter === c)),
+    );
+  }
+  console.log(report.join('\n'));
+  process.exit(0);
 }
 
 // final independent cross-check with the reference engine before anything is written

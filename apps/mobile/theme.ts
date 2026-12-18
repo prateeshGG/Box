@@ -88,11 +88,11 @@ export interface GoalMaterialToken {
 }
 
 export const colors = {
-  backgroundTop: '#1E1B4B',
-  backgroundBottom: '#0F172A',
+  backgroundTop: '#5B4FD6',
+  backgroundBottom: '#F4A77A',
   backgroundGradient: {
-    start: '#1E1B4B',
-    end: '#0F172A',
+    start: '#5B4FD6',
+    end: '#F4A77A',
   } satisfies GradientColors,
 
   glassFill: 'rgba(255, 255, 255, 0.10)',
