@@ -18,6 +18,10 @@ import type { ResumePayload } from './game/gameController.js';
 import type { LevelData } from './types/level.js';
 import { crumb, installGlobalErrorTrail, takePreviousTrail } from './diagnostics.js';
 import { PROGRESS_STORAGE_KEY } from './storage/progressStore.js';
+import { createExpoAudioPlayer } from './platform/audioPlayer.js';
+import { setAudioPlayer } from './platform/feedback.js';
+
+const SOUND_KEY = 'blockgame.sound.v1';
 
 export const App: React.FC = () => {
   const pack = useMemo(() => loadBundledPack(), []);
@@ -28,6 +32,24 @@ export const App: React.FC = () => {
   const [stack, dispatch] = useReducer(navReducer, INITIAL_STACK);
   const [preview, setPreview] = useState<LevelData | null>(null);
   const [analytics, setAnalytics] = useState(false);
+  const sound = useRef(createExpoAudioPlayer()).current;
+  const [soundOn, setSoundOn] = useState(true);
+  useEffect(() => {
+    setAudioPlayer(sound);
+    Promise.resolve(asyncStorage.getItem(SOUND_KEY))
+      .then((v) => {
+        const on = v !== 'off';
+        sound.setEnabled(on);
+        setSoundOn(on);
+      })
+      .catch(() => undefined);
+  }, [sound]);
+  const toggleSound = (on: boolean): void => {
+    sound.setEnabled(on);
+    setSoundOn(on);
+    Promise.resolve(asyncStorage.setItem(SOUND_KEY, on ? 'on' : 'off')).catch(() => undefined);
+    if (on) sound.play('tap');
+  };
 
   const [prevTrail, setPrevTrail] = useState<string[]>([]);
   useEffect(() => {
@@ -117,6 +139,8 @@ export const App: React.FC = () => {
     case 'settings':
       body = (
         <SettingsScreen
+          soundEnabled={soundOn}
+          onToggleSound={toggleSound}
           analyticsConsent={analytics}
           isGuest
           onToggleAnalytics={setAnalytics}

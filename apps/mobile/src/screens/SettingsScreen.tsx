@@ -12,6 +12,8 @@ export { DELETE_CONFIRMATION_KEYWORD, canConfirmAccountDeletion };
 export interface SettingsScreenProps {
   readonly analyticsConsent: boolean;
   readonly isGuest: boolean;
+  readonly soundEnabled: boolean;
+  readonly onToggleSound: (enabled: boolean) => void;
   readonly onToggleAnalytics: (enabled: boolean) => void;
   readonly onRestorePurchases: () => void;
   readonly onLinkAccount: () => void;
@@ -22,6 +24,8 @@ export interface SettingsScreenProps {
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   analyticsConsent,
   isGuest,
+  soundEnabled,
+  onToggleSound,
   onToggleAnalytics,
   onRestorePurchases,
   onLinkAccount,
@@ -55,6 +59,17 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </View>
 
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>SOUND</Text>
+            <Pressable
+              onPress={() => onToggleSound(!soundEnabled)}
+              style={styles.secondaryButton}
+              testID="settings-sound-toggle"
+            >
+              <Text style={styles.buttonText}>SOUND EFFECTS: {soundEnabled ? 'ON' : 'OFF'}</Text>
+            </Pressable>
+          </View>
+
           {/* H06 Privacy & Data */}
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>PRIVACY &amp; DATA</Text>

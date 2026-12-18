@@ -8,7 +8,7 @@ import { compile, initState, step, MOVE_CHARS } from '@blockgame/core';
 import { buildBoardPayload, buildFramePayload } from './renderer/boardPayload.js';
 import { BOARD_HTML } from './renderer/boardHtml.js';
 import fs from 'node:fs';
-import { feedbackForResult } from './platform/feedbackMap.js';
+import { feedbackForMove, feedbackForResult } from './platform/feedbackMap.js';
 
 describe('navigation stack', () => {
   it('pushes, replaces, pops and never pops the root', () => {
@@ -69,6 +69,17 @@ describe('feedback mapping', () => {
     assert.equal(feedbackForResult(RES.FALL), 'fall');
     assert.equal(feedbackForResult(RES.OK), 'move');
     assert.equal(feedbackForResult(RES.ILLEGAL), null);
+  });
+
+  it('adds mechanic sounds from step events', () => {
+    const heavy = (cell: number): boolean => cell === 9;
+    assert.deepEqual(feedbackForMove(RES.OK, [], heavy), ['move']);
+    assert.deepEqual(feedbackForMove(RES.OK, ['sw:3'], heavy), ['move', 'switch_soft', 'bridge']);
+    assert.deepEqual(feedbackForMove(RES.OK, ['sw:9'], heavy), ['move', 'switch_heavy', 'bridge']);
+    assert.deepEqual(feedbackForMove(RES.OK, ['split:4'], heavy), ['move', 'split']);
+    assert.deepEqual(feedbackForMove(RES.OK, ['merge'], heavy), ['move', 'merge']);
+    assert.deepEqual(feedbackForMove(RES.FALL, ['crack:5'], heavy), ['fall', 'crack']);
+    assert.deepEqual(feedbackForMove(RES.ILLEGAL, [], heavy), []);
   });
 });
 

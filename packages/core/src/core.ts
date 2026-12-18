@@ -305,7 +305,10 @@ export function stepInto(L: CompiledLevel, s: number, mv: number, ev?: string[])
     const c1 = ny * W + nx;
     const c2 = no === 0 ? c1 : y2 * W + x2;
     if (!walkable(L, c1, mask) || !walkable(L, c2, mask)) return RES.FALL;
-    if (no === 0 && L.kind[c1] === 2) return RES.FALL; // fragile tile gives way under a standing block
+    if (no === 0 && L.kind[c1] === 2) {
+      if (ev) ev.push('crack:' + c1); // fragile tile gives way under a standing block
+      return RES.FALL;
+    }
     let m2 = mask;
     for (const cc of no === 0 ? [c1] : [c1, c2]) {
       const sw = L.switches[cc];

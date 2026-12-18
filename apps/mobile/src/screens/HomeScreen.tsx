@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { playFeedback } from '../platform/feedback.js';
 import { colors, components, radii, spacing, typography } from '../../theme.js';
 import type { PackIntegrityResult } from '../storage/packIntegrity.js';
 import type { PlayerProgressState } from '../storage/progressStore.js';
@@ -64,7 +65,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <Text style={styles.brandTitle}>ROLLING BLOCK</Text>
           <Text style={styles.subtitle}>10 CHAPTERS • 100 SOLVER-PROVEN PUZZLES</Text>
 
-          <Pressable onPress={onPlay} style={styles.primaryButtonWrapper} testID="home-play-button">
+          <Pressable onPress={() => { playFeedback('tap'); onPlay(); }} style={styles.primaryButtonWrapper} testID="home-play-button">
             <LinearGradient
               colors={[colors.primaryGradient.start, colors.primaryGradient.end]}
               style={styles.primaryButton}
@@ -73,7 +74,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </LinearGradient>
           </Pressable>
 
-          <Pressable onPress={onOpenChapters} style={styles.secondaryButton} testID="home-chapters-button">
+          <Pressable onPress={() => { playFeedback('tap'); onOpenChapters(); }} style={styles.secondaryButton} testID="home-chapters-button">
             <Text style={styles.secondaryButtonText}>CHAPTER MAP</Text>
           </Pressable>
 

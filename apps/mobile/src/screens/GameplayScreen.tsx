@@ -11,7 +11,8 @@ import {
 import { getHint, type HintResponse } from '../game/hintService.js';
 import { BoardView } from '../renderer/BoardView.js';
 import { crumb } from '../diagnostics.js';
-import { feedbackForResult, playFeedback } from '../platform/feedback.js';
+import { playFeedback } from '../platform/feedback.js';
+import { feedbackForMove } from '../platform/feedbackMap.js';
 import type { HintTier, LevelData } from '../types/level.js';
 
 export interface GameplayScreenProps {
@@ -50,8 +51,13 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
     const outcome = controller.move(move);
     setSnapshot(outcome.snapshot);
     setActiveHint(null);
-    if (outcome.accepted) playFeedback(feedbackForResult(outcome.resultCode));
+    if (outcome.accepted) {
+      const heavy = (cell: number): boolean =>
+        (level.switches ?? []).some((sw) => sw.y * level.w + sw.x === cell && sw.type === 'heavy');
+      feedbackForMove(outcome.resultCode, outcome.events, heavy).forEach((k) => playFeedback(k));
+    }
     if (outcome.snapshot.status === 'won') {
+      if (outcome.snapshot.stars > 0) setTimeout(() => playFeedback('star'), 650);
       onSaveResume(null);
       onLevelComplete(level.id, outcome.snapshot.moveCount, outcome.snapshot.stars);
     } else if (outcome.snapshot.status === 'playing') {
@@ -60,6 +66,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const handleUndo = (): void => {
+    playFeedback('tap');
     const next = controller.undo();
     setSnapshot(next);
     setActiveHint(null);
@@ -67,6 +74,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const handleRestart = (): void => {
+    playFeedback('tap');
     const next = controller.restart();
     setSnapshot(next);
     setActiveHint(null);
@@ -75,6 +83,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const handleRequestHint = (tier: HintTier): void => {
+    playFeedback('hint');
     const response = getHint(controller.compiled, snapshot.state, tier);
     setActiveHint(response);
     setHintPanelOpen(false);
