@@ -3,20 +3,19 @@ import type { AudioPlayer } from './feedback.js';
 import type { FeedbackKind } from './feedbackMap.js';
 
 // Metro resolves these static requires at bundle time (ElevenLabs-generated sound effects).
-const req = require as unknown as (path: string) => number;
 const SOURCES: Readonly<Record<FeedbackKind, number>> = {
-  move: req('../../assets/sfx/move.mp3'),
-  win: req('../../assets/sfx/win.mp3'),
-  fall: req('../../assets/sfx/fall.mp3'),
-  crack: req('../../assets/sfx/crack.mp3'),
-  switch_soft: req('../../assets/sfx/switch_soft.mp3'),
-  switch_heavy: req('../../assets/sfx/switch_heavy.mp3'),
-  bridge: req('../../assets/sfx/bridge.mp3'),
-  split: req('../../assets/sfx/split.mp3'),
-  merge: req('../../assets/sfx/merge.mp3'),
-  tap: req('../../assets/sfx/tap.mp3'),
-  star: req('../../assets/sfx/star.mp3'),
-  hint: req('../../assets/sfx/hint.mp3'),
+  move: require('../../assets/sfx/move.mp3') as number,
+  win: require('../../assets/sfx/win.mp3') as number,
+  fall: require('../../assets/sfx/fall.mp3') as number,
+  crack: require('../../assets/sfx/crack.mp3') as number,
+  switch_soft: require('../../assets/sfx/switch_soft.mp3') as number,
+  switch_heavy: require('../../assets/sfx/switch_heavy.mp3') as number,
+  bridge: require('../../assets/sfx/bridge.mp3') as number,
+  split: require('../../assets/sfx/split.mp3') as number,
+  merge: require('../../assets/sfx/merge.mp3') as number,
+  tap: require('../../assets/sfx/tap.mp3') as number,
+  star: require('../../assets/sfx/star.mp3') as number,
+  hint: require('../../assets/sfx/hint.mp3') as number,
 };
 
 export interface SoundControl extends AudioPlayer {
