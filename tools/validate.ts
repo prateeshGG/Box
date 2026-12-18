@@ -139,7 +139,7 @@ for (const lv of pack.levels) {
   if (lv.solution.length !== lv.par) fail(id, 'solution length != par');
 
   // independent optimality proof via reference engine (where state space is small enough)
-  if (A.visited <= 40000) {
+  if (A.visited <= 150000) {
     const r = refSolve(lv);
     refChecked++;
     if (r !== lv.par) fail(id, `reference solver says optimum ${r}, fast solver says ${lv.par}`);

@@ -97,11 +97,11 @@ const CHAPTERS: readonly ChapterConfig[] = [
   { name: 'Soft Switches', w: [7, 9], h: [7, 9], steps: [20, 32], par: [12, 30], dec: [9, 15], frag: [1, 2], br: [1, 2], ds: [0, 1], split: [0, 0], heavy: 0, dlen: [2, 5], minDead: 0, maxOpt: 2 },
   { name: 'Heavy Switches', w: [7, 10], h: [7, 10], steps: [24, 38], par: [15, 36], dec: [10, 17], frag: [1, 3], br: [2, 2], ds: [1, 1], split: [0, 0], heavy: 0.8, dlen: [2, 5], minDead: 0, maxOpt: 2 },
   { name: 'Switch Networks', w: [8, 11], h: [8, 11], steps: [30, 46], par: [18, 44], dec: [12, 20], frag: [1, 3], br: [2, 3], ds: [1, 2], split: [0, 0], heavy: 0.6, dlen: [2, 6], minDead: 0, maxOpt: 2 },
-  { name: 'Twin Cubes', w: [7, 10], h: [7, 10], steps: [12, 20], par: [16, 40], dec: [8, 16], frag: [0, 0], br: [0, 0], ds: [0, 0], split: [1, 1], heavy: 0, dlen: [2, 5], minDead: 0.02, maxOpt: 3 },
+  { name: 'Twin Cubes', w: [7, 10], h: [7, 10], steps: [12, 20], par: [20, 44], dec: [8, 16], frag: [0, 0], br: [0, 0], ds: [0, 0], split: [1, 1], heavy: 0, dlen: [2, 5], minDead: 0, maxOpt: 3 },
   { name: 'Twin Bridges', w: [8, 11], h: [8, 11], steps: [16, 26], par: [16, 50], dec: [10, 18], frag: [0, 2], br: [1, 2], ds: [1, 1], split: [1, 1], heavy: 0.5, dlen: [2, 6], minDead: 0.03, maxOpt: 3 },
-  { name: 'Fragile Twins', w: [9, 12], h: [9, 12], steps: [20, 32], par: [18, 58], dec: [12, 20], frag: [2, 4], br: [1, 1], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [2, 6], minDead: 0.02, maxOpt: 3 },
-  { name: 'Labyrinths', w: [11, 14], h: [11, 14], steps: [40, 62], par: [22, 72], dec: [16, 28], frag: [2, 4], br: [1, 2], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [3, 7], minDead: 0.02, maxOpt: 2 },
-  { name: 'Master Trials', w: [12, 15], h: [12, 15], steps: [50, 80], par: [28, 95], dec: [20, 34], frag: [3, 5], br: [1, 2], ds: [2, 3], split: [1, 1], heavy: 0.5, dlen: [3, 8], minDead: 0.02, maxOpt: 2 },
+  { name: 'Fragile Twins', w: [9, 12], h: [9, 12], steps: [20, 32], par: [18, 58], dec: [12, 20], frag: [2, 4], br: [1, 1], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [2, 6], minDead: 0, maxOpt: 3 },
+  { name: 'Labyrinths', w: [11, 14], h: [11, 14], steps: [40, 62], par: [22, 72], dec: [16, 28], frag: [2, 4], br: [1, 2], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [3, 7], minDead: 0, maxOpt: 2 },
+  { name: 'Master Trials', w: [11, 14], h: [11, 14], steps: [44, 66], par: [26, 95], dec: [20, 34], frag: [2, 3], br: [1, 1], ds: [1, 2], split: [1, 1], heavy: 0.5, dlen: [3, 8], minDead: 0, maxOpt: 2 },
 ];
 
 function propose(rng: Rng, cfg: ChapterConfig): ProposedDef | null {
@@ -539,10 +539,19 @@ for (let c = 0; c < CHAPTERS.length; c++) {
   // 10 levels at evenly spaced quantiles of this chapter's pool => rising difficulty inside the chapter
   const chosen: number[] = [];
   for (let i = 0; i < 10; i++) {
-    let idx = Math.round((0.35 + 0.65 * (i / 9)) * (pool.length - 1));
-    while (chosen.includes(idx) && idx < pool.length - 1) idx++;
-    chosen.push(idx);
+    const ideal = Math.round((0.35 + 0.65 * (i / 9)) * (pool.length - 1));
+    let best = -1;
+    for (let d = 0; d < pool.length && best < 0; d++) {
+      for (const cand of [ideal + d, ideal - d]) {
+        if (cand >= 0 && cand < pool.length && !chosen.includes(cand)) {
+          best = cand;
+          break;
+        }
+      }
+    }
+    chosen.push(best);
   }
+  chosen.sort((p, q) => p - q);
   chosen.forEach((idx, i) => {
     const r = pool[idx]!;
     levels.push({

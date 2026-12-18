@@ -43,8 +43,12 @@ describe('Game Loop Controller & Input Mapper', () => {
     assert.equal(ctrl.getSnapshot().moveCount, 0);
     assert.equal(ctrl.getSnapshot().canUndo, false);
 
-    // Move left from (0,0) -> falls off the board
-    const fallOutcome = ctrl.move('L');
+    // Find a move that rolls off the board from the start (layout-independent)
+    const fallMove = (['L', 'R', 'U', 'D'] as const).find(
+      (m) => new GameController(lv1).move(m).resultCode === RES.FALL,
+    );
+    assert.ok(fallMove, 'level 1 must have at least one falling move from start');
+    const fallOutcome = ctrl.move(fallMove);
     assert.equal(fallOutcome.accepted, true);
     assert.equal(fallOutcome.resultCode, RES.FALL);
     assert.equal(ctrl.getSnapshot().status, 'fallen');
