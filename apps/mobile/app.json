@@ -3,7 +3,7 @@
     "name": "TITLE",
     "slug": "blockgame",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "landscape",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": { "bundleIdentifier": "com.example.blockgame", "supportsTablet": false },

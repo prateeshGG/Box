@@ -1,7 +1,8 @@
 import React from 'react';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { playFeedback } from '../platform/feedback.js';
+import { SpaceBackground } from '../components/SpaceBackground.js';
 import { colors, components, radii, spacing, typography } from '../../theme.js';
 import type { PackIntegrityResult } from '../storage/packIntegrity.js';
 import type { PlayerProgressState } from '../storage/progressStore.js';
@@ -25,9 +26,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 }) => {
   if (!integrity.ok) {
     return (
-      <LinearGradient
-        colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
-        style={styles.root}
+      <SpaceBackground style={styles.root}
       >
         <SafeAreaView style={styles.safeArea}>
           <View style={styles.errorCard} testID="pack-integrity-error">
@@ -36,7 +35,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <Text style={styles.errorCode}>{integrity.errorCode}</Text>
           </View>
         </SafeAreaView>
-      </LinearGradient>
+      </SpaceBackground>
     );
   }
 
@@ -45,9 +44,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     : `PLAY LEVEL ${progress.unlockedLevelId}`;
 
   return (
-    <LinearGradient
-      colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
-      style={styles.root}
+    <SpaceBackground style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.topBar}>
@@ -61,7 +58,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </View>
         </View>
 
-        <View style={styles.heroPanel}>
+        <ScrollView style={styles.heroScroll} contentContainerStyle={styles.heroPanel} showsVerticalScrollIndicator={false}>
           <Text style={styles.brandTitle}>ROLLING BLOCK</Text>
           <Text style={styles.subtitle}>10 CHAPTERS • 100 SOLVER-PROVEN PUZZLES</Text>
 
@@ -83,14 +80,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <Text style={styles.secondaryButtonText}>COSMETICS</Text>
             </Pressable>
           ) : null}
-        </View>
+        </ScrollView>
       </SafeAreaView>
-    </LinearGradient>
+    </SpaceBackground>
   );
 };
 
 const styles = StyleSheet.create({
   root: {
+    flex: 1,
+  },
+  heroScroll: {
     flex: 1,
   },
   safeArea: {

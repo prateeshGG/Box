@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { SpaceBackground } from '../components/SpaceBackground.js';
 import { colors, components, radii, spacing, typography } from '../../theme.js';
 import type { LevelData } from '../types/level.js';
 import type { PlayerProgressState } from '../storage/progressStore.js';
@@ -44,9 +45,7 @@ export const ChapterMapScreen: React.FC<ChapterMapScreenProps> = ({
   }
 
   return (
-    <LinearGradient
-      colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
-      style={styles.root}
+    <SpaceBackground style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
@@ -80,7 +79,7 @@ export const ChapterMapScreen: React.FC<ChapterMapScreenProps> = ({
           ))}
         </ScrollView>
       </SafeAreaView>
-    </LinearGradient>
+    </SpaceBackground>
   );
 };
 

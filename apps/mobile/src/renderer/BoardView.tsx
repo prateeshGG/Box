@@ -13,6 +13,9 @@ export interface BoardViewProps {
   readonly state: number;
   readonly hintOverlay: HintResponse | null;
   readonly onSwipeMove: (move: MoveChar) => void;
+  /** Change this value to make the next frame jump instead of animating. */
+  readonly snapToken?: number;
+  readonly swipeEnabled?: boolean;
 }
 
 interface WebViewHandle {
@@ -24,17 +27,27 @@ const WebView = RNWebView as unknown as React.ComponentType<WebViewProps & { ref
 
 const MOVES: readonly string[] = ['L', 'R', 'U', 'D'];
 
-export const BoardView: React.FC<BoardViewProps> = ({ compiledLevel, state, hintOverlay, onSwipeMove }) => {
+export const BoardView: React.FC<BoardViewProps> = ({
+  compiledLevel,
+  state,
+  hintOverlay,
+  onSwipeMove,
+  snapToken = 0,
+  swipeEnabled = true,
+}) => {
   const web = useRef<WebViewHandle>(null);
   const ready = useRef(false);
-  const latest = useRef({ compiledLevel, state, hintOverlay });
-  latest.current = { compiledLevel, state, hintOverlay };
+  const latest = useRef({ compiledLevel, state, hintOverlay, snapToken, swipeEnabled });
+  latest.current = { compiledLevel, state, hintOverlay, snapToken, swipeEnabled };
+  const lastSnap = useRef(snapToken);
   const sentLevel = useRef<CompiledLevel | null>(null);
 
   const push = useCallback(() => {
     if (!ready.current) return;
     const cur = latest.current;
     const newLevel = sentLevel.current !== cur.compiledLevel;
+    const snap = lastSnap.current !== cur.snapToken;
+    lastSnap.current = cur.snapToken;
     let js = '';
     if (newLevel) {
       js += 'window.__bp.board(' + JSON.stringify(buildBoardPayload(cur.compiledLevel)) + ');';
@@ -42,14 +55,14 @@ export const BoardView: React.FC<BoardViewProps> = ({ compiledLevel, state, hint
     }
     js +=
       'window.__bp.frame(' +
-      JSON.stringify(buildFramePayload(cur.compiledLevel, cur.state, cur.hintOverlay, newLevel)) +
+      JSON.stringify(buildFramePayload(cur.compiledLevel, cur.state, cur.hintOverlay, newLevel || snap)) +
       ');true;';
     web.current?.injectJavaScript(js);
   }, []);
 
   useEffect(() => {
     push();
-  }, [compiledLevel, state, hintOverlay, push]);
+  }, [compiledLevel, state, hintOverlay, snapToken, push]);
 
   const onMessage = (e: WebViewMessageEvent): void => {
     try {
@@ -59,7 +72,7 @@ export const BoardView: React.FC<BoardViewProps> = ({ compiledLevel, state, hint
         ready.current = true;
         sentLevel.current = null;
         push();
-      } else if (msg.t === 'swipe' && typeof msg.m === 'string' && MOVES.includes(msg.m)) {
+      } else if (msg.t === 'swipe' && latest.current.swipeEnabled && typeof msg.m === 'string' && MOVES.includes(msg.m)) {
         onSwipeMove(msg.m as MoveChar);
       } else if (msg.t === 'error') {
         crumb('board: js error ' + String(msg.msg));

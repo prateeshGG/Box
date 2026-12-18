@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { SpaceBackground } from '../components/SpaceBackground.js';
 import { colors, components, radii, spacing, typography } from '../../theme.js';
 import {
   DELETE_CONFIRMATION_KEYWORD,
@@ -45,9 +46,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   return (
-    <LinearGradient
-      colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
-      style={styles.root}
+    <SpaceBackground style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
@@ -170,7 +169,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </View>
         </Modal>
       </SafeAreaView>
-    </LinearGradient>
+    </SpaceBackground>
   );
 };
 

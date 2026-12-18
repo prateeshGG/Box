@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { MoveChar } from '@blockgame/core';
+import { SpaceBackground } from '../components/SpaceBackground.js';
 import { colors, components, radii, spacing, typography } from '../../theme.js';
 import {
   GameController,
@@ -9,6 +10,7 @@ import {
   type ResumePayload,
 } from '../game/gameController.js';
 import { getHint, type HintResponse } from '../game/hintService.js';
+import { buildDemoTimeline, type DemoTimeline } from '../game/demoTimeline.js';
 import { BoardView } from '../renderer/BoardView.js';
 import { crumb } from '../diagnostics.js';
 import { playFeedback } from '../platform/feedback.js';
@@ -45,16 +47,75 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   const [activeHint, setActiveHint] = useState<HintResponse | null>(null);
   const [hintPanelOpen, setHintPanelOpen] = useState<boolean>(false);
   const [paused, setPaused] = useState<boolean>(false);
+  const [demo, setDemo] = useState<DemoTimeline | null>(null);
+  const [demoIdx, setDemoIdx] = useState<number>(0);
+  const [demoPlaying, setDemoPlaying] = useState<boolean>(true);
+  const [demoSpeed, setDemoSpeed] = useState<number>(1);
+  const [snapToken, setSnapToken] = useState<number>(0);
+  const demoIdxRef = useRef<number>(0);
+  demoIdxRef.current = demoIdx;
+
+  const isHeavy = (cell: number): boolean =>
+    (level.switches ?? []).some((sw) => sw.y * level.w + sw.x === cell && sw.type === 'heavy');
+
+  // Hint video: step through the exact solution on the real board at the chosen speed.
+  useEffect(() => {
+    if (!demo || !demoPlaying) return undefined;
+    const delay = 900 / demoSpeed;
+    const id = setTimeout(() => {
+      const i = demoIdxRef.current;
+      if (i >= demo.moves.length) {
+        setDemoPlaying(false);
+        return;
+      }
+      feedbackForMove(demo.results[i]!, demo.events[i]!, isHeavy).forEach((k) => playFeedback(k));
+      setDemoIdx(i + 1);
+    }, delay);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [demo, demoPlaying, demoSpeed, demoIdx]);
+
+  const startDemo = (): void => {
+    const t = buildDemoTimeline(controller.compiled, snapshot.state);
+    setHintPanelOpen(false);
+    if (!t) {
+      setActiveHint(getHint(controller.compiled, snapshot.state, 'full_solution'));
+      return;
+    }
+    playFeedback('hint');
+    setActiveHint(null);
+    setSnapToken((n) => n + 1);
+    setDemoIdx(0);
+    setDemoSpeed(1);
+    setDemoPlaying(true);
+    setDemo(t);
+  };
+
+  const closeDemo = (): void => {
+    setDemo(null);
+    setDemoPlaying(false);
+    setSnapToken((n) => n + 1);
+  };
+
+  const demoSeek = (i: number): void => {
+    if (!demo) return;
+    setSnapToken((n) => n + 1);
+    setDemoIdx(Math.max(0, Math.min(demo.moves.length, i)));
+  };
+
+  const SPEEDS = [0.25, 0.5, 1, 2, 4];
+  const stepSpeed = (dir: 1 | -1): void => {
+    const cur = SPEEDS.indexOf(demoSpeed);
+    setDemoSpeed(SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, cur + dir))]!);
+  };
 
   const handleMove = (move: MoveChar): void => {
-    if (paused) return;
+    if (paused || demo) return;
     const outcome = controller.move(move);
     setSnapshot(outcome.snapshot);
     setActiveHint(null);
     if (outcome.accepted) {
-      const heavy = (cell: number): boolean =>
-        (level.switches ?? []).some((sw) => sw.y * level.w + sw.x === cell && sw.type === 'heavy');
-      feedbackForMove(outcome.resultCode, outcome.events, heavy).forEach((k) => playFeedback(k));
+      feedbackForMove(outcome.resultCode, outcome.events, isHeavy).forEach((k) => playFeedback(k));
     }
     if (outcome.snapshot.status === 'won') {
       if (outcome.snapshot.stars > 0) setTimeout(() => playFeedback('star'), 650);
@@ -83,6 +144,10 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const handleRequestHint = (tier: HintTier): void => {
+    if (tier === 'full_solution') {
+      startDemo();
+      return;
+    }
     playFeedback('hint');
     const response = getHint(controller.compiled, snapshot.state, tier);
     setActiveHint(response);
@@ -90,74 +155,115 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   return (
-    <LinearGradient
-      colors={[colors.backgroundGradient.start, colors.backgroundGradient.end]}
-      style={styles.root}
+    <SpaceBackground style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
-        {/* Top HUD (D01-D08) */}
-        <View style={styles.hudBar}>
-          <Pressable onPress={() => setPaused(true)} style={styles.hudButton} testID="hud-pause">
-            <Text style={styles.hudButtonText}>PAUSE</Text>
-          </Pressable>
-
-          <View style={styles.hudCenter}>
-            <Text style={styles.levelName}>LEVEL {level.name}</Text>
-            <Text style={styles.moveCounter}>
-              MOVES {snapshot.moveCount} / PAR {level.par}
-            </Text>
+        <View style={styles.row}>
+          {/* 3D isometric board takes the whole left side */}
+          <View style={styles.boardContainer}>
+            <BoardView
+              compiledLevel={controller.compiled}
+              state={demo ? demo.states[demoIdx]! : snapshot.state}
+              hintOverlay={demo ? null : activeHint}
+              onSwipeMove={handleMove}
+              snapToken={snapToken}
+              swipeEnabled={!demo}
+            />
+            {activeHint && activeHint.status === 'dead' && !demo ? (
+              <View style={styles.deadBanner} testID="dead-end-banner">
+                <Text style={styles.deadBannerText}>{activeHint.message}</Text>
+              </View>
+            ) : null}
           </View>
 
-          <Pressable
-            onPress={() => setHintPanelOpen(true)}
-            style={styles.hudButton}
-            testID="hud-hint"
-          >
-            <Text style={styles.hudButtonText}>HINT</Text>
-          </Pressable>
-        </View>
+          {/* Side panel */}
+          <View style={styles.sidePanel}>
+            <View style={styles.hudCenter}>
+              <Text style={styles.levelName}>LEVEL {level.name}</Text>
+              <Text style={styles.moveCounter}>
+                MOVES {snapshot.moveCount} / PAR {level.par}
+              </Text>
+            </View>
 
-        {/* Dead-end banner (D07/D08) */}
-        {activeHint && activeHint.status === 'dead' ? (
-          <View style={styles.deadBanner} testID="dead-end-banner">
-            <Text style={styles.deadBannerText}>{activeHint.message}</Text>
+            {demo ? (
+              <View style={styles.panelButtons} testID="hint-player">
+                <Text style={styles.moveCounter}>
+                  HINT VIDEO {demoIdx}/{demo.moves.length}
+                </Text>
+                <View style={styles.playerRow}>
+                  <Pressable onPress={() => stepSpeed(-1)} style={styles.playerBtn} testID="demo-slower">
+                    <Text style={styles.secondaryButtonText}>{'\u25C0\u25C0'}</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => {
+                      if (!demoPlaying && demoIdx >= demo.moves.length) demoSeek(0);
+                      setDemoPlaying(!demoPlaying);
+                    }}
+                    style={[styles.playerBtn, styles.playerMain]}
+                    testID="demo-play"
+                  >
+                    <Text style={styles.secondaryButtonText}>
+                      {demoPlaying ? '\u275A\u275A' : demoIdx >= demo.moves.length ? '\u21BB' : '\u25B6'}
+                    </Text>
+                  </Pressable>
+                  <Pressable onPress={() => stepSpeed(1)} style={styles.playerBtn} testID="demo-faster">
+                    <Text style={styles.secondaryButtonText}>{'\u25B6\u25B6'}</Text>
+                  </Pressable>
+                </View>
+                <Text style={styles.moveCounter}>SPEED {demoSpeed}x</Text>
+                <View style={styles.playerRow}>
+                  <Pressable
+                    onPress={() => {
+                      setDemoPlaying(false);
+                      demoSeek(demoIdx - 1);
+                    }}
+                    style={styles.playerBtn}
+                    testID="demo-back"
+                  >
+                    <Text style={styles.secondaryButtonText}>{'\u23EE'}</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => {
+                      setDemoPlaying(false);
+                      demoSeek(demoIdx + 1);
+                    }}
+                    style={styles.playerBtn}
+                    testID="demo-forward"
+                  >
+                    <Text style={styles.secondaryButtonText}>{'\u23ED'}</Text>
+                  </Pressable>
+                </View>
+                <Pressable onPress={closeDemo} style={styles.destructiveButton} testID="demo-close">
+                  <Text style={styles.secondaryButtonText}>CLOSE</Text>
+                </Pressable>
+              </View>
+            ) : (
+              <View style={styles.panelButtons}>
+                <Pressable onPress={() => setHintPanelOpen(true)} style={styles.hudButton} testID="hud-hint">
+                  <Text style={styles.hudButtonText}>HINT</Text>
+                </Pressable>
+                <Pressable
+                  onPress={handleUndo}
+                  disabled={!snapshot.canUndo}
+                  style={[styles.hudButton, !snapshot.canUndo && styles.disabledButton]}
+                  testID="control-undo"
+                >
+                  <Text style={styles.hudButtonText}>UNDO</Text>
+                </Pressable>
+                {snapshot.canSwap ? (
+                  <Pressable onPress={() => handleMove('S')} style={styles.swapButton} testID="control-swap">
+                    <Text style={styles.hudButtonText}>SWAP</Text>
+                  </Pressable>
+                ) : null}
+                <Pressable onPress={handleRestart} style={styles.hudButton} testID="control-restart">
+                  <Text style={styles.hudButtonText}>RESTART</Text>
+                </Pressable>
+                <Pressable onPress={() => setPaused(true)} style={styles.hudButton} testID="hud-pause">
+                  <Text style={styles.hudButtonText}>PAUSE</Text>
+                </Pressable>
+              </View>
+            )}
           </View>
-        ) : null}
-
-        {/* 3D Isometric Board */}
-        <View style={styles.boardContainer}>
-          <BoardView
-            compiledLevel={controller.compiled}
-            state={snapshot.state}
-            hintOverlay={activeHint}
-            onSwipeMove={handleMove}
-          />
-        </View>
-
-        {/* Bottom Controls */}
-        <View style={styles.controlsBar}>
-          <Pressable
-            onPress={handleUndo}
-            disabled={!snapshot.canUndo}
-            style={[styles.secondaryButton, !snapshot.canUndo && styles.disabledButton]}
-            testID="control-undo"
-          >
-            <Text style={styles.secondaryButtonText}>UNDO</Text>
-          </Pressable>
-
-          {snapshot.canSwap ? (
-            <Pressable
-              onPress={() => handleMove('S')}
-              style={styles.swapButton}
-              testID="control-swap"
-            >
-              <Text style={styles.secondaryButtonText}>SWAP CUBE</Text>
-            </Pressable>
-          ) : null}
-
-          <Pressable onPress={handleRestart} style={styles.secondaryButton} testID="control-restart">
-            <Text style={styles.secondaryButtonText}>RESTART</Text>
-          </Pressable>
         </View>
 
         {/* Hint Panel Modal (E04) */}
@@ -186,7 +292,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
                 onPress={() => handleRequestHint('full_solution')}
                 style={styles.modalAction}
               >
-                <Text style={styles.secondaryButtonText}>TIER 3 • FULL SOLUTION</Text>
+                <Text style={styles.secondaryButtonText}>TIER 3 • WATCH SOLUTION VIDEO</Text>
               </Pressable>
               <Pressable onPress={() => setHintPanelOpen(false)} style={styles.destructiveButton}>
                 <Text style={styles.secondaryButtonText}>CLOSE</Text>
@@ -284,7 +390,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
           </View>
         </Modal>
       </SafeAreaView>
-    </LinearGradient>
+    </SpaceBackground>
   );
 };
 
@@ -294,8 +400,37 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    padding: spacing.md,
+    padding: spacing.sm,
+  },
+  row: {
+    flex: 1,
+    flexDirection: 'row',
     gap: spacing.sm,
+  },
+  sidePanel: {
+    width: 150,
+    justifyContent: 'space-between',
+    paddingVertical: spacing.xs,
+  },
+  panelButtons: {
+    gap: spacing.sm,
+  },
+  playerRow: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+    justifyContent: 'center',
+  },
+  playerBtn: {
+    flex: 1,
+    borderRadius: components.secondaryButton.borderRadius,
+    backgroundColor: components.secondaryButton.backgroundColor,
+    borderWidth: components.secondaryButton.borderWidth,
+    borderColor: components.secondaryButton.borderColor,
+    paddingVertical: spacing.sm,
+    alignItems: 'center',
+  },
+  playerMain: {
+    flex: 1.4,
   },
   hudBar: {
     flexDirection: 'row',
@@ -324,6 +459,10 @@ const styles = StyleSheet.create({
     ...typography.caption,
   },
   deadBanner: {
+    position: 'absolute',
+    top: spacing.sm,
+    left: spacing.sm,
+    right: spacing.sm,
     backgroundColor: colors.destructive,
     borderRadius: radii.pill,
     paddingVertical: spacing.sm,
@@ -337,8 +476,6 @@ const styles = StyleSheet.create({
     flex: 1,
     borderRadius: radii.glassPanel,
     overflow: 'hidden',
-    borderWidth: components.glassPanel.borderWidth,
-    borderColor: components.glassPanel.borderColor,
   },
   controlsBar: {
     flexDirection: 'row',
