@@ -58,7 +58,7 @@ function rollBox(f,t,th){
     poly(q.map(function(k){return sp(V[k][0],V[k][1],V[k][2])}),shade(f.col,fac),"rgba(0,0,0,.3)")});
 }
 function gtile(x,y,c){
-  box({x0:x+.02,y0:y+.02,z0:-.3,w:.96,d:.96,h:.3},"rgba(190,235,255,.38)","rgba(150,210,245,.30)","rgba(170,222,250,.34)","rgba(255,255,255,.85)");
+  box({x0:x+.02,y0:y+.02,z0:-.3,w:.96,d:.96,h:.3},"rgba(220,244,255,.55)","rgba(160,215,248,.46)","rgba(185,228,252,.50)","rgba(255,255,255,.85)");
   var a=sp(x+.18,y+.82,0),b=sp(x+.5,y+.5,0),d=sp(x+.82,y+.18,0);
   ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
   ctx.lineWidth=1.2;ctx.strokeStyle="rgba(255,255,255,.55)";var e=sp(x+.3,y+.9,0),g=sp(x+.9,y+.3,0);ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(g[0],g[1]);ctx.stroke();
