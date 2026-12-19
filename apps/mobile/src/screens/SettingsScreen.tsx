@@ -46,7 +46,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   return (
-    <SpaceBackground style={styles.root}
+    <SpaceBackground variant="map" style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>

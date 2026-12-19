@@ -26,7 +26,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 }) => {
   if (!integrity.ok) {
     return (
-      <SpaceBackground style={styles.root}
+      <SpaceBackground variant="home" style={styles.root}
       >
         <SafeAreaView style={styles.safeArea}>
           <View style={styles.errorCard} testID="pack-integrity-error">
@@ -44,7 +44,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     : `PLAY LEVEL ${progress.unlockedLevelId}`;
 
   return (
-    <SpaceBackground style={styles.root}
+    <SpaceBackground variant="home" style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.topBar}>
@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
   },
   heroScroll: {
     flex: 1,
+    maxWidth: 380,
   },
   safeArea: {
     flex: 1,
@@ -143,17 +144,22 @@ const styles = StyleSheet.create({
     borderRadius: components.glassPanel.borderRadius,
     padding: components.glassPanel.padding,
     gap: spacing.md,
-    alignItems: 'center',
-    marginBottom: spacing.xl,
+    alignItems: 'stretch',
+    marginBottom: spacing.md,
   },
   brandTitle: {
     ...typography.heading,
-    textAlign: 'center',
+    fontSize: 34,
+    lineHeight: 40,
+    color: '#FFE3A3',
+    textShadowColor: 'rgba(255,159,67,0.7)',
+    textShadowRadius: 14,
+    textAlign: 'left',
   },
   subtitle: {
     ...typography.caption,
     opacity: 0.85,
-    textAlign: 'center',
+    textAlign: 'left',
   },
   primaryButtonWrapper: {
     width: '100%',

@@ -95,15 +95,15 @@ export const colors = {
     end: '#F4A77A',
   } satisfies GradientColors,
 
-  glassFill: 'rgba(255, 255, 255, 0.10)',
-  glassBorder: 'rgba(255, 255, 255, 0.25)',
+  glassFill: 'rgba(12, 9, 34, 0.66)',
+  glassBorder: 'rgba(255, 207, 122, 0.42)',
 
   textPrimary: '#FFFFFF',
   textOnPrimary: '#0F172A',
 
   primaryGradient: {
-    start: '#FBBF24',
-    end: '#F59E0B',
+    start: '#FFD166',
+    end: '#FF9F43',
   } satisfies GradientColors,
   destructive: '#F43F5E',
 
@@ -129,7 +129,7 @@ export const colors = {
 export const radii = {
   sm: 12,
   md: 18,
-  glassPanel: 28,
+  glassPanel: 22,
   pill: 9999,
 } as const;
 

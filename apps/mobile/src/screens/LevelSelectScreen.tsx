@@ -25,7 +25,7 @@ export const LevelSelectScreen: React.FC<LevelSelectScreenProps> = ({
   const chapterTitle = chapterLevels[0]?.chapterName ?? `Chapter ${chapter}`;
 
   return (
-    <SpaceBackground style={styles.root}
+    <SpaceBackground variant="map" style={styles.root}
     >
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
