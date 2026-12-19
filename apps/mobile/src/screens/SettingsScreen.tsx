@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { Modal, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { SpaceBackground } from '../components/SpaceBackground.js';
-import { colors, components, radii, spacing, typography, raised } from '../../theme.js';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Dialog, GlassButton, GoldButton, Panel, Screen, TopBar, ui } from '../ui/kit.js';
 import {
   DELETE_CONFIRMATION_KEYWORD,
   canConfirmAccountDeletion,
@@ -45,224 +43,116 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     onConfirmDeleteAccount(DELETE_CONFIRMATION_KEYWORD);
   };
 
-  return (
-    <SpaceBackground variant="map" style={styles.root}
-    >
-      <SafeAreaView style={styles.safeArea}>
-        <View style={styles.header}>
-          <Pressable onPress={onBack} style={styles.backButton} testID="settings-back">
-            <Text style={styles.backText}>BACK</Text>
-          </Pressable>
-          <Text style={styles.title}>SETTINGS</Text>
-          <View style={styles.spacer} />
+  const Row: React.FC<{ title: string; hint?: string; on?: boolean; onPress: () => void; testID: string }> = ({
+    title,
+    hint,
+    on,
+    onPress,
+    testID,
+  }) => (
+    <Pressable onPress={onPress} testID={testID} style={s.row}>
+      <View style={s.flex}>
+        <Text style={s.rowTitle}>{title}</Text>
+        {hint ? <Text style={s.rowHint}>{hint}</Text> : null}
+      </View>
+      {on !== undefined ? (
+        <View style={[s.switch, on && s.switchOn]}>
+          <View style={[s.knob, on && s.knobOn]} />
         </View>
+      ) : (
+        <Text style={s.chev}>{'\u203A'}</Text>
+      )}
+    </Pressable>
+  );
 
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>SOUND</Text>
-            <Pressable
-              onPress={() => onToggleSound(!soundEnabled)}
-              style={styles.secondaryButton}
-              testID="settings-sound-toggle"
-            >
-              <Text style={styles.buttonText}>SOUND EFFECTS: {soundEnabled ? 'ON' : 'OFF'}</Text>
-            </Pressable>
+  return (
+    <Screen variant="map">
+      <TopBar title="SETTINGS" onBack={onBack} backTestID="settings-back" />
+      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+        <View style={s.cols}>
+          <View style={s.col}>
+            <Panel style={s.group}>
+              <Text style={s.section}>GAME</Text>
+              <Row title="Sound effects" on={soundEnabled} onPress={() => onToggleSound(!soundEnabled)} testID="settings-sound-toggle" />
+              <Row
+                title="Share anonymous analytics"
+                hint="Helps improve levels. No personal data."
+                on={analyticsConsent}
+                onPress={() => onToggleAnalytics(!analyticsConsent)}
+                testID="settings-analytics-toggle"
+              />
+            </Panel>
           </View>
-
-          {/* H06 Privacy & Data */}
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>PRIVACY &amp; DATA</Text>
-            <Pressable
-              onPress={() => onToggleAnalytics(!analyticsConsent)}
-              style={styles.secondaryButton}
-              testID="settings-analytics-toggle"
-            >
-              <Text style={styles.buttonText}>
-                ANALYTICS: {analyticsConsent ? 'ENABLED' : 'DISABLED'}
-              </Text>
-            </Pressable>
+          <View style={s.col}>
+            <Panel style={s.group}>
+              <Text style={s.section}>ACCOUNT</Text>
+              <Row title="Restore purchases" onPress={onRestorePurchases} testID="settings-restore-purchases" />
+              {isGuest ? (
+                <Row title="Link Apple / Google account" hint="Keep your progress on a new phone." onPress={onLinkAccount} testID="settings-link-account" />
+              ) : null}
+            </Panel>
+            <Panel style={s.group}>
+              <Text style={[s.section, { color: ui.danger }]}>DANGER ZONE</Text>
+              <GlassButton label="DELETE ACCOUNT & DATA" tone="danger" onPress={() => setDeleteModalOpen(true)} testID="settings-delete-open" />
+            </Panel>
           </View>
+        </View>
+      </ScrollView>
 
-          {/* F08 Restore Purchases & Account Linking */}
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>ACCOUNT &amp; PURCHASES</Text>
-            <Pressable
-              onPress={onRestorePurchases}
-              style={styles.secondaryButton}
-              testID="settings-restore-purchases"
-            >
-              <Text style={styles.buttonText}>RESTORE PURCHASES</Text>
-            </Pressable>
-
-            {isGuest ? (
-              <Pressable
-                onPress={onLinkAccount}
-                style={styles.secondaryButton}
-                testID="settings-link-account"
-              >
-                <Text style={styles.buttonText}>LINK APPLE / GOOGLE ACCOUNT</Text>
-              </Pressable>
-            ) : null}
-          </View>
-
-          {/* H07 Delete Account */}
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>DANGER ZONE</Text>
-            <Pressable
-              onPress={() => setDeleteModalOpen(true)}
-              style={styles.destructiveButton}
-              testID="settings-delete-open"
-            >
-              <Text style={styles.buttonText}>DELETE ACCOUNT</Text>
-            </Pressable>
-          </View>
-        </ScrollView>
-
-        <Modal
-          visible={deleteModalOpen}
-          transparent
-          animationType="fade"
-          onRequestClose={() => setDeleteModalOpen(false)}
-        >
-          <View style={styles.modalBackdrop}>
-            <View style={styles.modalCard} testID="delete-account-modal">
-              <Text style={styles.sectionTitle}>CONFIRM ACCOUNT DELETION</Text>
-              <Text style={styles.bodyText}>
-                This permanently deletes your profile, progress, coin ledger, and leaderboard scores.
-                Confirm with &quot;DELETE&quot; to proceed.
-              </Text>
-
-              <Pressable
-                onPress={() => setConfirmationToken(DELETE_CONFIRMATION_KEYWORD)}
-                style={styles.secondaryButton}
-                testID="delete-type-confirm"
-              >
-                <Text style={styles.buttonText}>
-                  {canConfirmAccountDeletion(confirmationToken)
-                    ? 'CONFIRMED: DELETE'
-                    : 'TAP TO ENTER "DELETE"'}
-                </Text>
-              </Pressable>
-
-              <Pressable
-                onPress={handleDeletePress}
-                disabled={!canConfirmAccountDeletion(confirmationToken)}
-                style={[
-                  styles.destructiveButton,
-                  !canConfirmAccountDeletion(confirmationToken) && styles.disabledButton,
-                ]}
-                testID="delete-account-confirm"
-              >
-                <Text style={styles.buttonText}>PERMANENTLY DELETE</Text>
-              </Pressable>
-
-              <Pressable
-                onPress={() => {
-                  setDeleteModalOpen(false);
-                  setConfirmationToken('');
-                }}
-                style={styles.secondaryButton}
-              >
-                <Text style={styles.buttonText}>CANCEL</Text>
-              </Pressable>
-            </View>
-          </View>
-        </Modal>
-      </SafeAreaView>
-    </SpaceBackground>
+      <Dialog
+        visible={deleteModalOpen}
+        title="DELETE EVERYTHING?"
+        testID="delete-account-modal"
+        onRequestClose={() => setDeleteModalOpen(false)}
+      >
+        <Text style={s.body}>
+          This permanently deletes your profile, progress, coin ledger, and leaderboard scores. Confirm with
+          &quot;DELETE&quot; to proceed.
+        </Text>
+        <GlassButton
+          label={canConfirmAccountDeletion(confirmationToken) ? 'CONFIRMED: DELETE' : 'TAP TO ENTER "DELETE"'}
+          onPress={() => setConfirmationToken(DELETE_CONFIRMATION_KEYWORD)}
+          testID="delete-type-confirm"
+        />
+        <GoldButton
+          label="PERMANENTLY DELETE"
+          onPress={handleDeletePress}
+          disabled={!canConfirmAccountDeletion(confirmationToken)}
+          testID="delete-account-confirm"
+        />
+        <GlassButton
+          label="CANCEL"
+          onPress={() => {
+            setDeleteModalOpen(false);
+            setConfirmationToken('');
+          }}
+        />
+      </Dialog>
+    </Screen>
   );
 };
 
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-    padding: spacing.md,
-  },
-  header: {
+const s = StyleSheet.create({
+  flex: { flex: 1 },
+  content: { paddingBottom: 12 },
+  cols: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
+  col: { flex: 1, gap: 14 },
+  group: { gap: 6 },
+  section: { color: ui.gold, fontSize: 12, fontWeight: '900', letterSpacing: 2, marginBottom: 2 },
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: spacing.md,
+    gap: 10,
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: ui.lineSoft,
   },
-  backButton: {
-    borderRadius: components.secondaryButton.borderRadius,
-    backgroundColor: components.secondaryButton.backgroundColor,
-    borderWidth: components.secondaryButton.borderWidth,
-    borderColor: components.secondaryButton.borderColor,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-  },
-  backText: {
-    ...typography.caption,
-  },
-  title: {
-    ...typography.subheading,
-  },
-  spacer: {
-    width: 64,
-  },
-  content: {
-    gap: spacing.md,
-    paddingBottom: spacing.xl,
-  },
-  card: {
-    backgroundColor: components.glassPanel.backgroundColor,
-    borderWidth: components.glassPanel.borderWidth,
-    borderColor: components.glassPanel.borderColor,
-    borderRadius: radii.glassPanel,
-    padding: components.glassPanel.padding,
-    gap: spacing.md,
-  },
-  sectionTitle: {
-    ...typography.subheading,
-  },
-  bodyText: {
-    ...typography.body,
-    textAlign: 'center',
-  },
-  secondaryButton: {
-    ...raised,
-    width: '100%',
-    borderRadius: components.secondaryButton.borderRadius,
-    backgroundColor: components.secondaryButton.backgroundColor,
-    borderWidth: components.secondaryButton.borderWidth,
-    borderColor: components.secondaryButton.borderColor,
-    paddingVertical: components.secondaryButton.paddingVertical,
-    paddingHorizontal: components.secondaryButton.paddingHorizontal,
-    alignItems: 'center',
-  },
-  destructiveButton: {
-    ...raised,
-    width: '100%',
-    borderRadius: components.destructiveButton.borderRadius,
-    backgroundColor: components.destructiveButton.backgroundColor,
-    paddingVertical: components.destructiveButton.paddingVertical,
-    paddingHorizontal: components.destructiveButton.paddingHorizontal,
-    alignItems: 'center',
-  },
-  disabledButton: {
-    opacity: 0.4,
-  },
-  buttonText: {
-    ...typography.button,
-    color: colors.textPrimary,
-  },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
-    justifyContent: 'center',
-    padding: spacing.lg,
-  },
-  modalCard: {
-    backgroundColor: colors.backgroundTop,
-    borderWidth: components.glassPanel.borderWidth,
-    borderColor: components.glassPanel.borderColor,
-    borderRadius: radii.glassPanel,
-    padding: components.glassPanel.padding,
-    gap: spacing.md,
-    alignItems: 'center',
-  },
+  rowTitle: { color: ui.cream, fontSize: 15, fontWeight: '800' },
+  rowHint: { color: ui.dim, fontSize: 11, marginTop: 2 },
+  chev: { color: ui.gold, fontSize: 26, fontWeight: '900' },
+  switch: { width: 50, height: 28, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.18)', padding: 3 },
+  switchOn: { backgroundColor: ui.gold },
+  knob: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#fff' },
+  knobOn: { transform: [{ translateX: 22 }], backgroundColor: '#2a1500' },
+  body: { color: ui.cream, fontSize: 13, lineHeight: 19, textAlign: 'center' },
 });

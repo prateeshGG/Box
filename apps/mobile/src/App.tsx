@@ -10,8 +10,6 @@ import { createDefaultProgressState, ProgressStore, type PlayerProgressState } f
 import { INITIAL_STACK, currentRoute, navReducer } from './navigation.js';
 import { HomeScreen } from './screens/HomeScreen.js';
 import { ChapterMapScreen } from './screens/ChapterMapScreen.js';
-import { LevelSelectScreen } from './screens/LevelSelectScreen.js';
-import { LevelPreviewSheet } from './screens/LevelPreviewSheet.js';
 import { GameplayScreen } from './screens/GameplayScreen.js';
 import { SettingsScreen } from './screens/SettingsScreen.js';
 import type { ResumePayload } from './game/gameController.js';
@@ -30,7 +28,6 @@ export const App: React.FC = () => {
   const [progress, setProgress] = useState<PlayerProgressState>(createDefaultProgressState());
   const [ready, setReady] = useState(false);
   const [stack, dispatch] = useReducer(navReducer, INITIAL_STACK);
-  const [preview, setPreview] = useState<LevelData | null>(null);
   const [analytics, setAnalytics] = useState(false);
   const sound = useRef(createExpoAudioPlayer()).current;
   const [soundOn, setSoundOn] = useState(true);
@@ -85,26 +82,18 @@ export const App: React.FC = () => {
             dispatch({ type: 'push', route: { name: 'play', levelId: Math.min(progress.unlockedLevelId, pack.levels.length) } });
           }}
           onOpenChapters={() => dispatch({ type: 'push', route: { name: 'chapters' } })}
+          onOpenSettings={() => dispatch({ type: 'push', route: { name: 'settings' } })}
         />
       );
       break;
     case 'chapters':
+    case 'levels':
       body = (
         <ChapterMapScreen
           levels={pack.levels}
           progress={progress}
-          onSelectChapter={(chapter) => dispatch({ type: 'push', route: { name: 'levels', chapter } })}
-          onBack={() => dispatch({ type: 'pop' })}
-        />
-      );
-      break;
-    case 'levels':
-      body = (
-        <LevelSelectScreen
-          chapter={route.chapter}
-          levels={pack.levels}
-          progress={progress}
-          onSelectLevel={(lv) => setPreview(lv)}
+          initialChapter={route.name === 'levels' ? route.chapter : undefined}
+          onPlayLevel={(lv) => dispatch({ type: 'push', route: { name: 'play', levelId: lv.id } })}
           onBack={() => dispatch({ type: 'pop' })}
         />
       );
@@ -172,16 +161,6 @@ export const App: React.FC = () => {
           {prevTrail.slice(-8).join('\n')}
         </Text>
       ) : null}
-      <LevelPreviewSheet
-        visible={preview !== null}
-        level={preview}
-        progressEntry={preview ? progress.levelProgress[String(preview.id)] : undefined}
-        onPlay={(lv) => {
-          setPreview(null);
-          dispatch({ type: 'push', route: { name: 'play', levelId: lv.id } });
-        }}
-        onClose={() => setPreview(null)}
-      />
     </SafeAreaProvider>
   );
 };
