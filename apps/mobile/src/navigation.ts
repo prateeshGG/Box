@@ -3,7 +3,8 @@ export type Route =
   | { readonly name: 'chapters' }
   | { readonly name: 'levels'; readonly chapter: number }
   | { readonly name: 'play'; readonly levelId: number }
-  | { readonly name: 'settings' };
+  | { readonly name: 'settings' }
+  | { readonly name: 'shop' };
 
 export type NavAction =
   | { readonly type: 'push'; readonly route: Route }

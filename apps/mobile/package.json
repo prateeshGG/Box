@@ -27,7 +27,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test dist/src/renderer/renderer.test.js dist/src/game/gameLoop.test.js dist/src/game/hints.test.js dist/src/game/demoTimeline.test.js dist/src/storage/persistence.test.js dist/src/telemetry/telemetry.test.js dist/src/app.test.js",
+    "test": "node --test dist/src/renderer/renderer.test.js dist/src/game/gameLoop.test.js dist/src/game/hints.test.js dist/src/game/demoTimeline.test.js dist/src/storage/persistence.test.js dist/src/telemetry/telemetry.test.js dist/src/app.test.js dist/src/storage/shop.test.js",
     "start": "expo start",
     "android": "expo start --android",
     "build:scene": "node scene3d/build.mjs"

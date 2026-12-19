@@ -13,7 +13,12 @@ export function setAudioPlayer(p: AudioPlayer): void {
   audio = p;
 }
 
-export function playFeedback(kind: FeedbackKind | null, hapticsEnabled = true): void {
+let hapticsOn = true;
+export function setHapticsEnabled(on: boolean): void {
+  hapticsOn = on;
+}
+
+export function playFeedback(kind: FeedbackKind | null, hapticsEnabled = hapticsOn): void {
   if (kind === null) return;
   audio.play(kind);
   if (!hapticsEnabled) return;

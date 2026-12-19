@@ -259,6 +259,21 @@ export class ProgressStore {
     return this.state;
   }
 
+  /** Removes coins if the balance covers it; returns null (and changes nothing) when it does not. */
+  public async spendCoins(amount: number): Promise<PlayerProgressState | null> {
+    if (!Number.isInteger(amount) || amount < 0 || amount > this.state.coins) return null;
+    this.state = { ...this.state, coins: this.state.coins - amount };
+    await this.persist();
+    return this.state;
+  }
+
+  public async addCoins(amount: number): Promise<PlayerProgressState> {
+    if (!Number.isInteger(amount) || amount <= 0) return this.state;
+    this.state = { ...this.state, coins: this.state.coins + amount };
+    await this.persist();
+    return this.state;
+  }
+
   public getTotalStars(): number {
     return Object.values(this.state.levelProgress).reduce((sum, entry) => sum + entry.stars, 0);
   }

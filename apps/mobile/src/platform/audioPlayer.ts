@@ -1,6 +1,7 @@
 import { createAudioPlayer, type AudioPlayer as ExpoPlayer } from 'expo-audio';
 import type { AudioPlayer } from './feedback.js';
 import type { FeedbackKind } from './feedbackMap.js';
+import { setUiSoundEnabled } from './uiSound.js';
 
 // Metro resolves these static requires at bundle time (ElevenLabs-generated sound effects).
 const SOURCES: Readonly<Record<FeedbackKind, number>> = {
@@ -29,6 +30,7 @@ export function createExpoAudioPlayer(): SoundControl {
   return {
     setEnabled(v: boolean): void {
       enabled = v;
+      setUiSoundEnabled(v);
     },
     play(kind: FeedbackKind): void {
       if (!enabled) return;

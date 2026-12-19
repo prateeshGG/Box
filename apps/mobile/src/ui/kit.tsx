@@ -11,22 +11,25 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SpaceBackground } from '../components/SpaceBackground.js';
-import { playFeedback } from '../platform/feedback.js';
+import { playUi } from '../platform/uiSound.js';
+import { StarField } from './StarField.js';
 
 /** One visual language for every non-board screen: dark glass, gold accents, raised controls. */
 export const ui = {
-  gold: '#FFD166',
-  goldDeep: '#FF9F43',
-  goldEdge: '#B45309',
-  pink: '#FF3F86',
-  cream: '#FFF4DC',
-  dim: '#B9B4D6',
-  danger: '#FF5470',
-  glass: 'rgba(14, 10, 38, 0.80)',
-  glassSoft: 'rgba(14, 10, 38, 0.58)',
-  line: 'rgba(255, 207, 122, 0.38)',
-  lineSoft: 'rgba(255, 255, 255, 0.14)',
-  ok: '#5EEAD4',
+  gold: '#f4c462',
+  goldDeep: '#ec2f6b',
+  goldEdge: '#b3194c',
+  pink: '#ff4f87',
+  cream: '#f6f8fd',
+  dim: '#a5b1ca',
+  muted: '#7886a3',
+  danger: '#ff5c72',
+  glass: 'rgba(16, 21, 35, 0.78)',
+  glassSoft: 'rgba(16, 21, 35, 0.58)',
+  line: 'rgba(255, 255, 255, 0.16)',
+  lineSoft: 'rgba(255, 255, 255, 0.10)',
+  ok: '#5ee6b8',
+  star: '#ffd773',
 } as const;
 
 const raisedShadow = {
@@ -45,7 +48,7 @@ export interface ScreenProps {
 export const Screen: React.FC<ScreenProps> = ({ variant, children }) => {
   const inset = useSafeAreaInsets();
   return (
-    <SpaceBackground variant={variant} style={s.flex}>
+    <Backdrop variant={variant}>
       <View
         style={[
           s.screen,
@@ -59,9 +62,21 @@ export const Screen: React.FC<ScreenProps> = ({ variant, children }) => {
       >
         {children}
       </View>
-    </SpaceBackground>
+    </Backdrop>
   );
 };
+
+const Backdrop: React.FC<{ readonly variant: ScreenProps['variant']; readonly children: React.ReactNode }> = ({ variant, children }) =>
+  variant === 'play' ? (
+    <SpaceBackground variant="play" style={s.flex}>
+      {children}
+    </SpaceBackground>
+  ) : (
+    <View style={[s.flex, { backgroundColor: '#080b13' }]}>
+      <StarField seed={variant === 'home' ? 4219 : 7391} />
+      {children}
+    </View>
+  );
 
 export interface PillProps {
   readonly glyph: string;
@@ -90,7 +105,7 @@ export const TopBar: React.FC<TopBarProps> = ({ title, subtitle, onBack, backTes
     {onBack ? (
       <Pressable
         onPress={() => {
-          playFeedback('tap');
+          playUi('ui_tap');
           onBack();
         }}
         style={({ pressed }) => [s.roundBack, pressed && s.pressed]}
@@ -127,14 +142,14 @@ export interface ButtonProps {
 export const GoldButton: React.FC<ButtonProps> = ({ label, sub, glyph, onPress, testID, disabled, style }) => (
   <Pressable
     onPress={() => {
-      playFeedback('tap');
+      playUi('ui_tap');
       onPress();
     }}
     disabled={disabled}
     testID={testID}
     style={({ pressed }) => [s.goldWrap, pressed && s.pressed, disabled && s.disabled, style]}
   >
-    <LinearGradient colors={[ui.gold, ui.goldDeep]} style={s.gold}>
+    <LinearGradient colors={['#f63d78', '#ec2f6b', '#c91d56']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.gold}>
       {glyph ? <Text style={s.goldGlyph}>{glyph}</Text> : null}
       <View>
         <Text style={s.goldText}>{label}</Text>
@@ -155,7 +170,7 @@ export const GlassButton: React.FC<ButtonProps & { readonly tone?: 'normal' | 'd
 }) => (
   <Pressable
     onPress={() => {
-      playFeedback('tap');
+      playUi('ui_tap');
       onPress();
     }}
     disabled={disabled}
@@ -181,7 +196,7 @@ export interface IconBtnProps {
 export const IconBtn: React.FC<IconBtnProps> = ({ glyph, label, onPress, testID, disabled, accent, size = 64 }) => (
   <Pressable
     onPress={() => {
-      playFeedback('tap');
+      playUi('ui_tap');
       onPress();
     }}
     disabled={disabled}
@@ -194,8 +209,8 @@ export const IconBtn: React.FC<IconBtnProps> = ({ glyph, label, onPress, testID,
       disabled && s.disabled,
     ]}
   >
-    <Text style={[s.iconGlyph, accent && { color: '#2a1500' }]}>{glyph}</Text>
-    <Text style={[s.iconLabel, accent && { color: '#2a1500' }]}>{label}</Text>
+    <Text style={[s.iconGlyph, accent && { color: '#ffffff' }]}>{glyph}</Text>
+    <Text style={[s.iconLabel, accent && { color: '#ffffff' }]}>{label}</Text>
   </Pressable>
 );
 
@@ -217,15 +232,17 @@ export const Panel: React.FC<{ readonly style?: StyleProp<ViewStyle>; readonly c
 export interface DialogProps {
   readonly visible: boolean;
   readonly title: string;
+  readonly kicker?: string;
   readonly testID?: string;
   readonly onRequestClose?: () => void;
   readonly children: React.ReactNode;
 }
 
-export const Dialog: React.FC<DialogProps> = ({ visible, title, testID, onRequestClose, children }) => (
+export const Dialog: React.FC<DialogProps> = ({ visible, title, kicker, testID, onRequestClose, children }) => (
   <Modal visible={visible} transparent animationType="fade" onRequestClose={onRequestClose} supportedOrientations={['landscape']}>
     <View style={s.backdrop}>
       <View style={s.dialog} testID={testID}>
+        {kicker ? <Text style={s.dialogKicker}>{kicker}</Text> : null}
         <Text style={s.dialogTitle}>{title}</Text>
         {children}
       </View>
@@ -233,7 +250,7 @@ export const Dialog: React.FC<DialogProps> = ({ visible, title, testID, onReques
   </Modal>
 );
 
-export const ProgressBar: React.FC<{ readonly ratio: number; readonly color?: string }> = ({ ratio, color = ui.gold }) => (
+export const ProgressBar: React.FC<{ readonly ratio: number; readonly color?: string }> = ({ ratio, color = '#ec2f6b' }) => (
   <View style={s.barTrack}>
     <View style={[s.barFill, { width: `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%`, backgroundColor: color }]} />
   </View>
@@ -251,13 +268,14 @@ const s = StyleSheet.create({
     backgroundColor: ui.glass,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: ui.line,
+    borderColor: 'rgba(244,196,98,0.28)',
+    minHeight: 40,
     paddingVertical: 6,
     paddingHorizontal: 14,
     ...raisedShadow,
   },
   pillGlyph: { fontSize: 16, fontWeight: '900' },
-  pillText: { color: ui.cream, fontSize: 14, fontWeight: '800', letterSpacing: 0.5 },
+  pillText: { color: ui.cream, fontSize: 14, fontWeight: '700' },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
   roundBack: {
     width: 44,
@@ -266,90 +284,91 @@ const s = StyleSheet.create({
     backgroundColor: ui.glass,
     borderWidth: 1,
     borderColor: ui.line,
-    borderBottomWidth: 4,
-    borderBottomColor: 'rgba(0,0,0,0.6)',
     alignItems: 'center',
     justifyContent: 'center',
     ...raisedShadow,
   },
-  backGlyph: { color: ui.gold, fontSize: 30, fontWeight: '900', marginTop: -4 },
+  backGlyph: { color: ui.dim, fontSize: 30, fontWeight: '900', marginTop: -4 },
   titleWrap: { flex: 1 },
-  topTitle: { color: ui.cream, fontSize: 22, fontWeight: '900', letterSpacing: 2 },
-  topSub: { color: ui.dim, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  topTitle: { color: ui.cream, fontSize: 22, fontWeight: '700', letterSpacing: -0.4 },
+  topSub: { color: ui.muted, fontSize: 12, fontWeight: '600', letterSpacing: 0.3 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   goldWrap: {
-    borderRadius: 18,
-    borderBottomWidth: 5,
-    borderBottomColor: ui.goldEdge,
-    ...raisedShadow,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(255,178,204,0.55)',
+    shadowColor: '#ec2f6b',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
+    elevation: 8,
   },
   gold: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    borderRadius: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 22,
+    borderRadius: 999,
+    minHeight: 48,
+    paddingVertical: 10,
+    paddingHorizontal: 26,
   },
-  goldGlyph: { color: '#2a1500', fontSize: 26, fontWeight: '900' },
-  goldText: { color: '#2a1500', fontSize: 22, fontWeight: '900', letterSpacing: 2, textAlign: 'center' },
-  goldSub: { color: '#5a3200', fontSize: 12, fontWeight: '800', letterSpacing: 1, textAlign: 'center' },
+  goldGlyph: { color: '#ffffff', fontSize: 22, fontWeight: '900' },
+  goldText: { color: '#ffffff', fontSize: 18, fontWeight: '800', letterSpacing: 0.5, textAlign: 'center' },
+  goldSub: { color: 'rgba(255,255,255,0.78)', fontSize: 12, fontWeight: '600', letterSpacing: 0.3, textAlign: 'center' },
   glassBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     backgroundColor: ui.glass,
-    borderRadius: 16,
+    borderRadius: 999,
     borderWidth: 1,
     borderColor: ui.line,
-    borderBottomWidth: 4,
-    borderBottomColor: 'rgba(0,0,0,0.6)',
-    paddingVertical: 12,
+    minHeight: 44,
+    paddingVertical: 10,
     paddingHorizontal: 18,
     ...raisedShadow,
   },
   glassDanger: { borderColor: 'rgba(255,84,112,0.5)' },
-  glassGlyph: { color: ui.gold, fontSize: 18, fontWeight: '900' },
-  glassText: { color: ui.cream, fontSize: 14, fontWeight: '900', letterSpacing: 1.5 },
+  glassGlyph: { color: ui.dim, fontSize: 16, fontWeight: '700' },
+  glassText: { color: ui.cream, fontSize: 13.5, fontWeight: '700', letterSpacing: 0.2 },
   iconBtn: {
     backgroundColor: ui.glass,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: ui.line,
-    borderBottomWidth: 4,
-    borderBottomColor: 'rgba(0,0,0,0.6)',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 1,
     ...raisedShadow,
   },
-  iconAccent: { backgroundColor: ui.gold, borderColor: ui.gold, borderBottomColor: ui.goldEdge },
-  iconGlyph: { color: ui.gold, fontSize: 24, fontWeight: '900' },
-  iconLabel: { color: ui.cream, fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  iconAccent: { backgroundColor: '#ec2f6b', borderColor: 'rgba(255,178,204,0.55)' },
+  iconGlyph: { color: ui.cream, fontSize: 24, fontWeight: '900' },
+  iconLabel: { color: ui.dim, fontSize: 10, fontWeight: '700', letterSpacing: 0.3 },
   starRow: { flexDirection: 'row', gap: 2 },
   panel: {
     backgroundColor: ui.glass,
-    borderRadius: 20,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: ui.line,
+    borderColor: ui.lineSoft,
     padding: 14,
     ...raisedShadow,
   },
-  backdrop: { flex: 1, backgroundColor: 'rgba(4,2,14,0.72)', alignItems: 'center', justifyContent: 'center', padding: 16 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(6,9,16,0.76)', alignItems: 'center', justifyContent: 'center', padding: 16 },
   dialog: {
     width: '100%',
     maxWidth: 440,
-    backgroundColor: 'rgba(16,11,44,0.96)',
+    backgroundColor: 'rgba(14,18,31,0.97)',
     borderRadius: 24,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: ui.line,
     padding: 20,
     gap: 12,
     ...raisedShadow,
   },
-  dialogTitle: { color: ui.gold, fontSize: 22, fontWeight: '900', letterSpacing: 2, textAlign: 'center' },
-  barTrack: { height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.14)', overflow: 'hidden' },
-  barFill: { height: 8, borderRadius: 4 },
+  dialogKicker: { color: ui.pink, fontSize: 11, fontWeight: '700', letterSpacing: 1, textAlign: 'center' },
+  dialogTitle: { color: ui.cream, fontSize: 20, fontWeight: '700', letterSpacing: -0.3, textAlign: 'center' },
+  barTrack: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.09)', overflow: 'hidden' },
+  barFill: { height: 6, borderRadius: 3 },
 });
