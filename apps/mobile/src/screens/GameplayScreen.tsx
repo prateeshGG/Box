@@ -3,7 +3,7 @@ import { Modal, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-na
 import { LinearGradient } from 'expo-linear-gradient';
 import type { MoveChar } from '@blockgame/core';
 import { SpaceBackground } from '../components/SpaceBackground.js';
-import { colors, components, radii, spacing, typography } from '../../theme.js';
+import { colors, components, radii, spacing, typography, raisedGold, raised } from '../../theme.js';
 import {
   GameController,
   type GameSnapshot,
@@ -421,6 +421,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   playerBtn: {
+    ...raised,
     flex: 1,
     borderRadius: components.secondaryButton.borderRadius,
     backgroundColor: components.secondaryButton.backgroundColor,
@@ -448,6 +449,7 @@ const styles = StyleSheet.create({
     opacity: 0.85,
   },
   hudButton: {
+    ...raised,
     borderRadius: components.secondaryButton.borderRadius,
     backgroundColor: components.secondaryButton.backgroundColor,
     borderWidth: components.secondaryButton.borderWidth,
@@ -483,6 +485,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   secondaryButton: {
+    ...raised,
     flex: 1,
     borderRadius: components.secondaryButton.borderRadius,
     backgroundColor: components.secondaryButton.backgroundColor,
@@ -493,6 +496,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   swapButton: {
+    ...raised,
     flex: 1,
     borderRadius: components.secondaryButton.borderRadius,
     backgroundColor: colors.objects.splitter,
@@ -542,6 +546,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   primaryButton: {
+    ...raisedGold,
     paddingVertical: components.primaryButton.paddingVertical,
     paddingHorizontal: components.primaryButton.paddingHorizontal,
     alignItems: 'center',
@@ -551,6 +556,7 @@ const styles = StyleSheet.create({
     color: components.primaryButton.textColor,
   },
   destructiveButton: {
+    ...raised,
     width: '100%',
     borderRadius: components.destructiveButton.borderRadius,
     backgroundColor: components.destructiveButton.backgroundColor,

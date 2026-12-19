@@ -21,14 +21,16 @@
   "devDependencies": {
     "@types/react": "~19.2.0",
     "@types/three": "^0.170.0",
-    "babel-preset-expo": "~58.0.0"
+    "babel-preset-expo": "~58.0.0",
+    "esbuild": "^0.28.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test dist/src/renderer/renderer.test.js dist/src/game/gameLoop.test.js dist/src/game/hints.test.js dist/src/game/demoTimeline.test.js dist/src/storage/persistence.test.js dist/src/telemetry/telemetry.test.js dist/src/app.test.js",
     "start": "expo start",
-    "android": "expo start --android"
+    "android": "expo start --android",
+    "build:scene": "node scene3d/build.mjs"
   },
   "main": "index.ts"
 }

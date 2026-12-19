@@ -3,7 +3,7 @@ import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'rea
 import { LinearGradient } from 'expo-linear-gradient';
 import { playFeedback } from '../platform/feedback.js';
 import { SpaceBackground } from '../components/SpaceBackground.js';
-import { colors, components, radii, spacing, typography } from '../../theme.js';
+import { colors, components, radii, spacing, typography, raisedGold, raised } from '../../theme.js';
 import type { PackIntegrityResult } from '../storage/packIntegrity.js';
 import type { PlayerProgressState } from '../storage/progressStore.js';
 
@@ -105,6 +105,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   coinPill: {
+    ...raised,
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: components.coinPill.borderRadius,
@@ -116,6 +117,7 @@ const styles = StyleSheet.create({
     gap: components.coinPill.gap,
   },
   starBadge: {
+    ...raised,
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: components.coinPill.borderRadius,
@@ -138,6 +140,7 @@ const styles = StyleSheet.create({
     ...typography.caption,
   },
   heroPanel: {
+    ...raised,
     backgroundColor: components.glassPanel.backgroundColor,
     borderWidth: components.glassPanel.borderWidth,
     borderColor: components.glassPanel.borderColor,
@@ -167,6 +170,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   primaryButton: {
+    ...raisedGold,
     paddingVertical: components.primaryButton.paddingVertical,
     paddingHorizontal: components.primaryButton.paddingHorizontal,
     borderRadius: components.primaryButton.borderRadius,
@@ -177,6 +181,7 @@ const styles = StyleSheet.create({
     color: components.primaryButton.textColor,
   },
   secondaryButton: {
+    ...raised,
     width: '100%',
     borderRadius: components.secondaryButton.borderRadius,
     backgroundColor: components.secondaryButton.backgroundColor,

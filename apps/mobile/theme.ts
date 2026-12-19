@@ -343,3 +343,16 @@ export const theme = {
 
 export type Theme = typeof theme;
 export default theme;
+
+/** Raised, tactile look for buttons and panels (thick lower edge plus drop shadow). */
+export const raised = {
+  shadowColor: '#000000',
+  shadowOffset: { width: 0, height: 5 },
+  shadowOpacity: 0.55,
+  shadowRadius: 6,
+  elevation: 9,
+  borderBottomWidth: 5,
+  borderBottomColor: 'rgba(0, 0, 0, 0.6)',
+} as const;
+
+export const raisedGold = { ...raised, borderBottomColor: '#b45309' } as const;

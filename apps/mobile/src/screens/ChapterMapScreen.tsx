@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SpaceBackground } from '../components/SpaceBackground.js';
-import { colors, components, radii, spacing, typography } from '../../theme.js';
+import { colors, components, radii, spacing, typography, raised } from '../../theme.js';
 import type { LevelData } from '../types/level.js';
 import type { PlayerProgressState } from '../storage/progressStore.js';
 
@@ -112,6 +112,7 @@ const styles = StyleSheet.create({
     ...typography.subheading,
   },
   coinPill: {
+    ...raised,
     borderRadius: components.coinPill.borderRadius,
     backgroundColor: components.coinPill.backgroundColor,
     borderWidth: components.coinPill.borderWidth,

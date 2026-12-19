@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView as RNWebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
 import type { CompiledLevel, MoveChar } from '@blockgame/core';
-import { colors } from '../../theme.js';
 import type { HintResponse } from '../game/hintService.js';
 import { crumb } from '../diagnostics.js';
 import { BOARD_HTML } from './boardHtml.js';
+import { BOARD_HTML_3D } from './board3dHtml.js';
 import { buildBoardPayload, buildFramePayload } from './boardPayload.js';
 
 export interface BoardViewProps {
@@ -36,6 +36,8 @@ export const BoardView: React.FC<BoardViewProps> = ({
   swipeEnabled = true,
 }) => {
   const web = useRef<WebViewHandle>(null);
+  // Real 3D (WebGL) first; the flat canvas renderer is the safety net if WebGL fails on a device.
+  const [use2d, setUse2d] = useState<boolean>(false);
   const ready = useRef(false);
   const latest = useRef({ compiledLevel, state, hintOverlay, snapToken, swipeEnabled });
   latest.current = { compiledLevel, state, hintOverlay, snapToken, swipeEnabled };
@@ -64,6 +66,17 @@ export const BoardView: React.FC<BoardViewProps> = ({
     push();
   }, [compiledLevel, state, hintOverlay, snapToken, push]);
 
+  useEffect(() => {
+    if (use2d) return undefined;
+    const id = setTimeout(() => {
+      if (!ready.current) {
+        crumb('board: 3d did not start, falling back to 2d');
+        setUse2d(true);
+      }
+    }, 10000);
+    return () => clearTimeout(id);
+  }, [use2d]);
+
   const onMessage = (e: WebViewMessageEvent): void => {
     try {
       const msg = JSON.parse(e.nativeEvent.data) as { t?: string; m?: string; msg?: string };
@@ -76,6 +89,11 @@ export const BoardView: React.FC<BoardViewProps> = ({
         onSwipeMove(msg.m as MoveChar);
       } else if (msg.t === 'error') {
         crumb('board: js error ' + String(msg.msg));
+        if (String(msg.msg).startsWith('webgl') && !use2d) {
+          ready.current = false;
+          sentLevel.current = null;
+          setUse2d(true);
+        }
       }
     } catch {
       // ignore malformed messages
@@ -85,9 +103,10 @@ export const BoardView: React.FC<BoardViewProps> = ({
   return (
     <View style={styles.container} testID="board-view">
       <WebView
+        key={use2d ? 'board-2d' : 'board-3d'}
         ref={web}
         originWhitelist={['*']}
-        source={{ html: BOARD_HTML }}
+        source={{ html: use2d ? BOARD_HTML : BOARD_HTML_3D }}
         onMessage={onMessage}
         javaScriptEnabled
         scrollEnabled={false}
@@ -102,6 +121,6 @@ export const BoardView: React.FC<BoardViewProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, width: '100%', backgroundColor: colors.backgroundBottom },
+  container: { flex: 1, width: '100%', backgroundColor: 'transparent' },
   web: { flex: 1, backgroundColor: 'transparent' },
 });

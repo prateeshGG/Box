@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SpaceBackground } from '../components/SpaceBackground.js';
-import { colors, components, radii, spacing, typography } from '../../theme.js';
+import { colors, components, radii, spacing, typography, raised } from '../../theme.js';
 import {
   DELETE_CONFIRMATION_KEYWORD,
   canConfirmAccountDeletion,
@@ -224,6 +224,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   secondaryButton: {
+    ...raised,
     width: '100%',
     borderRadius: components.secondaryButton.borderRadius,
     backgroundColor: components.secondaryButton.backgroundColor,
@@ -234,6 +235,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   destructiveButton: {
+    ...raised,
     width: '100%',
     borderRadius: components.destructiveButton.borderRadius,
     backgroundColor: components.destructiveButton.backgroundColor,
