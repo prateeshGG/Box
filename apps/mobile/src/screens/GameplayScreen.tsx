@@ -11,6 +11,7 @@ import {
 } from '../game/gameController.js';
 import { getHint, type HintResponse } from '../game/hintService.js';
 import { buildDemoTimeline, type DemoTimeline } from '../game/demoTimeline.js';
+import { MotionSequenceController, type MotionDoneMessage, type MotionSequenceState } from '../game/motionSequence.js';
 import { BoardView } from '../renderer/BoardView.js';
 import type { MoveEventPayload } from '../renderer/boardPayload.js';
 import type { FinishId } from '../storage/shopStore.js';
@@ -65,6 +66,35 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   const moveSeqRef = useRef<number>(0);
   const demoIdxRef = useRef<number>(0);
   demoIdxRef.current = demoIdx;
+  const winStarsRef = useRef<number>(0);
+  const [motionState, setMotionState] = useState<MotionSequenceState>({
+    pendingSeq: null,
+    pendingDialog: null,
+    visibleDialog: null,
+    motionLocked: false,
+  });
+  const motionSeq = useMemo(
+    () =>
+      new MotionSequenceController({
+        onChange: (next) => setMotionState(next),
+        onDialogOpen: (kind) => {
+          if (kind === 'won' && winStarsRef.current > 0) {
+            const st = winStarsRef.current;
+            const isWorldClear = level.id % 10 === 0 && st === 3;
+            const chime = isWorldClear ? 'stars_world' : st === 3 ? 'stars_3' : st === 2 ? 'stars_2' : 'stars_1';
+            playUi(chime);
+          }
+        },
+        onTimeout: (timedOutSeq, kind) => {
+          crumb(`play: motionDone timeout seq=${timedOutSeq} kind=${kind}`);
+          if (typeof __DEV__ !== 'undefined' && __DEV__) {
+            console.warn(`[GameplayScreen] motionDone timed out for seq=${timedOutSeq} (${kind}); opening dialog`);
+          }
+        },
+      }),
+    [level.id],
+  );
+  useEffect(() => () => motionSeq.cancel(), [motionSeq]);
 
   const isHeavy = (cell: number): boolean =>
     (level.switches ?? []).some((sw) => sw.y * level.w + sw.x === cell && sw.type === 'heavy');
@@ -87,6 +117,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   }, [demo, demoPlaying, demoSpeed, demoIdx]);
 
   const startDemo = (): void => {
+    motionSeq.cancel();
     const t = buildDemoTimeline(controller.compiled, snapshot.state);
     setHintPanelOpen(false);
     if (!t) {
@@ -103,6 +134,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const closeDemo = (): void => {
+    motionSeq.cancel();
     setDemo(null);
     setDemoPlaying(false);
     setSnapToken((n) => n + 1);
@@ -121,11 +153,13 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const handleMove = (move: MoveChar): void => {
-    if (paused || demo) return;
+    if (paused || demo || motionSeq.getState().motionLocked) return;
     const outcome = controller.move(move);
+    let seq = moveSeqRef.current;
     if (outcome.accepted) {
-      moveSeqRef.current += 1;
-      setLastMoveEvent({ seq: moveSeqRef.current, move, resultCode: outcome.resultCode, events: outcome.events });
+      seq = moveSeqRef.current + 1;
+      moveSeqRef.current = seq;
+      setLastMoveEvent({ seq, move, resultCode: outcome.resultCode, events: outcome.events });
     }
     setSnapshot(outcome.snapshot);
     setActiveHint(null);
@@ -133,17 +167,14 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
       const glass = outcome.events.some((e) => e.startsWith('crack:'));
       setFellReason(glass ? 'glass' : 'edge');
       playUi(glass ? 'fell_glass' : 'fell_edge');
+      motionSeq.beginMove(seq, 'fallen');
     }
     if (outcome.accepted) {
       feedbackForMove(outcome.resultCode, outcome.events, isHeavy).forEach((k) => playFeedback(k));
     }
     if (outcome.snapshot.status === 'won') {
-      if (outcome.snapshot.stars > 0) {
-        const st = outcome.snapshot.stars;
-        const isWorldClear = level.id % 10 === 0 && st === 3;
-        const chime = isWorldClear ? 'stars_world' : st === 3 ? 'stars_3' : st === 2 ? 'stars_2' : 'stars_1';
-        setTimeout(() => playUi(chime), 650);
-      }
+      winStarsRef.current = outcome.snapshot.stars;
+      motionSeq.beginMove(seq, 'won');
       onSaveResume(null);
       onLevelComplete(level.id, outcome.snapshot.moveCount, outcome.snapshot.stars);
     } else if (outcome.snapshot.status === 'playing') {
@@ -151,7 +182,13 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
     }
   };
 
+  const handleMotionDone = (msg: MotionDoneMessage): void => {
+    if (demo) return;
+    motionSeq.handleMotionDone(msg);
+  };
+
   const handleUndo = (): void => {
+    motionSeq.cancel();
     playFeedback('tap');
     const next = controller.undo();
     setLastMoveEvent(null);
@@ -162,6 +199,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
   };
 
   const handleRestart = (): void => {
+    motionSeq.cancel();
     playFeedback('tap');
     const next = controller.restart();
     setLastMoveEvent(null);
@@ -251,11 +289,11 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
       </View>
 
       {/* Floating Status Banners (Dead-End / Hint / Solution Watching) */}
-      {deadEnd ? (
+      {!motionState.motionLocked && deadEnd ? (
         <View style={[s.banner, s.bannerDead]} testID="dead-end-banner">
           <Text style={s.bannerText}>{'\u26A0'} Dead end. Undo or restart.</Text>
         </View>
-      ) : hintBanner ? (
+      ) : !motionState.motionLocked && hintBanner ? (
         <Pressable style={s.banner} onPress={() => setActiveHint(null)} testID="hint-banner">
           <Text style={s.bannerText}>
             {'\u2726'} Hint {'\u00b7'} {hintBanner}  {'\u2715'}
@@ -491,7 +529,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
       </Modal>
 
       {/* FELL OFF MODAL (ditto fell_off.html) */}
-      <Modal visible={snapshot.status === 'fallen'} transparent animationType="fade" supportedOrientations={['landscape']}>
+      <Modal visible={!demo && motionState.visibleDialog === 'fallen'} transparent animationType="fade" supportedOrientations={['landscape']}>
         <View style={s.scrim}>
           <View style={s.fellCard} testID="failed-modal">
             <View style={s.modalHeader}>
@@ -565,7 +603,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
       </Modal>
 
       {/* LEVEL COMPLETE MODAL (ditto level_complete.html) */}
-      <Modal visible={snapshot.status === 'won'} transparent animationType="fade" supportedOrientations={['landscape']}>
+      <Modal visible={!demo && motionState.visibleDialog === 'won'} transparent animationType="fade" supportedOrientations={['landscape']}>
         <View style={s.scrim}>
           <View style={s.completeCard} testID="complete-modal">
             <View style={s.modalHeader}>

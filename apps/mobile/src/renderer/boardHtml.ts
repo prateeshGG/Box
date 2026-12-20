@@ -224,7 +224,9 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     splitterPulse:0,
     swapAnim:null,      // { fromX, fromZ, toX, toZ, t, fromAct, toAct }
     cubeHighlight:[1,0],
-    totalEdgeHits:0
+    totalEdgeHits:0,
+    activeSeq:-1,
+    activeKind:null
   };
 
   function cloneDesc(d){
@@ -330,14 +332,129 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     };
   }
 
+  var MAX_DPR=2;
+  var starCanvas=document.createElement("canvas");
+  var starCtx=starCanvas.getContext("2d");
+  var boardCanvas=document.createElement("canvas");
+  var boardCtx=boardCanvas.getContext("2d");
+  var starCacheDirty=true;
+  var boardCacheDirty=true;
+  var boardMeta={swMap:{},spMap:{},tiles:[],project:null};
+
+  function rebuildStarCache(){
+    starCacheDirty=false;
+    if(!starCtx||viewW<1||viewH<1)return;
+    starCanvas.width=Math.round(viewW*dpr);
+    starCanvas.height=Math.round(viewH*dpr);
+    starCtx.setTransform(dpr,0,0,dpr,0,0);
+    starCtx.clearRect(0,0,viewW,viewH);
+    if(!starsEnabled)return;
+    for(var i=0;i<STARS.length;i++){
+      var st=STARS[i];
+      var a=st.alpha*(0.65+0.35*Math.sin(st.phase));
+      starCtx.fillStyle="rgba(218, 228, 255, "+a.toFixed(3)+")";
+      starCtx.beginPath();
+      starCtx.arc(st.u*viewW,st.v*viewH,st.radius,0,Math.PI*2);
+      starCtx.fill();
+    }
+  }
+
+  function rebuildBoardMeta(){
+    var swMap={};
+    var spMap={};
+    var tiles=[];
+    var project=makeProjector(cam.cx,cam.cy,cam.scale,YAW,PITCH,cam.originX,cam.originZ);
+    if(B){
+      if(B.switches){
+        for(var si=0;si<B.switches.length;si++)swMap[B.switches[si].x+","+B.switches[si].y]=B.switches[si];
+      }
+      if(B.splitters){
+        for(var spi=0;spi<B.splitters.length;spi++)spMap[B.splitters[spi].x+","+B.splitters[spi].y]=true;
+      }
+      var W=B.W,H=B.H;
+      for(var gz=0;gz<H;gz++){
+        for(var gx=0;gx<W;gx++){
+          var idx=gz*W+gx;
+          var k=B.kind[idx];
+          if(!k)continue;
+          var key=gx+","+gz;
+          var tp=project(gx+0.5,-0.14,gz+0.5);
+          tiles.push({
+            x:gx,z:gz,idx:idx,k:k,key:key,
+            bo:B.bridgeOf[idx],
+            swInfo:swMap[key]||null,
+            isSplitter:Boolean(spMap[key]),
+            isGoal:idx===B.goal,
+            isStart:idx===B.start,
+            depth:tp.depth,
+            horizDepth:tp.horizDepth
+          });
+        }
+      }
+      tiles.sort(function(a,b){return a.depth-b.depth;});
+    }
+    boardMeta={swMap:swMap,spMap:spMap,tiles:tiles,project:project};
+    boardCacheDirty=true;
+  }
+
+  function getTileRenderInfo(tl){
+    if(sim.brokenGlass[tl.key])return null;
+    if(tl.bo>=0){
+      var ch=CHANNEL_KEYS[tl.bo]||"amber";
+      var br=sim.bridges[tl.bo];
+      if(br.moving||br.shudderAmp>0.0008){
+        return{animating:true,animBridge:{ch:ch,br:br},kind:null,extra:null};
+      }
+      return{animating:false,animBridge:null,kind:br.pos>=0.5?("bridge_"+ch):("bridge_closed_"+ch),extra:null};
+    }
+    if(tl.isGoal)return{animating:false,animBridge:null,kind:"goal",extra:null};
+    if(tl.swInfo){
+      var swCh=tl.swInfo.channel||CHANNEL_KEYS[tl.swInfo.bridge]||"amber";
+      var swState=sim.switches[tl.key];
+      var dep=swState?swState.dep:0;
+      var swAnim=Boolean(swState&&(Math.abs(swState.dep-swState.target)>0.004||Math.abs(swState.vel)>0.004));
+      return{animating:swAnim,animBridge:null,kind:tl.swInfo.type+"_"+swCh+"_"+(dep>0.55?"down":"up"),extra:{dep:dep}};
+    }
+    if(tl.isSplitter)return{animating:false,animBridge:null,kind:"splitter",extra:null};
+    if(tl.k===2)return{animating:false,animBridge:null,kind:"glass",extra:null};
+    if(tl.isStart)return{animating:false,animBridge:null,kind:"start",extra:null};
+    return{animating:false,animBridge:null,kind:"normal",extra:null};
+  }
+
+  function rebuildBoardCache(){
+    boardCacheDirty=false;
+    if(!boardCtx||viewW<1||viewH<1)return;
+    var bw=Math.round(viewW*dpr),bh=Math.round(viewH*dpr);
+    if(boardCanvas.width!==bw||boardCanvas.height!==bh){
+      boardCanvas.width=bw;
+      boardCanvas.height=bh;
+    }
+    boardCtx.setTransform(dpr,0,0,dpr,0,0);
+    boardCtx.clearRect(0,0,viewW,viewH);
+    if(!B||!boardMeta.project)return;
+    var prevCtx=ctx;
+    ctx=boardCtx;
+    var project=boardMeta.project;
+    var tiles=boardMeta.tiles;
+    for(var ti=0;ti<tiles.length;ti++){
+      var tl=tiles[ti];
+      var info=getTileRenderInfo(tl);
+      if(!info||info.animating)continue;
+      drawSingleTile(info.kind,tl.x,tl.z,project,info.extra);
+    }
+    ctx=prevCtx;
+  }
+
   function resize(){
-    dpr=Math.min(window.devicePixelRatio||1,2.5);
+    dpr=Math.min(window.devicePixelRatio||1,MAX_DPR);
     viewW=Math.max(1,window.innerWidth);
     viewH=Math.max(1,window.innerHeight);
     canvas.width=Math.round(viewW*dpr);
     canvas.height=Math.round(viewH*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     fitCamera();
+    starCacheDirty=true;
+    rebuildBoardMeta();
   }
 
   function lerpRGB(c1,c2,t){
@@ -453,41 +570,70 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
       var len=Math.hypot(nx,ny,nz)||1;
       nx/=len;ny/=len;nz/=len;
 
-      var fill;
+      var stroke=isGlass
+        ?(face.frontFacing?palette.strokeFront:palette.strokeBack)
+        :(palette.stroke||"rgba(255, 255, 255, 0.08)");
       var rimAlpha=0;
       if(isBlock){
         var dot=Math.max(-1,Math.min(1,nx*L[0]+ny*L[1]+nz*L[2]));
         var lit=Math.max(0,Math.min(1,(dot+0.55)/1.40));
-        var grad=ctx.createLinearGradient(face.pts[0].x,face.pts[0].y,face.pts[2].x,face.pts[2].y);
-        grad.addColorStop(0,shadeBlockRamp(palette,lit+0.14));
-        grad.addColorStop(0.45,shadeBlockRamp(palette,lit));
-        grad.addColorStop(1,shadeBlockRamp(palette,lit-0.18));
-        fill=grad;
+        var litIdx=(lit*31+0.5)|0;
+        if(!palette._grads)palette._grads=new Array(32);
+        var uGrad=palette._grads[litIdx];
+        if(!uGrad){
+          var qLit=litIdx/31;
+          uGrad=ctx.createLinearGradient(0,0,1,0);
+          uGrad.addColorStop(0,shadeBlockRamp(palette,qLit+0.14));
+          uGrad.addColorStop(0.45,shadeBlockRamp(palette,qLit));
+          uGrad.addColorStop(1,shadeBlockRamp(palette,qLit-0.18));
+          palette._grads[litIdx]=uGrad;
+        }
+        var fp0=face.pts[0],fp2=face.pts[2];
+        var gdx=fp2.x-fp0.x,gdy=fp2.y-fp0.y;
+        ctx.beginPath();
+        ctx.moveTo(fp0.x,fp0.y);
+        ctx.lineTo(face.pts[1].x,face.pts[1].y);
+        ctx.lineTo(fp2.x,fp2.y);
+        ctx.lineTo(face.pts[3].x,face.pts[3].y);
+        ctx.closePath();
+        ctx.save();
+        ctx.transform(gdx,gdy,-gdy,gdx,fp0.x,fp0.y);
+        ctx.fillStyle=uGrad;
+        ctx.fill();
+        ctx.restore();
+        if(stroke){
+          ctx.strokeStyle=stroke;
+          ctx.lineWidth=0.9;
+          ctx.lineJoin="round";
+          ctx.stroke();
+        }
         rimAlpha=Math.max(0,Math.min(1,(ny-0.65)/0.30));
-      }else if(isGlass){
-        fill=ny>0.65?palette.top:(nx*L[0]+nz*L[2]>0?palette.left:palette.right);
       }else{
-        fill=shadeStoneFace(palette,nx,ny,nz);
+        var fill=isGlass
+          ?(ny>0.65?palette.top:(nx*L[0]+nz*L[2]>0?palette.left:palette.right))
+          :shadeStoneFace(palette,nx,ny,nz);
+        drawPoly(face.pts,fill,stroke,0.85);
       }
 
-      var stroke=isGlass
-        ?(face.frontFacing?palette.strokeFront:palette.strokeBack)
-        :(palette.stroke||"rgba(255, 255, 255, 0.08)");
-
-      drawPoly(face.pts,fill,stroke,isBlock?0.9:0.85);
-
       if(isGlass&&ny>0.65){
-        ctx.save();
+        if(!palette._sheenGrad){
+          var sg=ctx.createLinearGradient(0,0,1,0);
+          sg.addColorStop(0,"rgba(255,255,255,0)");
+          sg.addColorStop(0.45,palette.sheen);
+          sg.addColorStop(1,"rgba(255,255,255,0)");
+          palette._sheenGrad=sg;
+        }
+        var sp0=face.pts[0],sp2=face.pts[2];
+        var sdx=sp2.x-sp0.x,sdy=sp2.y-sp0.y;
         ctx.beginPath();
-        ctx.moveTo(face.pts[0].x,face.pts[0].y);
-        for(var j=1;j<face.pts.length;j++)ctx.lineTo(face.pts[j].x,face.pts[j].y);
+        ctx.moveTo(sp0.x,sp0.y);
+        ctx.lineTo(face.pts[1].x,face.pts[1].y);
+        ctx.lineTo(sp2.x,sp2.y);
+        ctx.lineTo(face.pts[3].x,face.pts[3].y);
         ctx.closePath();
-        ctx.clip();
-        var sheen=ctx.createLinearGradient(face.pts[0].x,face.pts[0].y,face.pts[2].x,face.pts[2].y);
-        sheen.addColorStop(0,"rgba(255,255,255,0)");
-        sheen.addColorStop(0.45,palette.sheen);
-        sheen.addColorStop(1,"rgba(255,255,255,0)");
-        ctx.fillStyle=sheen;
+        ctx.save();
+        ctx.transform(sdx,sdy,-sdy,sdx,sp0.x,sp0.y);
+        ctx.fillStyle=palette._sheenGrad;
         ctx.fill();
         ctx.restore();
       }
@@ -1245,7 +1391,7 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
   }
 
   function shatterGlassTile(gx,gz,impactSpeed){
-    sim.brokenGlass[gx+","+gz]=true;
+    sim.brokenGlass[gx+","+gz]=true;boardCacheDirty=true;
     var shardPolys=[
       [[0.04,0.04],[0.52,0.04],[0.46,0.44],[0.04,0.48]],
       [[0.52,0.04],[0.96,0.04],[0.96,0.42],[0.54,0.46]],
@@ -1282,7 +1428,7 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
       var target=openSet[b]?1.0:0.0;
       var br=sim.bridges[b];
       if(instant){
-        br.pos=target;br.vel=0;br.target=target;br.moving=false;br.shudderAmp=0;br.shudderPhase=0;
+        br.pos=target;br.vel=0;br.target=target;br.moving=false;br.shudderAmp=0;boardCacheDirty=true;br.shudderPhase=0;
       }else if(br.target!==target){
         br.target=target;
         br.moving=true;
@@ -1351,7 +1497,33 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     };
   }
 
+  function classifyMoveKind(ev){
+    if(!ev)return"roll";
+    if(ev.resultCode===2)return"goal";
+    if(ev.resultCode===0){
+      var evs=ev.events||[];
+      for(var ei=0;ei<evs.length;ei++){
+        if(String(evs[ei]).indexOf("crack:")===0)return"shatter";
+      }
+      return"fall";
+    }
+    return"roll";
+  }
+
+  function emitMotionDoneIfReady(){
+    if(sim.activeSeq<0)return;
+    if(sim.roll||sim.free||sim.splitAnim||sim.joinAnim||sim.swapAnim||sim.shards.length>0)return;
+    var doneSeq=sim.activeSeq;
+    var doneKind=sim.activeKind||"roll";
+    sim.activeSeq=-1;
+    sim.activeKind=null;
+    post({type:"motionDone",seq:doneSeq,kind:doneKind});
+  }
+
   function startQueuedMove(item){
+    var evM=item.moveEvent;
+    sim.activeSeq=(evM&&evM.seq!==undefined)?evM.seq:-1;
+    sim.activeKind=classifyMoveKind(evM);
     var prev=item.prevDesc;
     var next=item.nextDesc;
     var ev=item.moveEvent;
@@ -1903,33 +2075,17 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,viewW,viewH);
 
-    // 1. Subtle deterministic starfield
+    // 1. Pre-rendered starfield cache (1 blit instead of 105 arcs)
     if(starsEnabled){
-      var time=nowMs*0.001;
-      for(var i=0;i<STARS.length;i++){
-        var st=STARS[i];
-        var twinkle=0.65+0.35*Math.sin(time*st.twinkleSpeed+st.phase);
-        ctx.fillStyle="rgba(218, 228, 255, "+(st.alpha*twinkle).toFixed(3)+")";
-        ctx.beginPath();
-        ctx.arc(st.u*viewW,st.v*viewH,st.radius,0,Math.PI*2);
-        ctx.fill();
-      }
+      if(starCacheDirty)rebuildStarCache();
+      if(starCanvas.width>0&&starCanvas.height>0)ctx.drawImage(starCanvas,0,0,viewW,viewH);
     }
 
     if(!B||!frame||!sim.desc)return;
 
-    var project=makeProjector(cam.cx,cam.cy,cam.scale,YAW,PITCH,cam.originX,cam.originZ);
-    var W=B.W,H=B.H;
+    var project=boardMeta.project||makeProjector(cam.cx,cam.cy,cam.scale,YAW,PITCH,cam.originX,cam.originZ);
     var desc=sim.desc;
-
-    var swMap={};
-    if(B.switches){
-      for(var si=0;si<B.switches.length;si++)swMap[B.switches[si].x+","+B.switches[si].y]=B.switches[si];
-    }
-    var spMap={};
-    if(B.splitters){
-      for(var spi=0;spi<B.splitters.length;spi++)spMap[B.splitters[spi].x+","+B.splitters[spi].y]=true;
-    }
+    var tiles=boardMeta.tiles;
 
     // Check if an active falling block is below y = 0 so front tiles occlude it cleanly
     var freeCorners=sim.free?getFreeBlockCorners(sim.free):null;
@@ -1946,64 +2102,21 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     var blockBelowSurface=Boolean(freeCorners&&freeMinY<-0.02);
     var inGoalHole=Boolean(sim.free&&sim.free.isHoleDrop&&blockBelowSurface);
 
-    // 2. Collect & sort all board tiles back-to-front
-    var tiles=[];
-    for(var gz=0;gz<H;gz++){
-      for(var gx=0;gx<W;gx++){
-        var idx=gz*W+gx;
-        var k=B.kind[idx];
-        if(!k)continue;
-        var key=gx+","+gz;
-        if(sim.brokenGlass[key])continue;
-        var bo=B.bridgeOf[idx];
-        var tileKind="normal";
-        var extra=null;
-        var animBridge=null;
-        if(bo>=0){
-          var ch=CHANNEL_KEYS[bo]||"amber";
-          var br=sim.bridges[bo];
-          if(br.moving||br.shudderAmp>0.0008){
-            animBridge={ch:ch,br:br};
-          }else{
-            tileKind=br.pos>=0.5?("bridge_"+ch):("bridge_closed_"+ch);
-          }
-        }else if(idx===B.goal){
-          tileKind="goal";
-        }else if(swMap[key]){
-          var swInfo=swMap[key];
-          var swCh=swInfo.channel||CHANNEL_KEYS[swInfo.bridge]||"amber";
-          var swState=sim.switches[key];
-          var dep=swState?swState.dep:0;
-          tileKind=swInfo.type+"_"+swCh+"_"+(dep>0.55?"down":"up");
-          extra={dep:dep};
-        }else if(spMap[key]){
-          tileKind="splitter";
-        }else if(k===2){
-          tileKind="glass";
-        }else if(idx===B.start){
-          tileKind="start";
-        }
-        var tp=project(gx+0.5,-0.14,gz+0.5);
-        tiles.push({x:gx,z:gz,kind:tileKind,extra:extra,animBridge:animBridge,depth:tp.depth,horizDepth:tp.horizDepth});
-      }
-    }
-    tiles.sort(function(a,b){return a.depth-b.depth;});
+    // 2. Blit static tile layer cache + draw only animating tiles
+    if(boardCacheDirty)rebuildBoardCache();
+    if(boardCanvas.width>0&&boardCanvas.height>0)ctx.drawImage(boardCanvas,0,0,viewW,viewH);
 
-    function isTileInFrontOfFree(t){
-      if(!blockBelowSurface)return false;
-      if(inGoalHole&&t.kind==="goal")return true;
-      return t.horizDepth>freeHorizDepth+0.05;
-    }
-
-    // Draw back tiles
     for(var ti=0;ti<tiles.length;ti++){
       var tl=tiles[ti];
-      if(inGoalHole&&tl.kind==="goal"){
+      if(inGoalHole&&tl.isGoal){
         drawGoalHolePart(tl.x,tl.z,project,"back");
-      }else if(!isTileInFrontOfFree(tl)){
-        if(tl.animBridge)drawAnimatedBridgeTile(tl.x,tl.z,tl.animBridge.ch,tl.animBridge.br,project);
-        else drawSingleTile(tl.kind,tl.x,tl.z,project,tl.extra);
+        continue;
       }
+      var info=getTileRenderInfo(tl);
+      if(!info||!info.animating)continue;
+      if(blockBelowSurface&&tl.horizDepth>freeHorizDepth+0.05)continue;
+      if(info.animBridge)drawAnimatedBridgeTile(tl.x,tl.z,info.animBridge.ch,info.animBridge.br,project);
+      else drawSingleTile(info.kind,tl.x,tl.z,project,info.extra);
     }
 
     // 3. Hint overlay path
@@ -2154,11 +2267,13 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     if(blockBelowSurface){
       for(var fj=0;fj<tiles.length;fj++){
         var ftl=tiles[fj];
-        if(inGoalHole&&ftl.kind==="goal"){
+        if(inGoalHole&&ftl.isGoal){
           drawGoalHolePart(ftl.x,ftl.z,project,"front");
-        }else if(isTileInFrontOfFree(ftl)){
-          if(ftl.animBridge)drawAnimatedBridgeTile(ftl.x,ftl.z,ftl.animBridge.ch,ftl.animBridge.br,project);
-          else drawSingleTile(ftl.kind,ftl.x,ftl.z,project,ftl.extra);
+        }else if(ftl.horizDepth>freeHorizDepth+0.05){
+          var finfo=getTileRenderInfo(ftl);
+          if(!finfo)continue;
+          if(finfo.animBridge)drawAnimatedBridgeTile(ftl.x,ftl.z,finfo.animBridge.ch,finfo.animBridge.br,project);
+          else drawSingleTile(finfo.kind,ftl.x,ftl.z,project,finfo.extra);
         }
       }
     }
@@ -2173,14 +2288,64 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
   }
 
   var loopRunning=true;
+  var rafPending=false;
   var lastNowMs=0;
+  var perfDebug=false;
+  var perfStats={frames:0,sumMs:0,worstMs:0};
+
+  function isSimActive(){
+    if(sim.roll||sim.free||sim.splitAnim||sim.joinAnim||sim.swapAnim||sim.queue.length>0)return true;
+    if(sim.shards.length>0||sim.seamFlash||sim.splitterPulse>0.002)return true;
+    for(var bi=0;bi<sim.bridges.length;bi++){
+      if(sim.bridges[bi].moving||sim.bridges[bi].shudderAmp>0.0008)return true;
+    }
+    for(var sk in sim.switches){
+      var sw=sim.switches[sk];
+      if(Math.abs(sw.dep-sw.target)>0.004||Math.abs(sw.vel)>0.004)return true;
+    }
+    return false;
+  }
+
+  function wakeLoop(){
+    if(!loopRunning||rafPending)return;
+    rafPending=true;
+    requestAnimationFrame(rafLoop);
+  }
+
   function rafLoop(nowMs){
+    rafPending=false;
     if(!loopRunning)return;
     var dt=lastNowMs>0?Math.min(0.05,(nowMs-lastNowMs)*0.001):0;
     lastNowMs=nowMs;
+    var t0=perfDebug?performance.now():0;
+    var hadActiveSwitch=false;
+    for(var sk0 in sim.switches){
+      var sw0=sim.switches[sk0];
+      if(Math.abs(sw0.dep-sw0.target)>0.004||Math.abs(sw0.vel)>0.004){hadActiveSwitch=true;break;}
+    }
     if(dt>0)stepPhysics(dt);
+    emitMotionDoneIfReady();
+    if(hadActiveSwitch){
+      var stillActiveSwitch=false;
+      for(var sk1 in sim.switches){
+        var sw1=sim.switches[sk1];
+        if(Math.abs(sw1.dep-sw1.target)>0.004||Math.abs(sw1.vel)>0.004){stillActiveSwitch=true;break;}
+      }
+      if(!stillActiveSwitch)boardCacheDirty=true;
+    }
     renderFrame(nowMs);
-    requestAnimationFrame(rafLoop);
+    if(perfDebug){
+      var ms=performance.now()-t0;
+      perfStats.frames++;
+      perfStats.sumMs+=ms;
+      if(ms>perfStats.worstMs)perfStats.worstMs=ms;
+    }
+    if(isSimActive()){
+      rafPending=true;
+      requestAnimationFrame(rafLoop);
+    }else{
+      lastNowMs=0;
+    }
   }
 
   function resetSimToDesc(desc){
@@ -2198,14 +2363,20 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
     sim.splitterPulse=0;
     sim.swapAnim=null;
     sim.totalEdgeHits=0;
+    sim.activeSeq=-1;
+    sim.activeKind=null;
     if(desc){
       syncBridgesFromOpen(desc.open,true);
       syncSwitchesFromDesc(desc,true);
+      boardCacheDirty=true;
       sim.cubeHighlight=desc.mode==="split"?[desc.act===0?1:0,desc.act===1?1:0]:[1,0];
     }
   }
 
   window.__bp={
+    setMaxDpr:function(v){MAX_DPR=v;resize();wakeLoop();},
+    setPerfDebug:function(on){perfDebug=Boolean(on);perfStats={frames:0,sumMs:0,worstMs:0};},
+    getPerfStats:function(){return{frames:perfStats.frames,avgMs:perfStats.frames?+(perfStats.sumMs/perfStats.frames).toFixed(2):0,worstMs:+perfStats.worstMs.toFixed(2)};},
     board:function(b){
       B=b;
       frame=null;
@@ -2213,6 +2384,7 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
       sim.switches={};
       resetSimToDesc(null);
       resize();
+      wakeLoop();
     },
     frame:function(f){
       frame=f;
@@ -2224,6 +2396,8 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
       if(f.jump||!sim.desc){
         sim.lastSeq=(f.moveEvent&&f.moveEvent.seq!==undefined)?f.moveEvent.seq:-1;
         resetSimToDesc(f.desc);
+        boardCacheDirty=true;
+        wakeLoop();
         return;
       }
       var ev=f.moveEvent;
@@ -2246,8 +2420,11 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
         }else{
           sim.queue.push(item);
         }
+        wakeLoop();
       }else if(!sim.roll&&!sim.free&&!sim.splitAnim&&!sim.joinAnim&&!sim.swapAnim&&sim.phase!=="Gone"){
         sim.desc=cloneDesc(f.desc);
+        boardCacheDirty=true;
+        wakeLoop();
         syncBridgesFromOpen(f.desc.open,false);
         syncSwitchesFromDesc(f.desc,false);
       }
@@ -2365,9 +2542,9 @@ export const BOARD_HTML = String.raw`<!DOCTYPE html>
   });
   canvas.addEventListener("pointercancel",function(){tp=null;});
 
-  window.addEventListener("resize",resize);
+  window.addEventListener("resize",function(){resize();wakeLoop();});
   resize();
-  requestAnimationFrame(rafLoop);
+  wakeLoop();
   post({t:"ready"});
 })();
 </script>

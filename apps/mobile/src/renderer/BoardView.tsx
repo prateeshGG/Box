@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { WebView as RNWebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
 import type { CompiledLevel, MoveChar } from '@blockgame/core';
 import type { HintResponse } from '../game/hintService.js';
+import { isMotionDoneMessage, type MotionDoneMessage } from '../game/motionSequence.js';
 import type { FinishId } from '../storage/shopStore.js';
 import { crumb } from '../diagnostics.js';
 import { BOARD_HTML } from './boardHtml.js';
@@ -20,6 +21,8 @@ export interface BoardViewProps {
   readonly finishId?: FinishId;
   /** Optional core move outcome so the renderer animates rolls, falls, glass shatters, splits, and merges from packages/core. */
   readonly lastMove?: MoveEventPayload | null;
+  /** Optional callback invoked when the WebView finishes animating a move sequence. */
+  readonly onMotionDone?: (msg: MotionDoneMessage) => void;
 }
 
 interface WebViewHandle {
@@ -40,11 +43,12 @@ export const BoardView: React.FC<BoardViewProps> = ({
   swipeEnabled = true,
   finishId = 'rose',
   lastMove = null,
+  onMotionDone,
 }) => {
   const web = useRef<WebViewHandle>(null);
   const ready = useRef(false);
-  const latest = useRef({ compiledLevel, state, hintOverlay, snapToken, swipeEnabled, finishId, lastMove });
-  latest.current = { compiledLevel, state, hintOverlay, snapToken, swipeEnabled, finishId, lastMove };
+  const latest = useRef({ compiledLevel, state, hintOverlay, snapToken, swipeEnabled, finishId, lastMove, onMotionDone });
+  latest.current = { compiledLevel, state, hintOverlay, snapToken, swipeEnabled, finishId, lastMove, onMotionDone };
   const lastSnap = useRef(snapToken);
   const sentLevel = useRef<CompiledLevel | null>(null);
 
@@ -81,7 +85,12 @@ export const BoardView: React.FC<BoardViewProps> = ({
 
   const onMessage = (e: WebViewMessageEvent): void => {
     try {
-      const msg = JSON.parse(e.nativeEvent.data) as { t?: string; m?: string; msg?: string };
+      const raw: unknown = JSON.parse(e.nativeEvent.data);
+      if (isMotionDoneMessage(raw)) {
+        latest.current.onMotionDone?.(raw);
+        return;
+      }
+      const msg = raw as { t?: string; m?: string; msg?: string };
       if (msg.t === 'ready') {
         crumb('board: webview ready');
         ready.current = true;
