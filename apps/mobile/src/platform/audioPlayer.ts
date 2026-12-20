@@ -3,20 +3,21 @@ import type { AudioPlayer } from './feedback.js';
 import type { FeedbackKind } from './feedbackMap.js';
 import { setUiSoundEnabled } from './uiSound.js';
 
-// Metro resolves these static requires at bundle time (ElevenLabs-generated sound effects).
+// Synthesised offline from the approved HTML physics/screen previews (tools/ui-sounds/synth.py).
+// Metro requires literal static require() paths at bundle time.
 const SOURCES: Readonly<Record<FeedbackKind, number>> = {
-  move: require('../../assets/sfx/move.mp3') as number,
-  win: require('../../assets/sfx/win.mp3') as number,
-  fall: require('../../assets/sfx/fall.mp3') as number,
-  crack: require('../../assets/sfx/crack.mp3') as number,
-  switch_soft: require('../../assets/sfx/switch_soft.mp3') as number,
-  switch_heavy: require('../../assets/sfx/switch_heavy.mp3') as number,
-  bridge: require('../../assets/sfx/bridge.mp3') as number,
-  split: require('../../assets/sfx/split.mp3') as number,
-  merge: require('../../assets/sfx/merge.mp3') as number,
-  tap: require('../../assets/sfx/tap.mp3') as number,
-  star: require('../../assets/sfx/star.mp3') as number,
-  hint: require('../../assets/sfx/hint.mp3') as number,
+  move: require('../../assets/sfx/move.wav') as number,
+  win: require('../../assets/sfx/win.wav') as number,
+  fall: require('../../assets/sfx/fall.wav') as number,
+  crack: require('../../assets/sfx/crack.wav') as number,
+  switch_soft: require('../../assets/sfx/switch_soft.wav') as number,
+  switch_heavy: require('../../assets/sfx/switch_heavy.wav') as number,
+  bridge: require('../../assets/sfx/bridge.wav') as number,
+  split: require('../../assets/sfx/split.wav') as number,
+  merge: require('../../assets/sfx/merge.wav') as number,
+  tap: require('../../assets/sfx/tap.wav') as number,
+  star: require('../../assets/sfx/star.wav') as number,
+  hint: require('../../assets/sfx/hint.wav') as number,
 };
 
 export interface SoundControl extends AudioPlayer {
@@ -40,7 +41,7 @@ export function createExpoAudioPlayer(): SoundControl {
           p = createAudioPlayer(SOURCES[kind]);
           players.set(kind, p);
         }
-        p.volume = kind === 'move' ? 0.7 : 1;
+        p.volume = 1;
         void p.seekTo(0);
         p.play();
       } catch {

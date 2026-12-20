@@ -1,12 +1,12 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView as RNWebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
 import type { CompiledLevel, MoveChar } from '@blockgame/core';
 import type { HintResponse } from '../game/hintService.js';
+import type { FinishId } from '../storage/shopStore.js';
 import { crumb } from '../diagnostics.js';
 import { BOARD_HTML } from './boardHtml.js';
-import { BOARD_HTML_3D } from './board3dHtml.js';
-import { buildBoardPayload, buildFramePayload } from './boardPayload.js';
+import { buildBoardPayload, buildFramePayload, type MoveEventPayload } from './boardPayload.js';
 
 export interface BoardViewProps {
   readonly compiledLevel: CompiledLevel;
@@ -16,6 +16,10 @@ export interface BoardViewProps {
   /** Change this value to make the next frame jump instead of animating. */
   readonly snapToken?: number;
   readonly swipeEnabled?: boolean;
+  /** Optional equipped shop finish (defaults to Gloss Rose). */
+  readonly finishId?: FinishId;
+  /** Optional core move outcome so the renderer animates rolls, falls, glass shatters, splits, and merges from packages/core. */
+  readonly lastMove?: MoveEventPayload | null;
 }
 
 interface WebViewHandle {
@@ -34,13 +38,13 @@ export const BoardView: React.FC<BoardViewProps> = ({
   onSwipeMove,
   snapToken = 0,
   swipeEnabled = true,
+  finishId = 'rose',
+  lastMove = null,
 }) => {
   const web = useRef<WebViewHandle>(null);
-  // Real 3D (WebGL) first; the flat canvas renderer is the safety net if WebGL fails on a device.
-  const [use2d, setUse2d] = useState<boolean>(false);
   const ready = useRef(false);
-  const latest = useRef({ compiledLevel, state, hintOverlay, snapToken, swipeEnabled });
-  latest.current = { compiledLevel, state, hintOverlay, snapToken, swipeEnabled };
+  const latest = useRef({ compiledLevel, state, hintOverlay, snapToken, swipeEnabled, finishId, lastMove });
+  latest.current = { compiledLevel, state, hintOverlay, snapToken, swipeEnabled, finishId, lastMove };
   const lastSnap = useRef(snapToken);
   const sentLevel = useRef<CompiledLevel | null>(null);
 
@@ -57,25 +61,23 @@ export const BoardView: React.FC<BoardViewProps> = ({
     }
     js +=
       'window.__bp.frame(' +
-      JSON.stringify(buildFramePayload(cur.compiledLevel, cur.state, cur.hintOverlay, newLevel || snap)) +
+      JSON.stringify(
+        buildFramePayload(
+          cur.compiledLevel,
+          cur.state,
+          cur.hintOverlay,
+          newLevel || snap,
+          cur.finishId,
+          newLevel || snap ? null : cur.lastMove,
+        ),
+      ) +
       ');true;';
     web.current?.injectJavaScript(js);
   }, []);
 
   useEffect(() => {
     push();
-  }, [compiledLevel, state, hintOverlay, snapToken, push]);
-
-  useEffect(() => {
-    if (use2d) return undefined;
-    const id = setTimeout(() => {
-      if (!ready.current) {
-        crumb('board: 3d did not start, falling back to 2d');
-        setUse2d(true);
-      }
-    }, 10000);
-    return () => clearTimeout(id);
-  }, [use2d]);
+  }, [compiledLevel, state, hintOverlay, snapToken, finishId, lastMove, push]);
 
   const onMessage = (e: WebViewMessageEvent): void => {
     try {
@@ -89,11 +91,6 @@ export const BoardView: React.FC<BoardViewProps> = ({
         onSwipeMove(msg.m as MoveChar);
       } else if (msg.t === 'error') {
         crumb('board: js error ' + String(msg.msg));
-        if (String(msg.msg).startsWith('webgl') && !use2d) {
-          ready.current = false;
-          sentLevel.current = null;
-          setUse2d(true);
-        }
       }
     } catch {
       // ignore malformed messages
@@ -103,10 +100,9 @@ export const BoardView: React.FC<BoardViewProps> = ({
   return (
     <View style={styles.container} testID="board-view">
       <WebView
-        key={use2d ? 'board-2d' : 'board-3d'}
         ref={web}
         originWhitelist={['*']}
-        source={{ html: use2d ? BOARD_HTML : BOARD_HTML_3D }}
+        source={{ html: BOARD_HTML }}
         onMessage={onMessage}
         javaScriptEnabled
         scrollEnabled={false}

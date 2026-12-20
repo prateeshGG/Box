@@ -158,6 +158,9 @@ export const App: React.FC = () => {
           key={lv.id}
           level={lv}
           initialResume={progress.resumeState}
+          finishId={FINISHES.some((f) => f.id === progress.equippedCosmetics.blockSkin) ? (progress.equippedCosmetics.blockSkin as FinishId) : 'rose'}
+          coins={progress.coins}
+          previousBestMoves={progress.levelProgress[String(lv.id)]?.bestMoves ?? null}
           onLevelComplete={(id, moves, stars) => {
             store.recordLevelCompletion(id, moves, stars).then(setProgress).catch(() => undefined);
           }}

@@ -3,23 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   compile,
-  describe as describeState,
   initState,
   MOVE_CHARS,
   RES,
   step,
-  type MoveChar,
 } from '@blockgame/core';
 import type { LevelData, LevelPackData } from '../types/level.js';
 import { getHint } from '../game/hintService.js';
-import {
-  buildBoardScene,
-  computeRollAnimation,
-  fitCameraToAspect,
-  setDeadEndDesaturation,
-  updateBoardScene,
-  updateHintOverlay,
-} from './sceneBuilder.js';
+import { FINISHES } from '../storage/shopStore.js';
+import { BLOCK_FINISH_PALETTES, getBlockFinishPalettes } from './blockFinishes.js';
+import { BOARD_HTML } from './boardHtml.js';
+import { bridgeIdToChannel, buildBoardPayload, buildFramePayload } from './boardPayload.js';
 
 const pack = JSON.parse(
   fs.readFileSync(new URL('../../../../../data/levels.json', import.meta.url), 'utf8'),
@@ -31,40 +25,33 @@ function getLevelById(id: number): LevelData {
   return lv;
 }
 
-describe('3D Board Renderer (sceneBuilder)', () => {
+describe('2D Canvas WebView Renderer (boardPayload + blockFinishes + boardHtml)', () => {
   const targetIds = [1, 36, 61, 100] as const;
 
   for (const levelId of targetIds) {
-    it(`builds headless Three.js scene graph and replays solution to won state for level ${levelId}`, () => {
+    it(`serializes board and replays full @blockgame/core solution to WIN for level ${levelId}`, () => {
       const lv = getLevelById(levelId);
       const compiled = compile(lv);
-      const graph = buildBoardScene(compiled);
+      const board = buildBoardPayload(compiled);
 
-      // Count expected normal (non-bridge) and fragile tiles
-      let expectedNormal = 0;
-      let expectedFragile = 0;
-      for (let i = 0; i < compiled.N; i++) {
-        if ((compiled.bridgeOf[i] ?? -1) >= 0) continue;
-        if (compiled.kind[i] === 1) expectedNormal++;
-        else if (compiled.kind[i] === 2) expectedFragile++;
+      assert.equal(board.W, compiled.W);
+      assert.equal(board.H, compiled.H);
+      assert.equal(board.kind.length, compiled.N);
+      assert.equal(board.bridgeOf.length, compiled.N);
+      assert.equal(board.start, compiled.start);
+      assert.equal(board.goal, compiled.goal);
+      assert.equal(board.switches.length, (lv.switches ?? []).length);
+      assert.equal(board.splitters.length, (lv.splitters ?? []).length);
+
+      // Verify every switch inherits the channel of its controlled bridge
+      for (let i = 0; i < board.switches.length; i++) {
+        const sw = board.switches[i]!;
+        const defSw = lv.switches![i]!;
+        const expectedBridge = defSw.targets[0]?.bridge ?? 0;
+        assert.equal(sw.bridge, expectedBridge);
+        assert.equal(sw.channel, bridgeIdToChannel(expectedBridge));
       }
 
-      const expectedSoft = (lv.switches ?? []).filter((s) => s.type === 'soft').length;
-      const expectedHeavy = (lv.switches ?? []).filter((s) => s.type === 'heavy').length;
-      const expectedBridges = (lv.bridges ?? []).length;
-      const expectedSplitters = (lv.splitters ?? []).length;
-
-      assert.equal(graph.normalTiles.length, expectedNormal);
-      assert.equal(graph.fragileTiles.length, expectedFragile);
-      assert.equal(graph.bridges.length, expectedBridges);
-      assert.equal(graph.softSwitches.length, expectedSoft);
-      assert.equal(graph.heavySwitches.length, expectedHeavy);
-      assert.equal(graph.splitters.length, expectedSplitters);
-      assert.equal(graph.goalGroup.children.length, 3); // core, ring, light beam
-      assert.equal(graph.blockMesh.name, 'player-block');
-      assert.equal(graph.cubes.length, 2);
-
-      // Replay shipped solution through @blockgame/core and update scene graph each step
       let state = initState(compiled);
       let finalRes: number = RES.OK;
       let sawSplitMode = false;
@@ -77,102 +64,89 @@ describe('3D Board Renderer (sceneBuilder)', () => {
         assert.ok(r.res === RES.OK || r.res === RES.WIN, `Unexpected res ${r.res} at step ${i}`);
         state = r.s;
 
-        const desc = updateBoardScene(graph, compiled, state);
-        if (desc.mode === 'split') {
+        const frame = buildFramePayload(compiled, state, null, false, 'rose');
+        if (frame.desc.mode === 'split') {
           sawSplitMode = true;
-          assert.equal(graph.blockMesh.visible, false);
-          assert.equal(graph.cubes[0].group.visible, true);
-          assert.equal(graph.cubes[1].group.visible, true);
-          assert.equal(graph.cubes[desc.act]!.glowRing.visible, true);
-          assert.equal(graph.cubes[desc.act]!.chevron.visible, true);
-          assert.equal(graph.cubes[desc.act ^ 1]!.glowRing.visible, false);
+          assert.equal(frame.desc.cells.length, 2);
+          assert.ok(frame.desc.act === 0 || frame.desc.act === 1);
         } else {
-          assert.equal(graph.blockMesh.visible, true);
-          assert.equal(graph.cubes[0].group.visible, false);
-          assert.equal(graph.cubes[1].group.visible, false);
+          assert.ok(frame.desc.cells.length === 1 || frame.desc.cells.length === 2);
         }
       }
 
       assert.equal(finalRes, RES.WIN);
-      if (expectedSplitters > 0) {
+      if ((lv.splitters ?? []).length > 0) {
         assert.equal(sawSplitMode, true, `Level ${levelId} should enter split mode during solution`);
       }
 
-      const finalDesc = describeState(compiled, state);
-      assert.equal(finalDesc.mode, 'block');
-      assert.equal(finalDesc.cells.length, 1);
-      assert.deepEqual(finalDesc.cells[0], lv.goal);
+      const finalFrame = buildFramePayload(compiled, state, null, false);
+      assert.equal(finalFrame.desc.mode, 'block');
+      assert.equal(finalFrame.desc.cells.length, 1);
+      assert.deepEqual(finalFrame.desc.cells[0], lv.goal);
     });
   }
 
-  it('computes roll, cube_step, and fall animation poses and hint/dead-end overlays', () => {
+  it('maps bridge channels 0, 1, 2 to amber, cyan, emerald', () => {
+    assert.equal(bridgeIdToChannel(0), 'amber');
+    assert.equal(bridgeIdToChannel(1), 'cyan');
+    assert.equal(bridgeIdToChannel(2), 'emerald');
+  });
+
+  it('keeps default Gloss Rose pixel-identical to the approved preview and derives all 6 shop finishes', () => {
+    const rose = getBlockFinishPalettes('rose');
+    assert.deepEqual(rose.active.deep, [111, 13, 46]);
+    assert.deepEqual(rose.active.right, [158, 20, 67]);
+    assert.deepEqual(rose.active.left, [236, 47, 107]);
+    assert.deepEqual(rose.active.top, [255, 92, 147]);
+    assert.deepEqual(rose.active.spec, [255, 158, 194]);
+    assert.deepEqual(rose.inactive.top, [158, 54, 106]);
+
+    for (const f of FINISHES) {
+      const pal = BLOCK_FINISH_PALETTES[f.id];
+      assert.ok(pal, `Expected palette for finish ${f.id}`);
+      for (const stop of [pal.active.deep, pal.active.right, pal.active.left, pal.active.top, pal.active.spec]) {
+        assert.equal(stop.length, 3);
+        for (const ch of stop) {
+          assert.ok(Number.isInteger(ch) && ch >= 0 && ch <= 255);
+        }
+      }
+    }
+  });
+
+  it('builds hint overlays for all 3 tiers and dead-end state', () => {
     const lv = getLevelById(1);
     const compiled = compile(lv);
-    const graph = buildBoardScene(compiled);
     const s0 = initState(compiled);
-    const firstMove = lv.solution[0]! as MoveChar;
-    const step1 = step(compiled, s0, MOVE_CHARS.indexOf(firstMove));
 
-    const fromDesc = describeState(compiled, s0);
-    const toDesc = describeState(compiled, step1.s);
-
-    const midRoll = computeRollAnimation({
-      kind: 'roll',
-      from: fromDesc,
-      to: toDesc,
-      move: firstMove,
-      progress: 0.5,
-    });
-    assert.equal(midRoll.kind, 'roll');
-    assert.equal(midRoll.opacity, 1);
-
-    const fallPose = computeRollAnimation({
-      kind: 'fall',
-      from: fromDesc,
-      to: fromDesc,
-      move: 'L',
-      progress: 0.8,
-    });
-    assert.ok(fallPose.position[1] < 0, 'Falling block should drop below y=0');
-    assert.ok(fallPose.opacity < 1, 'Falling block should fade');
-
-    // Hint overlays for all 3 tiers
     const h1 = getHint(compiled, s0, 'next_move');
-    updateHintOverlay(graph, h1);
-    assert.ok(graph.hintOverlayGroup.children.length >= 2);
+    const f1 = buildFramePayload(compiled, s0, h1, false);
+    assert.ok(f1.hint && f1.hint.length >= 2);
+    assert.equal(f1.dead, false);
 
     const h2 = getHint(compiled, s0, 'next_3_moves');
-    updateHintOverlay(graph, h2);
-    assert.ok(graph.hintOverlayGroup.children.length >= 4);
+    const f2 = buildFramePayload(compiled, s0, h2, false);
+    assert.ok(f2.hint && f2.hint.length >= 4);
 
     const h3 = getHint(compiled, s0, 'full_solution');
-    updateHintOverlay(graph, h3);
-    assert.ok(graph.hintOverlayGroup.children.length >= lv.par);
-
-    // Dead-end desaturation toggle
-    setDeadEndDesaturation(graph, true);
-    assert.equal(graph.isDesaturated, true);
-    setDeadEndDesaturation(graph, false);
-    assert.equal(graph.isDesaturated, false);
+    const f3 = buildFramePayload(compiled, s0, h3, false);
+    assert.ok(f3.hint && f3.hint.length >= lv.par);
   });
-});
 
-describe('Camera aspect fitting (regression: stretched board on non-square viewports)', () => {
-  it('keeps tiles square and the board in view for portrait, landscape and invalid aspects', () => {
-    const graph = buildBoardScene(compile(getLevelById(1)));
-    const span = Math.max(graph.width, graph.height) * 0.9 + 2;
-
-    for (const aspect of [0.46, 1, 1.78]) {
-      fitCameraToAspect(graph, aspect);
-      const w = graph.camera.right - graph.camera.left;
-      const h = graph.camera.top - graph.camera.bottom;
-      assert.ok(Math.abs(w / h - aspect) < 1e-9, `frustum aspect ${w / h} should equal ${aspect}`);
-      assert.ok(Math.min(w, h) >= span * 2 - 1e-9, 'shorter axis must still cover the base span');
-    }
-
-    for (const bad of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
-      fitCameraToAspect(graph, bad);
-      assert.equal(graph.camera.right - graph.camera.left, graph.camera.top - graph.camera.bottom);
-    }
+  it('embeds exact preview projector constants and all reference tile/block renderers in BOARD_HTML', () => {
+    assert.ok(BOARD_HTML.includes('var YAW=-0.66;'));
+    assert.ok(BOARD_HTML.includes('var PITCH=0.64;'));
+    assert.ok(BOARD_HTML.includes('16/(16-pz*0.36)'));
+    assert.ok(BOARD_HTML.includes('bridge_closed'));
+    assert.ok(BOARD_HTML.includes('bridge_amber'));
+    assert.ok(BOARD_HTML.includes('bridge_cyan'));
+    assert.ok(BOARD_HTML.includes('bridge_emerald'));
+    assert.ok(BOARD_HTML.includes('soft_'));
+    assert.ok(BOARD_HTML.includes('heavy_'));
+    assert.ok(BOARD_HTML.includes('splitter'));
+    assert.ok(BOARD_HTML.includes('glass'));
+    assert.ok(BOARD_HTML.includes('goal'));
+    assert.ok(BOARD_HTML.includes('start'));
+    assert.ok(BOARD_HTML.includes('postMessage'));
+    assert.ok(BOARD_HTML.includes('"ready"'));
   });
 });
